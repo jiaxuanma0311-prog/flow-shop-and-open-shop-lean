@@ -1,0 +1,81 @@
+import RunOpenFinite
+import RunOpenResult
+
+namespace FlowShop.OpenShop.Global.Assembly.Construction.Sparse
+open Padding
+variable {m n : Nat}
+
+variable (i j k : Cl n → Var m)
+
+noncomputable def square := table (graph i j k) (padLoad i j k)
+
+theorem square_support {x y} (h : 0 < square i j k x y) :
+    x ∈ indices i j k ∧ y ∈ indices i j k := by
+  unfold square at h
+  obtain ⟨a,b,e⟩ := table_pos h
+  rw [e] at h
+  exact ⟨(indices_spec i j k _).mpr (present i j k ((coord_iff _ _ _).mp a) h),
+    (indices_spec i j k _).mpr (present i j k ((coord_iff _ _ _).mp b) h)⟩
+
+theorem square_gap (T : Nat) :
+    (∃ s, Scheduled (square i j k) T s) ↔ 6 ≤ T ∧ (Sat i j k ∨ 8 ≤ T) :=
+  (schedule_table (fun z => (pad_bounds i j k z).1)).trans (padded_gap i j k T)
+
+theorem scan_list (x : Index) (hx : x ∈ indices i j k) (axis : Bool) :
+    ∃ ys : List Index, ys.Nodup ∧ ys.length ≤ 4 ∧
+      (ys.map (scan (square i j k) axis x)).sum = 6 ∧
+      ∀ y, y ∈ ys ↔ 0 < scan (square i j k) axis x y := by
+  let P := graph i j k
+  let L := padLoad i j k
+  have low : ∀ z, 3 ≤ L z := fun z => (pad_bounds i j k z).1
+  have h : Used i j k x.1 := (indices_spec i j k _).mp hx
+  obtain ⟨xs,nd,len,sum,spec⟩ := incident_list i j k h (direction axis x.1) x.2
+  have ok : ∀ a ∈ xs, coord axis a = x ∧ 0 < cost P L a := by
+    intro a ha
+    obtain ⟨d,u⟩ := (spec a).mp ha
+    exact ⟨(coord_iff _ _ _).mpr d,u⟩
+  let f := coord (!axis)
+  have at_y : ∀ a ∈ xs, scan (square i j k) axis x (f a) = cost P L a := by
+    intro a ha
+    obtain ⟨d,u⟩ := ok a ha
+    rw [← d]
+    exact scan_at low u axis
+  refine ⟨xs.map f,injective_list f nd ?_,by simpa using len,?_,?_⟩
+  · intro a ha b hb
+    exact slot_injective low (ok a ha).2 (ok b hb).2 axis ((ok a ha).1.trans (ok b hb).1.symm)
+  · rw [List.map_map,List.map_congr_left (f:=scan (square i j k) axis x ∘ f) (g:=cost P L) at_y]
+    exact sum
+  · intro y
+    constructor
+    · intro hy
+      obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hy
+      rw [at_y a ha]
+      exact (ok a ha).2
+    · intro hy
+      unfold square at hy
+      obtain ⟨a,d,u,kp⟩ := scan_pos hy
+      exact List.mem_map.mpr ⟨a,(spec a).mpr ⟨(coord_iff _ _ _).mp d,kp⟩,u⟩
+
+theorem load_and_degree (x : Index) (hx : x ∈ indices i j k) (axis : Bool) :
+    ((indices i j k).map (scan (square i j k) axis x)).sum = 6 ∧
+    ((indices i j k).filter (fun y => decide (0 < scan (square i j k) axis x y))).length ≤ 4 := by
+  let f := scan (square i j k) axis x
+  let ys := (indices i j k).filter (fun y => decide (0 < f y))
+  obtain ⟨zs,d,a,s,r⟩ := scan_list i j k x hx axis
+  have same : ∀ y, y ∈ ys ↔ y ∈ zs := by
+    intro y
+    rw [List.mem_filter,decide_eq_true_eq,r]
+    refine ⟨And.right,fun p => ⟨?_,p⟩⟩
+    cases axis
+    · exact (square_support i j k p).2
+    · exact (square_support i j k p).1
+  have yd : ys.Nodup := (indices_size i j k).1.filter _
+  have b := budget id f f ys zs yd (fun _ _ _ _ eq => eq)
+    (fun y h => (same y).mp h) (fun _ _ => rfl)
+  have c := budget id f f zs ys d (fun _ _ _ _ eq => eq)
+    (fun y h => (same y).mpr h) (fun _ _ => rfl)
+  have eq : (ys.map f).sum = (zs.map f).sum := Nat.le_antisymm b.2 c.2
+  exact ⟨(remove_zero f (indices i j k)).symm.trans (eq.trans s),Nat.le_trans b.1 a⟩
+
+
+end FlowShop.OpenShop.Global.Assembly.Construction.Sparse
