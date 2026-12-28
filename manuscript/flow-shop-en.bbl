@@ -1,0 +1,97 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{WHH{\etalchar{+}}97}
+
+\bibitem[Coh16]{Coh16}
+Michael~B. Cohen.
+\newblock Ramanujan graphs in polynomial time, 2016.
+\newblock \href{https://arxiv.org/abs/1604.03544}{arXiv:1604.03544}.
+
+\bibitem[CS00]{CS00}
+Artur Czumaj and Christian Scheideler.
+\newblock A new algorithm approach to the general {Lov{\'a}sz} local lemma with
+  applications to scheduling and satisfiability problems (extended abstract).
+\newblock In {\em Proceedings of the 32nd Annual ACM Symposium on Theory of
+  Computing}, pages 38--47, New York, NY, USA, 2000. Association for Computing
+  Machinery.
+\newblock
+  \href{https://doi.org/10.1145/335305.335310}{doi:10.1145/335305.335310}.
+
+\bibitem[DH13]{DH13}
+Irit Dinur and Prahladh Harsha.
+\newblock Composition of low-error 2-query {PCPs} using decodable {PCPs}, 2013.
+\newblock
+  \href{https://www.tcs.tifr.res.in/~prahladh/papers/DH/DH2013.pdf}{Author
+  version}.
+
+\bibitem[DS14]{DS14}
+Irit Dinur and David Steurer.
+\newblock Analytical approach to parallel repetition, 2014.
+\newblock \href{https://arxiv.org/abs/1305.1979}{arXiv:1305.1979}.
+
+\bibitem[FHY26]{FHY26}
+Noah Fleming, Max Hopkins, and Yuichi Yoshida.
+\newblock Sensitivity and locality lower bounds via low-soundness {Label
+  Cover}, 2026.
+\newblock \href{https://arxiv.org/abs/2604.02582v2}{arXiv:2604.02582v2}.
+
+\bibitem[FS98]{FS98}
+Uriel Feige and Christian Scheideler.
+\newblock Improved bounds for acyclic job shop scheduling.
+\newblock In {\em Proceedings of the 30th Annual ACM Symposium on Theory of
+  Computing}, pages 624--633, New York, NY, USA, 1998. Association for
+  Computing Machinery.
+\newblock
+  \href{https://doi.org/10.1145/276698.276878}{doi:10.1145/276698.276878}.
+
+\bibitem[GPSS01]{GPS01}
+Leslie~Ann Goldberg, Mike Paterson, Aravind Srinivasan, and Elizabeth Sweedyk.
+\newblock Better approximation guarantees for job-shop scheduling.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 14(1):67--92, 2001.
+\newblock
+  \href{https://doi.org/10.1137/S0895480199326104}{doi:10.1137/S0895480199326104}.
+
+\bibitem[KL82]{KL82}
+Richard~M. Karp and Richard~J. Lipton.
+\newblock Turing machines that take advice.
+\newblock {\em L'Enseignement Math\'ematique}, 28:191--209, 1982.
+\newblock \href{https://doi.org/10.5169/seals-52237}{doi:10.5169/seals-52237}.
+
+\bibitem[Li26]{Li26}
+Xiaoyu Li.
+\newblock Fast spectral signing for vector balancing, 2026.
+\newblock \href{https://arxiv.org/abs/2609.30044v1}{arXiv:2609.30044v1}.
+
+\bibitem[Mey16]{Mey16}
+Roland Meyer.
+\newblock Complexity theory, 2016.
+\newblock
+  \href{https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Institute_Fakultaet_1/TCS/Lecture_Notes/complexity.pdf}{Lecture
+  notes}, TU Braunschweig, October 27, 2016.
+
+\bibitem[MS11]{MS11}
+Monaldo Mastrolilli and Ola Svensson.
+\newblock Hardness of approximating flow and job shop scheduling problems.
+\newblock {\em Journal of the ACM}, 58(5), 2011.
+\newblock Article 20.
+  \href{https://doi.org/10.1145/2027216.2027218}{doi:10.1145/2027216.2027218}.
+
+\bibitem[WHH{\etalchar{+}}97]{WHH97}
+D.~P. Williamson, L.~A. Hall, J.~A. Hoogeveen, C.~A.~J. Hurkens, J.~K. Lenstra,
+  S.~V. Sevast'janov, and D.~B. Shmoys.
+\newblock Short shop schedules.
+\newblock {\em Operations Research}, 45(2):288--294, 1997.
+\newblock
+  \href{https://doi.org/10.1287/opre.45.2.288}{doi:10.1287/opre.45.2.288}.
+
+\bibitem[Woe18]{Woe18}
+Gerhard~J. Woeginger.
+\newblock The open shop scheduling problem.
+\newblock In Rolf Niedermeier and Brigitte Vall{\'e}e, editors, {\em 35th
+  Symposium on Theoretical Aspects of Computer Science ({STACS} 2018)},
+  volume~96 of {\em Leibniz International Proceedings in Informatics
+  ({LIPIcs})}, Dagstuhl, Germany, 2018. Schloss Dagstuhl -- Leibniz-Zentrum
+  f{\"u}r Informatik.
+\newblock Article 4.
+  \href{https://doi.org/10.4230/LIPIcs.STACS.2018.4}{doi:10.4230/LIPIcs.STACS.2018.4}.
+
+\end{thebibliography}
