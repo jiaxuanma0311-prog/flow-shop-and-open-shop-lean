@@ -5,54 +5,26 @@
 \setlength{\topmargin}{-0.5in}
 \setlength{\textheight}{9in}
 \setlength{\parskip}{3pt}
-\usepackage{iftex,etoolbox}
-\ifPDFTeX
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\IfFileExists{nul:}{
-  \usepackage[UTF8,scheme=plain,fontset=windows]{ctex}
-}{
-  \usepackage[UTF8,scheme=plain,fontset=none]{ctex}
-  \renewcommand{\CJKrmdefault}{gbsn}
-  \renewcommand{\CJKsfdefault}{gbsn}
-  \renewcommand{\CJKttdefault}{gbsn}
-  \AddToHook{file/c70gbsn.fd/after}{\DeclareFontShape{C70}{gbsn}{m}{it}{<->CJK*gkaiu}{\CJKnormal}}
-}
-\makeatletter
-\let\CJKmapForChinese\CJK@addcmap
-\def\CJK@addcmap#1{\ifdefstring{\f@encoding}{C70}{\CJKmapForChinese{#1}}{}}
-\makeatother
-\else
-\usepackage{xeCJK}
-\defaultCJKfontfeatures{}
-\setCJKmainfont{FandolSong-Regular.otf}[
-  SmallCapsFont=FandolSong-Regular.otf,
-  BoldFont=FandolSong-Bold.otf, ItalicFont=FandolKai-Regular.otf,
-  BoldItalicFont=FandolSong-Bold.otf]
-\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
-\setCJKmonofont{FandolFang-Regular.otf}
-\fi
-\renewcommand{\abstractname}{摘要}
-\renewcommand{\figurename}{图}
-\renewcommand{\tablename}{表}
-\renewcommand{\refname}{参考文献}
+\usepackage[protrusion=false]{microtype}
 \usepackage{mathtools,amssymb,amsthm}
 \usepackage{booktabs,graphicx,tikz}
+\usepackage{etoolbox}
 \definecolor{ink}{HTML}{183D59}
 \definecolor{accent}{HTML}{136861}
 \usepackage[unicode]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={作业车间与流水车间调度的近似紧界及开放车间调度的 4/3 下界},pdfauthor={Jiaxuan Ma, Mengyuan Hu, Yong Chen, Guohui Lin, An Zhang},bookmarksnumbered=true,bookmarksdepth=2}
-\hypersetup{pdfkeywords={作业车间调度，流水车间调度，开放车间调度，工期最小化，近似算法，不可近似性，向量平衡，投影游戏}}
+\hypersetup{pdftitle={Tight approximability bounds for job-shop and flow-shop scheduling and a 4/3 lower bound for open-shop scheduling},pdfauthor={Jiaxuan Ma, Mengyuan Hu, Yong Chen, Guohui Lin, An Zhang},bookmarksnumbered=true,bookmarksdepth=2}
+\hypersetup{pdfkeywords={Job-shop scheduling, flow-shop scheduling, open-shop scheduling, makespan minimization, approximation algorithms, hardness of approximation, vector balancing, projection games}}
 \urlstyle{same}
 
 \theoremstyle{plain}
-\newtheorem{theorem}{定理}
-\newtheorem{corollary}{推论}
-\newtheorem{lemma}{引理}
-\renewcommand{\proofname}{证明}
-\newtheorem{observation}{观察}
-\newtheorem{claim}{断言}[section]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{observation}{Observation}
+\newtheorem{claim}{Claim}[section]
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
 \raggedbottom
@@ -61,24 +33,24 @@
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{
   \par\pushQED{\qed}\normalfont
-  \trivlist\item[\hskip\labelsep\normalfont #1。]\ignorespaces
+  \trivlist\item[\hskip\labelsep\scshape #1\@addpunct{.}]\ignorespaces
 }{\popQED\endtrivlist\@endpefalse}
 \makeatother
 \pagestyle{myheadings}
-\markboth{\small Ma 等（\number\year 年 \number\month 月 \number\day 日）}{\small 作业车间、流水车间与开放车间调度的近似界（\number\year 年 \number\month 月 \number\day 日）}
-\title{作业车间与流水车间调度的近似紧界\\及开放车间调度的 $4/3$ 下界}
+\markboth{\scshape Ma et al. /v:\today}{\small\scshape Approximation in job-shops, flow-shops and open-shops (v: \today)}
+\title{Tight approximability bounds for job-shop and flow-shop scheduling and a $4/3$ lower bound for open-shop scheduling}
 \author{
-Jiaxuan~Ma\thanks{杭州电子科技大学数学学院，中国杭州。\newline
-电子邮箱 \texttt{\{221070019,2341070105,chenyong,anzhang\}@hdu.edu.cn}\newline
+Jiaxuan~Ma\thanks{School of Mathematics, Hangzhou Dianzi University, Hangzhou, China.\newline
+Emails \texttt{\{221070019,2341070105,chenyong,anzhang\}@hdu.edu.cn}\newline
 ORCIDs \texttt{0009-0006-4819-4002}, \texttt{0009-0009-5791-398X},
 \texttt{0000-0001-8982-7757}, \texttt{0000-0002-2622-5158}}
 \and
 Mengyuan~Hu$^*$
 \and
-Yong~Chen$^*$\thanks{共同通讯作者。}
+Yong~Chen$^*$\thanks{Corresponding authors.}
 \and
-Guohui~Lin\thanks{阿尔伯塔大学计算科学系，加拿大埃德蒙顿。\newline
-电子邮箱 \texttt{guohui@ualberta.ca}\quad ORCID \texttt{0000-0003-4283-3396}}\phantom{$^\ddagger$}$^{\,\dagger}$
+Guohui~Lin\thanks{Department of Computing Science, University of Alberta, Edmonton, Canada.\newline
+Email \texttt{guohui@ualberta.ca}\quad ORCID \texttt{0000-0003-4283-3396}}\phantom{$^\ddagger$}$^{\,\dagger}$
 \and
 An~Zhang$^*$
 }
@@ -89,1186 +61,1209 @@ An~Zhang$^*$
 \maketitle
 
 \begin{abstract}
-对于 $m$ 台机器上的工期最小化问题，我们给出了流水车间、无回访作业车间和一般作业车间在确定性多项式时间内的近似紧界。
+We determine the optimal deterministic polynomial-time approximation ratios for makespan minimization in flow-shops, acyclic job-shops and general job-shops on $m$ machines.
 
-在 ${\rm P}\ne{\rm NP}$ 的假设下，我们证明经典流水车间的近似比紧界为 $\Theta(\log m)$，即使工时均为正整数，下界仍然成立。
-对于更一般的无回访作业车间，我们证明其近似比紧界同样为 $\Theta(\log m)$。
-在这一模型中，每个工件沿各自指定的路线加工，至多访问每台机器一次。
+Assuming ${\rm P}\ne{\rm NP}$, we prove a tight $\Theta(\log m)$ bound for flow-shops, even with positive integer processing times.
+For acyclic job-shops, where each job follows a prescribed route and visits each machine at most once, we also obtain a tight $\Theta(\log m)$ bound.
 
-一般作业车间允许重复访问机器。
-在可满足性假设（SH）下，对每个固定的 $m \ge 2$，其最优近似比恰为 $m$。
-即使所有工件都按 $1,\ldots,m$ 的顺序循环访问机器且循环次数相同，该结论仍然成立。
+Under the Satisfiability Hypothesis, the optimal ratio for general job-shops with repeated visits is exactly $m$ for every fixed $m \ge 2$.
+This holds even when all jobs make the same number of passes through machines $1,\ldots,m$ in that order.
 
-我们的 $O(\log m)$ 近似算法利用向量平衡沿各工件的路线移动工序块。
-在从 {\sc SAT} 到流水车间的直接归约中，我们利用必经的单位工序将投影游戏的间隙转化为工期间隙。
-对于一般作业车间，我们用排列编码工件在局部一致性检验中的答案，以限制答案不一致时工序的重叠时间。
+Our $O(\log m)$-approximation uses vector balancing to shift blocks of operations along each route.
+Our direct reduction from {\sc SAT} to flow-shops uses mandatory unit visits to turn a projection game gap into a makespan gap.
+For general job-shops, we encode answers to local consistency tests by permutations so that disagreements limit parallelism.
 
-对于流水车间和无回访作业车间，我们还在 ${\rm P}\ne{\rm NP}$ 的假设下得到 $\Theta(h)$ 和 $\Theta(\log(r + 2))$ 两个紧界。
-未访问的机器按零工时计，$h$ 为工时种数，$r$ 为单个工件中超过自身最短工时的工序数的最大值。
+For flow-shops and acyclic job-shops, we also obtain tight bounds of $\Theta(h)$ and $\Theta(\log(r + 2))$ under ${\rm P}\ne{\rm NP}$.
+With missing visits counted as zeros, $h$ counts distinct processing times and $r$ is the maximum, over jobs, of the number of operations longer than the job's shortest operation.
 
-对于开放车间，即使所有工件和机器的负载均为 $6$，区分最优工期为 $6$ 和 $8$ 仍是 NP 困难的。
-这解决了 Woeginger 的 $(6,8)$ 问题，并在 ${\rm P}\ne{\rm NP}$ 的假设下将不可近似下界从 $5/4$ 提高到 $4/3$。
+For open-shops, distinguishing optimal makespans of $6$ and $8$ is NP-hard even when every job and machine has load $6$.
+This settles the $(6,8)$ case of Woeginger's open question and raises the inapproximability bound from $5/4$ to $4/3$ under ${\rm P}\ne{\rm NP}$.
 
-\paragraph{关键词}
+\paragraph{Keywords:}
 \raggedright
-作业车间调度，流水车间调度，开放车间调度，工期最小化，近似算法，不可近似性，向量平衡，投影游戏
+Job-shop scheduling; flow-shop scheduling; open-shop scheduling; makespan minimization; approximation algorithms;
+hardness of approximation; vector balancing; projection games
 \end{abstract}
 
-\section*{致谢}
-\addcontentsline{toc}{section}{致谢}
-本研究得到国家自然科学基金（项目编号 12471301、12371316、92567201）、浙江省自然科学基金（项目编号 LZ25A010001）、
-国家留学基金管理委员会（项目编号 202508330173、202508330175）和加拿大自然科学与工程研究理事会的资助。
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+This research is supported by the NNSF of China (Grant Nos. 12471301, 12371316, 92567201),
+the PNSF of Zhejiang China (Grant No. LZ25A010001),
+the China Scholarship Council (Grant Nos. 202508330173, 202508330175), and
+the NSERC of Canada.
 
 \newpage
-\section{引言}\label{sec01}
+\section{Introduction}\label{sec01}
 
-\subsection{问题介绍与记号}
+\subsection{Problem setting and notation}
 
-工件能否回访同一台机器，对作业车间调度的近似比有何影响？
-在无回访作业车间中，每个工件按给定的路线加工，至多访问每台机器一次。
-不同工件可以按相反的顺序访问相同的机器。
-对有 $m$ 台机器的无回访作业车间，Goldberg、Paterson、Srinivasan 和 Sweedyk~\cite{GPS01} 的确定性算法给出 $O((\log m/\log\log m)^2)$ 近似比。
-我们给出确定性 $O(\log m)$ 近似算法。
+How does revisiting a machine affect the approximability of job-shop scheduling?
+In an acyclic job-shop each job follows a prescribed route that visits each machine at most once.
+Different jobs may visit the same machines in opposite orders.
+The deterministic algorithm of Goldberg, Paterson, Srinivasan, and Sweedyk~\cite{GPS01} gives an $O((\log m/\log\log m)^2)$ approximation on $m$ machines in this setting.
+We give a deterministic $O(\log m)$ approximation.
 
-流水车间是无回访作业车间的特例，所有工件按相同的顺序访问机器，各台机器可按不同的顺序加工工件。
-在 ${\rm P}\ne{\rm NP}$ 的假设下，Mastrolilli 和 Svensson~\cite{MS11} 排除了允许跳站时的常数近似算法。
-他们提出，若每个工件都必须在每台机器上加工，能否得到常数近似算法~\cite[Section~5, question~(3)]{MS11}？
-工件可以直接跳过一台忙碌的机器，而一旦必须在这台机器上加工一个时间单位，就可能要等一道任意长的工序结束。
-我们利用这种等待，在同一假设下对确定性多项式时间算法证明了匹配的 $\Omega(\log m)$ 下界，即使每台机器恰有一道非单位工序也成立。
+In the special case of a flow-shop, all jobs follow the same machine order but machines may process the jobs in different orders.
+Mastrolilli and Svensson~\cite{MS11} ruled out constant-factor approximations when jobs may skip machines, assuming ${\rm P}\ne{\rm NP}$.
+They asked whether a constant factor is possible when every job must be processed on every machine~\cite[Section~5, question~(3)]{MS11}.
+A job can skip a busy machine immediately, whereas a single unit of required processing can force it to wait for an arbitrarily long operation to finish.
+We use these waits to prove a matching $\Omega(\log m)$ lower bound under ${\rm P}\ne{\rm NP}$, even with just one non-unit operation per machine.
 
-允许回访后，即使路线仍然相同，问题的难度也会增加。
-设所有工件均按顺序 $1,\ldots,m$ 循环访问机器，循环次数相同且不设上限。
-在可满足性假设（SH）下，对每个固定的 $m\ge2$，逐件串行加工达到最优的最坏情形近似比 $m$。
+With revisits, even a common route can make the problem much harder.
+Suppose all jobs repeat the order $1,\ldots,m$ the same number of times, with no bound on the number of repetitions.
+Under the Satisfiability Hypothesis (SH), processing the jobs one at a time attains the best possible worst-case ratio, $m$, for every fixed $m\ge2$.
 
-在开放车间中，每个工件只需访问每台机器一次，访问顺序由调度决定。
-Williamson 等人~\cite{WHH97} 证明，区分最优工期为 $4$ 和至少为 $5$ 是 NP 困难的。
-Woeginger~\cite[Open Problem~12]{Woe18} 提出，对哪些整数 $a<b$，能在多项式时间内区分最优工期至多为 $a$ 和至少为 $b$？
-我们证明了 $(a,b)=(6,8)$ 情形的 NP 困难性，即使已知最优工期恰为 $6$ 或 $8$ 也成立。
+In an open-shop each job visits every machine once, in an order chosen by the schedule.
+Williamson and coauthors~\cite{WHH97} proved that distinguishing an optimum of $4$ from one of at least $5$ is NP-hard.
+Woeginger~\cite[Open Problem~12]{Woe18} asked for which integers $a<b$ one can distinguish an optimum of at most $a$ from one of at least $b$ in polynomial time.
+We prove NP-hardness for $(a,b)=(6,8)$ with equality at both endpoints.
 
-\paragraph{模型与记号。}
-记 $[k]=\{1,\ldots,k\}$。
-机器和工件分别用 $[m]$ 和 $[n]$ 编号，其中 $m\ge2$，$n\ge1$。
-所有工件从时刻零起均可加工，相邻工序之间允许等待。
-每道工序 $o$ 有指定的机器，工时 $p_o$ 为非负整数。
-工序从实数时刻 $S_o\ge0$ 开始连续加工至 $C_o=S_o+p_o$，不可抢占。
-同一工件或同一机器上的加工区间 $[S_o,C_o)$ 必须互不相交。
-目标是最小化工期 $C_{\max}=\max_o C_o$，最优值记为 ${\rm OPT}$。
+\paragraph{Models and notation.}
+Write $[k]=\{1,\ldots,k\}$.
+There are $m\ge2$ machines and $n\ge1$ jobs, indexed by $[m]$ and $[n]$, respectively.
+All jobs are available at time zero and may wait between operations.
+Each operation $o$ is assigned to a machine and has a nonnegative integer processing time $p_o$.
+It runs without preemption from a real time $S_o\ge0$ to $C_o=S_o+p_o$.
+Intervals $[S_o,C_o)$ sharing a job or machine must be disjoint.
+We minimize the makespan $C_{\max}=\max_o C_o$ and write ${\rm OPT}$ for its minimum.
 
-在作业车间（$J\Vert C_{\max}$）中，输入按路线顺序逐一列出各工件的工序。
-每道工序的完工时刻不得晚于其后继工序的开工时刻。
-工件可以回访同一台机器。
-若每个工件至多访问每台机器一次，则称为\emph{无回访作业车间}（acyclic job-shop）。
-此时，若工件 $j$ 访问机器 $i$，记该道工序的工时为 $p_{ij}$。
+In a job-shop ($J\Vert C_{\max}$), the input lists the operations of each job in route order.
+Each operation must finish by the start of its successor.
+A job may revisit a machine.
+The job-shop is \emph{acyclic} if no route repeats a machine.
+In this case we write $p_{ij}$ for the processing time of job $j$ on machine $i$ whenever the visit occurs.
 
-在流水车间（$F\Vert C_{\max}$）中，每个工件的路线均为 $1,\ldots,m$。
-在开放车间（$O\Vert C_{\max}$）中，每个工件在每台机器上各有一道工序，工序顺序由调度确定。
-这两种模型的工时均构成 $m\times n$ 矩阵 $(p_{ij})$。
-在所有模型中，各台机器均可自行选择加工顺序。
+In a flow-shop ($F\Vert C_{\max}$), every route is $1,\ldots,m$.
+In an open-shop ($O\Vert C_{\max}$), each job has one operation on each machine and the schedule chooses the order of these operations.
+In both models the processing times form an $m\times n$ matrix $(p_{ij})$.
+In all models each machine may choose its own processing order.
 
 \begin{observation}\label{obs01}
-在上述各模型中，删去所有零工时工序均不改变最优工期。
+In all three models, deleting all zero-length operations preserves the optimal makespan.
 \end{observation}
 \begin{proof}
-删去空区间后，调度仍然可行。
-对给定路线，将每道被删工序安排在该工件此前最后一道正工时工序的完工时刻。
-若此前没有正工时工序，则安排在时刻零。
-在开放车间中，将所有被删工序安排在时刻零。
-这样既满足顺序约束，也不增加工期。
+Deleting empty intervals preserves feasibility.
+On a prescribed route, restore each deleted operation at the completion time of the last preceding positive-length operation of its job, or at time zero if none precedes it.
+In an open-shop, restore all deleted operations at time zero.
+These insertions respect the required orders and do not increase the makespan.
 \end{proof}
 
-若所有开工时刻均为整数，则称该调度为\emph{整数调度}。
-分析算法时，每次算术运算、比较或按下标访问数组均计为一次基本运算。
-困难性结果针对按显式输入长度计的确定性多项式时间算法。
-记 $\log$ 为以 $2$ 为底的对数，$\ln$ 为自然对数。
+A schedule is \emph{integral} if all start times are integers.
+For the algorithms we count each arithmetic operation, comparison, or indexed array access as one elementary operation.
+The hardness results concern deterministic algorithms running in polynomial time in the explicit input length.
+We use $\log$ for the base-$2$ logarithm and $\ln$ for the natural logarithm.
 
-每个工件或每台机器的负载为其所有工序的工时之和。
-由于同一工件或同一机器不能同时加工两道工序，有
+The load of a job or machine is the total processing time of its operations.
+Neither a job nor a machine can perform two operations at once, so
 \[
- B=\max\{\text{最大机器负载},\ \text{最大工件负载}\}\le{\rm OPT}.
+ B=\max\{\text{maximum machine load},\ \text{maximum job load}\}\le{\rm OPT}.
 \]
-若 $B = 0$，则最优工期为 $0$，下文设 $B > 0$。
+If $B = 0$, then the optimum is $0$, so we assume $B > 0$.
 
-对无回访作业车间，若工件 $j$ 不访问机器 $i$，则令 $p_{ij}=0$。
-在删去零工时工序之前，用这一矩阵定义两个参数。
-记矩阵中不同工时的个数为 $h$。
-称工件 $j$ 中工时超过 $\lambda_j=\min_i p_{ij}$ 的工序为\emph{长工序}。
-单个工件中长工序数的最大值为 $r=\max_j|\{i:p_{ij}>\lambda_j\}|$。
-因此，若一个工件跳过某台机器，它的每道正工时工序都计为长工序。
+For acyclic job-shops, put $p_{ij}=0$ if job $j$ does not visit machine $i$.
+Define both parameters on this matrix before deleting any zeros.
+Let $h$ count its distinct entries.
+An operation of job $j$ is \emph{long} if its processing time exceeds $\lambda_j=\min_i p_{ij}$.
+Write $r=\max_j|\{i:p_{ij}>\lambda_j\}|$ for the maximum number of long operations in a job.
+Thus if a job skips a machine, all its positive operations count as long.
 
-\subsection{本文贡献}
+\subsection{Our contributions}
 
-表~\ref{tab01} 汇总了本文的四条定理。
-我们先用最大负载 $B$ 给出工期上界。
+Table~\ref{tab01} summarizes our four theorems.
+We first bound the makespan in terms of the maximum load $B$.
 
-\begin{theorem}[无回访作业车间]\label{thm01}
-无回访作业车间有确定性多项式时间 $O(\log m)$ 近似算法。
-该算法用 $O((nm)^{4.372})$ 次基本运算构造一个工期为 $O(B\log m)$ 的整数调度。
+\begin{theorem}[Acyclic job-shops]\label{thm01}
+There is a deterministic polynomial-time $O(\log m)$-approximation algorithm for acyclic job-shops.
+It constructs an integral schedule of makespan $O(B\log m)$ using $O((nm)^{4.372})$ elementary operations.
 \end{theorem}
 
-\begin{corollary}[关于 $h$ 和 $r$ 的上界]\label{cor01}
-对无回访作业车间，修改定理~\ref{thm01} 的确定性算法即可用 $O((nm)^{4.372})$ 次基本运算构造一个整数调度，其工期满足
+\begin{corollary}[Bounds in terms of $h$ and $r$]\label{cor01}
+For acyclic job-shops, a modification of the deterministic algorithm of Theorem~\ref{thm01} constructs a single integral schedule satisfying
 \[
- C_{\max}=O\bigl(B\min\{h,\log(r+2)\}\bigr).
+ C_{\max}=O\bigl(B\min\{h,\log(r+2)\}\bigr)
 \]
+using $O((nm)^{4.372})$ elementary operations.
 \end{corollary}
 
-我们从 {\sc SAT} 直接归约，给出 Mastrolilli 和 Svensson 所提问题的否定答案。
+Our direct reduction from {\sc SAT} answers the question of Mastrolilli and Svensson in the negative.
 
-\begin{theorem}[流水车间的不可近似性]\label{thm02}
-假设 ${\rm P}\ne{\rm NP}$。
-存在绝对常数 $c_0>0$，使得对 $F\Vert C_{\max}$ 的任意确定性多项式时间算法，都有机器数 $m$ 任意大的实例使该算法输出的工期大于 $c_0\log m\cdot{\rm OPT}$。
-即使限制 $1\le p_{ij}\le (m^2+1)m+1$，且每台机器恰有一道工时大于 $1$ 的工序，结论仍成立。
+\begin{theorem}[Flow-shop inapproximability]\label{thm02}
+Assume ${\rm P}\ne{\rm NP}$.
+There is an absolute constant $c_0>0$ such that every deterministic polynomial-time algorithm for $F\Vert C_{\max}$ returns a schedule of makespan greater than $c_0\log m\cdot{\rm OPT}$ on instances with arbitrarily large $m$.
+This holds even when $1\le p_{ij}\le (m^2+1)m+1$ and each machine has exactly one operation of length greater than $1$.
 \end{theorem}
 
-在同一族流水车间实例上，$h$ 和 $\log(r+2)$ 均与 $\log m$ 同阶增长。
+On the same flow-shop instances, both $h$ and $\log(r+2)$ grow proportionally to $\log m$.
 
-\begin{corollary}[流水车间关于 $h$ 和 $r$ 的下界]\label{cor02}
-假设 ${\rm P}\ne{\rm NP}$，并保留定理~\ref{thm02} 中的实例限制。
-对每个 $g\in\{h,\log(r+2)\}$，存在绝对常数 $c>0$，使得对 $F\Vert C_{\max}$ 的任意确定性多项式时间算法，都有 $g$ 任意大的实例使该算法输出的工期大于 $cg\cdot{\rm OPT}$。
+\begin{corollary}[Flow-shop lower bounds in terms of $h$ and $r$]\label{cor02}
+Assume ${\rm P}\ne{\rm NP}$ and impose the restrictions of Theorem~\ref{thm02}.
+For each $g\in\{h,\log(r+2)\}$ there is an absolute constant $c>0$ such that every deterministic polynomial-time algorithm for $F\Vert C_{\max}$ returns a schedule of makespan greater than $cg\cdot{\rm OPT}$ on instances with arbitrarily large $g$.
 \end{corollary}
 
-在 ${\rm P}\ne{\rm NP}$ 的假设下，由定理~\ref{thm01} 和~\ref{thm02}，无回访作业车间和流水车间的近似比紧界均为 $\Theta(\log m)$。
-允许任意次回访时，在 SH 下，串行加工的 $m$ 近似比已最优。
+Under ${\rm P}\ne{\rm NP}$, Theorems~\ref{thm01} and~\ref{thm02} give a tight $\Theta(\log m)$ bound for both acyclic job-shops and flow-shops.
+With unrestricted revisits, the trivial $m$-approximation is optimal under SH.
 
-\begin{theorem}[允许回访的作业车间]\label{thm03}
-假设 SH 成立。
-对每个固定整数 $m\ge2$ 和任意固定的 $0<\varepsilon<m-1$，$m$ 台机器的 $J\Vert C_{\max}$ 不存在确定性多项式时间 $(m-\varepsilon)$ 近似算法。
-即使所有工件的路线均为 $(1,\ldots,m)^b$，循环次数 $b$ 可随输入规模增长，工时均为一元编码的 $2$ 的幂，结论仍成立。
-还可进一步要求每个工件的非单位工序都在同一台机器上。
-另一种限制是所有工件在所有机器上的工时多重集均相同，此时结论也成立。
+\begin{theorem}[Job-shops with revisits]\label{thm03}
+Assume SH.
+For every fixed integer $m\ge2$ and every fixed $0<\varepsilon<m-1$, there is no deterministic polynomial-time $(m-\varepsilon)$-approximation for $J\Vert C_{\max}$ on $m$ machines.
+This holds even for the common route $(1,\ldots,m)^b$ with an input-dependent number $b$ of passes and processing times that are powers of two given in unary.
+We may further require that each job has all its non-unit operations on a single machine.
+Alternatively, we may require the same multiset of processing times for every job--machine pair.
 \end{theorem}
 
-\begin{theorem}[开放车间]\label{thm04}
-对 $O\Vert C_{\max}$，区分 ${\rm OPT}=6$ 和 ${\rm OPT}=8$ 是 NP 困难的。
-即使 $n=m$，$p_{ij}\in\{0,1,2,3,4\}$，且工时矩阵的每行和每列都至多有四个非零元素、元素之和均为 $6$，结论仍成立。
-因此，除非 ${\rm P}={\rm NP}$，否则对任意固定的 $1\le\rho<4/3$，都不存在确定性多项式时间 $\rho$ 近似算法。
+\begin{theorem}[Open-shops]\label{thm04}
+For $O\Vert C_{\max}$, it is NP-hard to distinguish ${\rm OPT}=6$ from ${\rm OPT}=8$.
+This holds even when $n=m$, $p_{ij}\in\{0,1,2,3,4\}$, and every row and column sums to $6$ and contains at most four nonzero entries.
+Consequently, unless ${\rm P}={\rm NP}$, there is no deterministic polynomial-time $\rho$-approximation for any fixed $1\le\rho<4/3$.
 \end{theorem}
 
 \begin{table}[htb]
-\caption{工期最小化的近似比上下界}\label{tab01}
+\caption{Approximation bounds for makespan minimization}\label{tab01}
 \centering
 \setlength{\tabcolsep}{2pt}
 \renewcommand{\arraystretch}{1.28}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
-编号 & 模型 & 类型 & 此前结果 $\to$ 我们的结果 \\
+Result & Model & Type & Previous bound $\to$ Our bound \\
 \midrule
-定理~\ref{thm01} & 无回访作业车间 & 上界 & $O\!\left(\left(\frac{\log m}{\log\log m}\right)^2\right)$~\cite{GPS01} $\to$ $O(\log m)$ \\
-定理~\ref{thm02} & $F\Vert C_{\max}$ & 下界 & 无常数近似~\cite{MS11} $\to$ $\Omega(\log m)$ \\
-定理~\ref{thm03} & $J\Vert C_{\max}$ & 下界 & 无常数近似~\cite{MS11} $\to$ $m$（SH 假设下） \\
-定理~\ref{thm04} & $O\Vert C_{\max}$ & 下界 & $5/4$~\cite{WHH97} $\to$ $4/3$ \\
+Theorem~\ref{thm01} & Acyclic job-shop & Upper & $O\!\left(\left(\frac{\log m}{\log\log m}\right)^2\right)$~\cite{GPS01} $\to$ $O(\log m)$ \\
+Theorem~\ref{thm02} & $F\Vert C_{\max}$ & Lower & No constant factor~\cite{MS11} $\to$ $\Omega(\log m)$ \\
+Theorem~\ref{thm03} & $J\Vert C_{\max}$ & Lower & No constant factor~\cite{MS11} $\to$ $m$ under SH \\
+Theorem~\ref{thm04} & $O\Vert C_{\max}$ & Lower & $5/4$~\cite{WHH97} $\to$ $4/3$ \\
 \bottomrule
 \end{tabular*}
 \par\smallskip
 \raggedright\small
-\textbf{定理~\ref{thm02}。}即使 $p_{ij}\ge1$，$\Omega(\log m)$ 下界仍成立。此前由文献~\cite{WHH97} 的构造可得这一情形的 $5/4$ 下界。\par
-\textbf{定理~\ref{thm03}。}此前的无常数近似下界允许 $m$ 随输入增长。本文的下界对每个固定的 $m\ge2$ 成立，两机时为 $2$。
-文献~\cite{MS11} 证明，除非 $\mathrm{NP}\subseteq\mathrm{DTIME}(L^{O(\log L)})$，两机情形不存在 PTAS，其中 $L$ 为输入长度。\par
-\textbf{SH}（Satisfiability Hypothesis，可满足性假设）断言，对任意常数 $\varepsilon>0$，不存在时间为 $2^{O(N^{1-\varepsilon})}$ 的确定性 {\sc 3SAT} 算法，其中 $N$ 为变量数与子句数之和~\cite[引理~2.1]{MBD26}。
-定理~\ref{thm02} 和定理~\ref{thm04} 的不可近似下界仅假设 $\mathrm{P}\ne\mathrm{NP}$。
+\textbf{Theorem~\ref{thm02}.} For $p_{ij}\ge1$, the lower bound improves from $5/4$ (by the construction in~\cite{WHH97}) to $\Omega(\log m)$.\par
+\textbf{Theorem~\ref{thm03}.} The earlier bound allows $m$ to grow. Our bound holds for each fixed $m\ge2$.
+For $m=2$, we obtain $2$. Mastrolilli and Svensson~\cite{MS11} ruled out a PTAS in this case unless $\mathrm{NP}\subseteq\mathrm{DTIME}(L^{O(\log L)})$ for input length $L$.\par
+\textbf{SH} (Satisfiability Hypothesis)~\cite[Lemma~2.1]{MBD26} rules out deterministic $2^{O(N^{1-\varepsilon})}$ time for {\sc 3SAT} for every fixed $\varepsilon>0$, where $N$ is the number of variables plus the number of clauses. Theorems~\ref{thm02} and~\ref{thm04} require only $\mathrm{P}\ne\mathrm{NP}$.
 \end{table}
 
-\subsection{技术概览}
+\subsection{Technical overview}
 
-\paragraph{无回访作业车间上界（定理~\ref{thm01}）。}
-舍入后只有 $O(\log m)$ 种名义长度，逐种调度却可能颠倒同一工件的工序顺序。
-我们沿工件路线给工序分配位置，将位置相近且名义长度相同的工序编为一批，再按位置交错安排各批。
+\paragraph{Acyclic job-shop upper bound (Theorem~\ref{thm01}).}
+Rounding leaves $O(\log m)$ nominal lengths.
+Scheduling one length at a time could reverse a job's operations.
+We assign positions along each job, group nearby operations of equal nominal length into batches, and interleave the batches in position order.
 
-我们按块移动连续工序以分散机器负载。
-在每个尺度上，权重前缀和的整数部分决定哪些工序一起移动。
-同一组前缀和既限制工序的位置范围，又控制 Li 的赋号算法~\cite{Li26} 所需的矩阵列范数。
-由位置范围可知，每种名义长度 $\hat p$ 至多产生 $O(m/\hat p)$ 批。
-为估计单批耗时，我们跟踪各台机器在一个区间内的负载，该区间逐轮缩小，最终对应一个批次。
-由列范数界得到的赋号误差经归一化后可求和，故每批耗时 $O(B\hat p/m)$，每种长度合计 $O(B)$。
-为证明推论~\ref{cor01}，我们对工时超过 $B/m$ 的工序作更粗的舍入，以减少名义长度的种数。每个工件至多有 $r$ 道这样的工序。
+We shift blocks of consecutive operations to spread machine loads.
+At each scale the integer part of a running sum determines which operations move together.
+The same sums bound the positions and the column norms in Li's signing algorithm~\cite{Li26}.
+The position bound gives $O(m/\hat p)$ batches of nominal length $\hat p$.
+To bound their duration, we track the load on each machine in an interval that shrinks to a batch.
+The normalized signing errors are summable, giving $O(B\hat p/m)$ time per batch and $O(B)$ per length.
+For Corollary~\ref{cor01}, we reduce the number of lengths by rounding more coarsely above $B/m$. Each job has at most $r$ operations above this threshold.
 
-\paragraph{流水车间下界（定理~\ref{thm02}）。}
-给定长为 $N$ 的 {\sc SAT} 输入，构造 $P=\Theta(\log N)$ 层机器。
-每个工件在每台机器上的基础工时均为一，在每层的一条线上选 $P$ 条子线。
-在每条选中子线上，工件取一档 $a\in[P]$，将 $V$ 个单位的差额工时均分到一条递增路径的 $s=4^a$ 个位置。
-工件在这些位置的专属机器上各加工 $1+V/s$ 个时间单位，故总工时为 $m+P^2V$。
+\paragraph{Flow-shop lower bound (Theorem~\ref{thm02}).}
+For a {\sc SAT} input of length $N$, we build $P=\Theta(\log N)$ layers of machines.
+Every job spends one base unit on every machine.
+In each layer it selects $P$ sublines of one line.
+On each selected subline it splits $V$ extra units equally among $s=4^a$ positions of an increasing path, for some level $a\in[P]$.
+At each such position its private machine processes it for $1+V/s$ units.
+The total processing time per job is $m+P^2V$.
 
-若公式可满足，则投影游戏的一致标号给出各工件的加工轮次，使同轮同子线上的工件取相同的档。
-这些工件的主工序同步开工，单位工序按机器和工件编号错开，工期至多为 $5P^2V$。
+For a satisfiable formula, a consistent labeling of a projection game assigns jobs to rounds so that those sharing a round and subline use the same level.
+We synchronize their main operations and stagger unit visits by machine and job indices, giving makespan at most $5P^2V$.
 
-若公式不可满足，固定任一调度，依次给各层分配长度为 $\Delta=\Theta(P^2V)$ 的时间窗。
-我们将证明，总有\emph{同一个工件}逐层错过时限。
-将每层的时间窗分成 $\lfloor P/2^{18}\rfloor$ 个长度为 $\Theta(PV)$ 的小窗。
-固定一条子线和一个小窗，我们估计有工件能在该窗内通过这条子线的档与种子组合所占的比例。
+For an unsatisfiable formula, fix any schedule and give successive layers consecutive windows of length $\Delta=\Theta(P^2V)$.
+We show that \emph{one job} misses every deadline.
+Divide each window into $\lfloor P/2^{18}\rfloor$ small windows of length $\Theta(PV)$.
+We bound the fraction of level--seed pairs with a job traversing a given subline in a given small window.
 
-在同一位置，主工序越长，专属机器越靠后。
-若两道长度不同的主工序重叠，较短工序所属的工件必须等较长工序结束后才能访问其机器。
-我们用嵌套的时间网格将这种等待转化为沿路径严格递增的时间槽。
-由引理~\ref{lem03}，若某档至少 $7/8$ 的路径种子可读，则该档平均每个位置至少占用 $\Omega(s)$ 个槽，每个槽计费 $V/s$。
-对互不相交的极大区间求和，得到各档的平均通过率至多为 $8/9$（引理~\ref{lem05}）。
+At each position we order private machines by increasing length of the main operation.
+If two main operations of different lengths overlap, the job with the shorter one cannot visit the other machine until the longer operation finishes.
+Nested grids turn these waits into strictly increasing time slots.
+By Lemma~\ref{lem03}, reading a constant fraction ($7/8$) of a level's paths costs $\Omega(s)$ slots per position on average, each charged $V/s$.
+Summing over disjoint maximal intervals limits the mean passing fraction to $8/9$ (Lemma~\ref{lem05}).
 
-线性检验将子线和档的选择关联起来。
-将通过率函数正交分解，以各分量的平方范数为权，由引理~\ref{lem04} 得到各层共用的检验参数。
-即使在内层的每一步都选取最有利的小窗，对入边和偏移量取平均后，通过概率仍与一相差一个正常数。
-内层游走每次检验失败就将小窗编号加一。
-谱界控制了此前的检验结果对当前检验的影响。
-每层中都有常数比例的字母阻止工件按时通过，且有一条外层游走在每层都命中这些字母。
-对应工件通过第一条所选线时已晚于 $\Delta$，逐层归纳可知通过最后一条所选线时已晚于 $P\Delta=\Omega(P^3V)$。
-游走和附录~\ref{sec14} 的路径共需 $O(P)$ 位种子，故 $m=2^{\Theta(P)}$，近似间隙为 $\Omega(P)=\Omega(\log m)$。
+The linear tests couple the choice of subline and level.
+We decompose the passing fractions into orthogonal components and use their squared norms as weights in Lemma~\ref{lem04} to choose common test parameters for all layers.
+Even with the most favorable window at each inner step, averaging over the incoming edge and offset bounds the passing probability away from one.
+An inner walk advances a window counter on each failed test.
+The spectral bound limits the effect of earlier outcomes on the current test.
+An outer walk hits the resulting constant-density set of obstructing choices in each layer.
+Its job finishes the first selected line after $\Delta$ and, inductively, the last after $P\Delta=\Omega(P^3V)$.
+The walks and the paths constructed in Appendix~\ref{sec14} use $O(P)$ seed bits, giving $m=2^{\Theta(P)}$ and a gap of $\Omega(P)=\Omega(\log m)$.
 
-\paragraph{允许回访的作业车间（定理~\ref{thm03}）。}
-将工件分成 $m$ 组，每场从每组选一件，比较它们对布尔约束的局部回答。
-若有满足赋值，平移各件的候选序列就能让同场工件全部同答。
-反过来，若同答的工件对很多，仅从一件的同答邻居就能恢复一个违反很少约束的赋值。
+\paragraph{Job-shops with revisits (Theorem~\ref{thm03}).}
+We divide the jobs into $m$ groups and arrange meetings with one job from each group.
+The jobs compare local answers to Boolean constraints.
+A satisfying assignment lets us shift each job's list of candidates so that the participants agree at every meeting.
+Conversely, if many pairs agree, we can satisfy almost all the constraints using just the neighbors of a single job.
 
-我们用一个排列编码每个答案，由排列决定长短工序的先后次序。
-不同排列的公共子序列很短，而必经的单位工序限制了不同长度的主工序之间的重叠。
-为处理进度不同的工件，每当有一件更换候选，就在此处切开时间轴。
-在每个时间段内，可对各件当前的候选应用同答工件对的数量上界。
+A permutation encodes each answer by the order of long and short operations.
+Distinct permutations have short common subsequences, and mandatory visits limit overlap between operations of different lengths.
+To count agreements even when jobs progress at different rates, we cut the schedule whenever any job changes candidates.
+Within each interval we can apply the bound on agreeing pairs to the current candidates.
 
-\paragraph{开放车间下界（定理~\ref{thm04}）。}
-我们将 $3$-SAT 转成非全等子句，用两道工时为 $3$ 的工序的先后顺序编码一个真值。
-即使有七个槽，仍能将每个变量及其否定的取值传递到各次出现。
-从每次出现到子句的路径将工时为 $2$ 的读出工序限制在前五个槽或后五个槽中，分别对应真文字和假文字。
-每个子句的三道读出工序共需六个槽，故真、假两种取值必须同时出现。
-反过来，若每个子句都含有真、假两种取值，则该赋值给出六槽调度。
-八个槽总是足够。
+\paragraph{Open-shop lower bound (Theorem~\ref{thm04}).}
+We convert $3$-SAT to not-all-equal clauses and encode a truth value by the order of two operations of length $3$.
+Linked paths propagate the value of each variable and its negation to all their occurrences even in seven slots.
+A path from each occurrence to its clause restricts the length-$2$ readout to the first five slots for a true literal and the last five for a false one.
+The three readouts at a clause need six slots, forcing both truth values to occur.
+Conversely, an assignment with both truth values in each clause gives a six-slot schedule.
+Eight slots always suffice.
 
-\subsection{相关工作}
+\subsection{Related work}
 
-\paragraph{无回访作业车间的近似算法。}
-Shmoys、Stein 和 Wein~\cite{SSW94} 首次为一般作业车间给出了具有多对数近似比的随机和确定性多项式时间算法。
-Goldberg 等人~\cite[Theorem~1.2(a)]{GPS01} 改进了确定性算法的近似比，其界取决于机器数 $m$、每个工件的最大工序数 $u$ 和最大工时 $p_{\max}$。
-在无回访作业车间中，$u \le m$，因而 $\min\{mu,p_{\max}\} \le m^2$。
-代入这两个界即得上文的 $O((\log m/\log\log m)^2)$ 近似比。
+\paragraph{Approximating acyclic job-shops.}
+Shmoys, Stein, and Wein~\cite{SSW94} gave the first randomized and deterministic polynomial-time algorithms with polylogarithmic approximation ratios for general job-shops.
+Goldberg and coauthors~\cite[Theorem~1.2(a)]{GPS01} improved the deterministic guarantee in terms of $m$, the maximum number $u$ of operations per job, and the maximum processing time $p_{\max}$.
+In an acyclic job-shop, $u \le m$ and hence $\min\{mu,p_{\max}\} \le m^2$.
+Substituting these bounds gives the $O((\log m/\log\log m)^2)$ approximation quoted above.
 
-另一类工作用最大负载 $B$ 刻画工期上界。
-Feige 和 Scheideler~\cite{FS98} 证明，无回访作业车间存在工期为 $O(B\log B\log\log B)$ 的调度。
-Czumaj 和 Scheideler~\cite[Theorem~3(1)]{CS00} 利用 Lov\'asz 局部引理的算法版本，给出了随机多项式时间算法。
-对任意固定的 $\delta > 0$ 和充分大的 $B$，其工期为 $O(B\log B(\log\log B)^{1+\delta})$。
-即使只有两台机器，$B$ 也可以任意大。
+A second line of work bounds the makespan in terms of the maximum load $B$.
+For acyclic job-shops, Feige and Scheideler~\cite{FS98} proved the existence of schedules of makespan $O(B\log B\log\log B)$.
+Using an algorithmic version of the Lov\'asz local lemma, Czumaj and Scheideler~\cite[Theorem~3(1)]{CS00} gave a randomized polynomial-time algorithm with makespan $O(B\log B(\log\log B)^{1+\delta})$ for any fixed $\delta > 0$ and sufficiently large $B$.
+Even on two machines, $B$ can be arbitrarily large.
 
-\paragraph{工时与参数 $h$ 和 $r$。}
-对于单位工时，Leighton、Maggs 和 Rao~\cite{LMR94} 证明，任何无回访作业车间实例都存在工期为 $O(B)$ 的调度。
-Leighton、Maggs 和 Richa~\cite{LMR99} 给出了随机多项式时间构造。
-若 $p_{\max}$ 有界，Goldberg 等人~\cite[Theorems~1.2(b) and~1.3(a)]{GPS01} 的确定性算法对一般作业车间达到 $O(\log m/\log\log m)$ 近似比。
-在无回访情形下，每个工件在每台机器上的总工时至多为 $p_{\max}$，因而他们的随机算法以高概率达到常数近似比。
+\paragraph{Processing times and the parameters $h$ and $r$.}
+For unit processing times, Leighton, Maggs, and Rao~\cite{LMR94} proved that every acyclic job-shop admits a schedule of makespan $O(B)$.
+Leighton, Maggs, and Richa~\cite{LMR99} gave a randomized polynomial-time construction.
+For bounded $p_{\max}$, Goldberg and coauthors~\cite[Theorems~1.2(b) and~1.3(a)]{GPS01} gave a deterministic $O(\log m/\log\log m)$ approximation for general job-shops.
+Their randomized algorithm achieves a constant factor with high probability in the acyclic case, since each job requires at most $p_{\max}$ time on each machine.
 
-即使工时种数 $h$ 有界，正工时之比仍可任意大。
-Feige 和 Scheideler~\cite[Theorem~1.1(2)]{FS98} 证明，固定 $h$ 时，无回访作业车间存在工期为 $O_h(B)$ 的调度，其隐常数随 $h$ 指数增长。
-推论~\ref{cor01} 给出的确定性算法将对 $h$ 的依赖降为线性，同时给出关于 $r$ 的保证。
+Bounding the number $h$ of distinct processing times allows arbitrarily large ratios between positive lengths.
+For fixed $h$, Feige and Scheideler~\cite[Theorem~1.1(2)]{FS98} proved an $O_h(B)$ existence bound for acyclic job-shops with exponential dependence on $h$.
+Corollary~\ref{cor01} gives a deterministic construction with linear dependence on $h$ and a simultaneous guarantee in terms of $r$.
 
-Friggstad 等人~\cite{FGK19} 研究了每个工件在实际访问的各台机器上工时相同的无回访作业车间。
-他们按工时对工件分组，将各组分别化为单位工时实例进行调度，得到 $O(\log(1 + \min\{nu,p_{\max}\}))$ 近似算法。
+Friggstad and coauthors~\cite{FGK19} considered acyclic job-shops in which each job takes the same time on every machine it visits.
+They group jobs by processing time and schedule each group as a unit-time instance, obtaining an $O(\log(1 + \min\{nu,p_{\max}\}))$ approximation.
 
-即使工件在所访问的机器上工时相同，Feige 和 Scheideler~\cite{FS98} 仍在允许跳站的情形下构造出了 ${\rm OPT} = \Omega(B\log B/\log\log B)$ 的实例。
-这说明了定义 $r$ 时将未访问机器的工时记为零的原因。
-若工件 $j$ 跳过一台机器，则 $\lambda_j = 0$，其所有正工时工序都计为长工序。
+Even with equal processing times within each job, Feige and Scheideler~\cite{FS98} exhibited instances with skipped machines and ${\rm OPT} = \Omega(B\log B/\log\log B)$.
+This explains why we include zeros for skipped machines in the definition of $r$.
+If job $j$ skips a machine, then $\lambda_j = 0$ and all its positive operations count as long.
 
-$h$ 和 $r$ 不能由彼此控制。
-若所有工件都访问全部机器，同一工件的各道工序等长，不同工件的工时互异，则 $h = n$ 而 $r = 0$。
-若只有一个工件，其中一道工序的工时为一，其余 $m - 1$ 道工序的工时均为二，则 $h = 2$ 且 $r = m - 1$。
+Neither $h$ nor $r$ bounds the other.
+If every job visits all machines and has a distinct processing time that is constant along its route, then $h = n$ and $r = 0$.
+A single job with one unit operation and $m - 1$ operations of length two has $h = 2$ and $r = m - 1$.
 
-\paragraph{允许跳站与必须访问所有机器。}
-Williamson 等人~\cite{WHH97} 证明流水车间 $5/4$ 下界的构造只用到单位工序和零工时访问，详见\href{https://pure.tue.nl/ws/files/2365605/427138.pdf\#page=14}{技术报告中的定理~8 和推论~9}。
-由此可推出正工时下的同一下界。
-将单位工时放大到 $L$，再将零工时改为一。
-在四槽整数调度的槽边界处按工件的工序顺序串行插入新增访问，工期至多为 $4L+nm$。
-另一种情形下，删去新增访问后工期仍至少为 $5L$。
-取 $L$ 为 $nm$ 的充分大倍数，即可排除任意给定的小于 $5/4$ 的近似比。
+\paragraph{Skipping machines and mandatory visits.}
+The $5/4$ flow-shop lower bound of Williamson and coauthors~\cite{WHH97} uses only unit operations and zero-length visits (\href{https://pure.tue.nl/ws/files/2365605/427138.pdf\#page=14}{technical report, Theorem~8 and Corollary~9}).
+It also gives a $5/4$ bound for positive lengths.
+Scale ones to $L$ and replace zeros by ones.
+In a four-slot integral schedule, insert the new visits serially in job order at slot boundaries, giving makespan at most $4L+nm$.
+In the other case, deleting them leaves makespan at least $5L$.
+Taking $L$ a large enough multiple of $nm$ excludes any fixed ratio below $5/4$.
 
-若工时长短不一，原工序就可能跨越槽边界，阻碍新增访问。
-Mastrolilli 和 Svensson~\cite[Section~3.2]{MS11} 的归约利用了工件可以跳过某些机器这一条件。
-对于允许跳站的模型，他们在 ${\rm P}\ne{\rm NP}$ 的假设下排除了常数近似算法，又在关于零错误随机拟多项式时间的更强假设下，对任意固定的 $0<\varepsilon<1$ 排除了 $O((\log B)^{1-\varepsilon})$ 近似算法~\cite[Theorems~1.2 and~1.3]{MS11}。
+With unequal lengths, an operation can straddle a slot boundary and block an inserted visit.
+The reduction of Mastrolilli and Svensson~\cite[Section~3.2]{MS11} uses the freedom to skip some machines.
+For this model they ruled out constant-factor approximations under ${\rm P}\ne{\rm NP}$ and $O((\log B)^{1-\varepsilon})$ approximations for fixed $0<\varepsilon<1$ under a stronger assumption on zero-error randomized quasi-polynomial time~\cite[Theorems~1.2 and~1.3]{MS11}.
 
-\paragraph{允许回访的作业车间。}
-对于允许回访的单位工时作业车间，Bansal、Kimbrel 和 Sviridenko~\cite{BKS06} 给出了随机近似算法，机器数任意时近似比为 $O(\log m/\log\log m)$，机器数固定时为 $2 + \varepsilon$。
-Haeupler 等人~\cite{HPR24} 研究了这一单位工时模型下的局部调度。
-设可用的路线集合预先给定，路线条数、路线长度和工件数均以 $m$ 的多项式为上界。
-他们证明，对每个这样的路线集合，都存在一条确定性的无状态局部调度规则，使所有采用这些路线的实例的工期均为 $B(\log m)^{O(1)}$（\href{https://arxiv.org/pdf/2403.07410\#page=16}{完整版推论~5.4}）。
+\paragraph{Repeated visits.}
+For unit processing times with revisits, Bansal, Kimbrel, and Sviridenko~\cite{BKS06} gave randomized approximations with ratios $O(\log m/\log\log m)$ for arbitrary $m$ and $2 + \varepsilon$ for fixed $m$.
+Haeupler and coauthors~\cite{HPR24} studied local scheduling in the same unit-time model.
+Suppose that the number of available routes, their lengths, and $n$ are polynomially bounded in $m$.
+For each such route family, there exists a deterministic stateless local rule that achieves makespan $B(\log m)^{O(1)}$ for every job set using these routes (\href{https://arxiv.org/pdf/2403.07410\#page=16}{Corollary~5.4 of the full version}).
 
-对于一般工时，Jansen、Solis-Oba 和 Sviridenko~\cite{JSS03} 在 $m$ 和 $u$ 均固定时给出了线性时间 PTAS。
-若各工件的共同路线为 $(1,\ldots,m)^b$，则 $u = mb$，故固定 $m$ 和 $b$ 时可直接应用该算法。
-对于回流流水车间，Yu 和 Pinedo~\cite{YP20} 在机器有序或比例工时的条件下，给出了各工件具有共同路线时的最优循环调度。
+For general processing times, Jansen, Solis-Oba, and Sviridenko~\cite{JSS03} gave a linear-time PTAS when both $m$ and $u$ are fixed.
+On the common route $(1,\ldots,m)^b$, this applies when $m$ and $b$ are fixed, since $u = mb$.
+For flow-shops with reentry, Yu and Pinedo~\cite{YP20} identified optimal cyclic schedules for jobs with a common route under machine-ordered or proportionate processing times.
 
-Mastrolilli 和 Svensson~\cite[Theorems~1.4 and~1.5]{MS11} 证明，当 $m$ 为输入的一部分时，在任意常数因子内近似一般作业车间问题是 NP 困难的。
-对两台机器，他们证明，除非 ${\rm NP}\subseteq{\rm DTIME}(L^{O(\log L)})$，否则不存在 PTAS，其中 $L$ 为输入长度。
-他们还将一般作业车间是否存在 $O(\log B)$ 近似算法列为公开问题~\cite[Section~5, question~(1)]{MS11}。
+Mastrolilli and Svensson~\cite[Theorems~1.4 and~1.5]{MS11} proved that general job-shops are NP-hard to approximate within any constant factor when $m$ is part of the input.
+For two machines they ruled out a PTAS unless ${\rm NP}\subseteq{\rm DTIME}(L^{O(\log L)})$, where $L$ denotes input length.
+They also asked whether general job-shops admit an $O(\log B)$ approximation~\cite[Section~5, question~(1)]{MS11}.
 
-他们用一个 $B = 3^m$ 且 ${\rm OPT} \ge mB/2$ 的例子~\cite[Section~2.1]{MS11} 说明回访频率如何限制工件间的加工重叠。
-该例中，零工时访问也必须等待机器空闲。
-定理~\ref{thm03} 用单位工序强制工件等待，并用工时的排列编码每场的回答。
-若 $b$ 可随输入增长，则在 SH 下，对每个固定的 $m \ge 2$，确定性多项式时间算法的最优近似比均为 $m$。
+Their example with $B = 3^m$ and ${\rm OPT} \ge mB/2$~\cite[Section~2.1]{MS11} illustrates how visit frequencies limit overlap between jobs.
+In that example even a zero-length visit must wait for an idle machine.
+In Theorem~\ref{thm03}, unit visits enforce these waits, and a permutation of processing times encodes the answers at each meeting.
+When $b$ can grow with the input, the optimal deterministic polynomial-time approximation ratio under SH is $m$ for every fixed $m \ge 2$.
 
-\paragraph{开放车间的短工期调度。}
-Williamson 等人~\cite{WHH97} 将单调非全等 $3$-SAT 归约到 $(4,5)$ 情形。
-他们用两道工时为 $2$ 的工序占满四个槽，以先后顺序编码一个真值。
-Woeginger~\cite[Open Problem~12]{Woe18} 将 $(6,8)$ 列为最小的若干未决情形之一。
-在我们的归约中，即使比满足赋值所需的工期多给一个槽，也必须能从调度中恢复一致的赋值。
+\paragraph{Short open-shop schedules.}
+Williamson and coauthors~\cite{WHH97} reduced monotone not-all-equal $3$-SAT to the $(4,5)$ case.
+Two operations of length $2$ fill four slots and encode a truth value by their order.
+Woeginger~\cite[Open Problem~12]{Woe18} singled out $(6,8)$ as one of the smallest open cases.
+Our reduction has to recover a consistent assignment even when the schedule has one more slot than a satisfying assignment needs.
 
-\subsection{文章结构}
+\subsection{Organization of the paper}
 
-第~\ref{sec02} 节给出无回访作业车间算法及其分析。
-第~\ref{sec22} 节从 {\sc SAT} 直接归约证明流水车间的匹配下界，所用的递增路径引理见附录~\ref{sec14}。
-第~\ref{sec23} 节推导关于 $h$ 和 $r$ 的界。
-第~\ref{sec25} 节证明允许回访的作业车间的近似阈值。
-第~\ref{sec13} 节证明开放车间下界。
-第~\ref{sec24} 节总结上述结果。\footnote{我们使用 OpenAI Codex 辅助推导和核查证明，详见“声明”一节。}
+Section~\ref{sec02} gives the acyclic job-shop algorithm and its analysis.
+Section~\ref{sec22} proves the matching lower bound for flow-shops by a direct reduction from {\sc SAT} using Lemma~\ref{lem03}, proved in Appendix~\ref{sec14}.
+Section~\ref{sec23} treats $h$ and $r$.
+Section~\ref{sec25} proves the threshold for job-shops with revisits.
+Section~\ref{sec13} gives the open-shop reduction.
+Section~\ref{sec24} concludes.\footnote{We used OpenAI Codex to develop and check proofs.
+See the Declarations section for details.}
 
-\section{无回访作业车间的 \texorpdfstring{$O(\log m)$}{O(log m)} 近似上界}\label{sec02}
+\section{An \texorpdfstring{$O(\log m)$}{O(log m)} upper bound for acyclic job-shops}\label{sec02}
 
-我们采用 Feige 和 Scheideler~\cite{FS98} 以及 Czumaj 和 Scheideler~\cite{CS00} 的多尺度延迟方法。
-在每个尺度上，沿各工件的路线扫描一次，即可确定哪些工序一起平移，以及该尺度对初始位置的贡献。
+We use multiscale delays as in Feige and Scheideler~\cite{FS98} and Czumaj and Scheideler~\cite{CS00}.
+At each scale, one pass along each route determines both the blocks that move together and their contribution to the initial positions.
 
-\subsection{算法}
+\subsection{Algorithm}
 
-\paragraph{第一步，舍入工时。}
-由观察~\ref{obs01}，删去零工时工序，保持各工件其余工序的先后次序，暂不考虑空工件。
-记 $J_j,M_i$ 分别为工件 $j$ 和机器 $i$ 的剩余工序集。
-取 $\Delta_m = B/m$，令 $D_m$ 为不小于 $m$ 的最小二幂。
-对工序 $o=(i,j)$，定义名义长度 $\hat p_o$ 和系数 $c_o$ 为
+\paragraph{Step 1. Round the processing times.}
+By Observation~\ref{obs01}, delete zero-length operations, retaining the route order in each job, and ignore empty jobs.
+Write $J_j,M_i$ for the remaining operations of job $j$ and machine $i$, respectively.
+Set $\Delta_m = B/m$ and let $D_m$ be the least power of two at least $m$.
+Give operation $o=(i,j)$ nominal length $\hat p_o$ and coefficient $c_o$ defined by
 \[
  \hat p_o = \min\{2^s : s \in\mathbb Z_{\ge 0},\ p_{ij} \le 2^s \Delta_m\},
  \qquad c_o = \frac {p_{ij}}{\Delta_m \hat p_o}.
 \]
-分批时使用名义长度 $\hat p_o$，加工时仍用实际工时 $\Delta_m\hat p_o c_o$。
+We use $\hat p_o$ to form batches and retain the actual processing time $\Delta_m\hat p_o c_o$ for scheduling.
 
-\paragraph{第二步，分块并确定初始位置。}
-对各轮 $H=D_m,D_m/2,\ldots,1$，分别沿每个工件的路线扫描。
-若 $\hat p_o\le H$，则工序 $o$ 的权重为 $(d_o+1)w_{d_o}^2$，其中 $d_o=\log(H/\hat p_o)$，$w_d=(3/5)^d$。
-其余工序的权重为零。
-记 $k_H(o)$ 为该工件截至 $o$（含 $o$）的权重前缀和的整数部分。
-同一工件中 $k_H(o)$ 相同的工序构成第 $H$ 轮的一个块 $U$。
-工序 $o$ 的初始位置为 $3\sum_H H k_H(o)$。
+\paragraph{Step 2. Form blocks and set initial positions.}
+For each round $H=D_m,D_m/2,\ldots,1$, scan each job in route order.
+An operation $o$ with $\hat p_o\le H$ has weight $(d_o+1)w_{d_o}^2$, where $d_o=\log(H/\hat p_o)$ and $w_d=(3/5)^d$.
+Other operations have weight zero.
+Let $k_H(o)$ be the integer part of the cumulative weight in the job up to and including $o$.
+Operations in the same job with the same $k_H(o)$ form a block $U$ for round $H$.
+The initial position of $o$ is $3\sum_H H k_H(o)$.
 
-\paragraph{第三步，平移各块并确定标号。}
-按 $H$ 从大到小逐轮平移。
-第 $H$ 轮构造一个矩阵，本轮的每个块 $U$ 对应一列。
-对块内机器 $i$ 上满足 $\hat p_o\le H$ 的工序 $o$，依次取 $L=\hat p_o,2\hat p_o,\ldots,H$，找出包含其当前位置的二进区间 $I=[bL,(b+1)L)$，其中 $b$ 为整数。
-在每个对应行 $(i,\hat p_o,I)$ 的第 $U$ 列填入 $w_{d_o}c_o$。
-仅保留涉及的行，其余矩阵元置零。
-若矩阵有行，则将矩阵除以 $2$，再用 Li 的确定性向量平衡算法~\cite[Theorem~1.1]{Li26} 给各列赋予符号 $\pm1$。
-正号块右移 $H$，负号块不动。
-若矩阵无行，则所有块不动。
+\paragraph{Step 3. Shift blocks and assign labels.}
+Process the rounds in decreasing order of $H$.
+In round $H$ form a matrix with one column per block $U$ of the current partition.
+For each $o\in U$ on machine $i$ with $\hat p_o\le H$, consider the dyadic intervals $I=[bL,(b+1)L)$ containing its current position, one for each $L=\hat p_o,2\hat p_o,\ldots,H$ with $b$ integral.
+Enter $w_{d_o}c_o$ in column $U$ of each row $(i,\hat p_o,I)$.
+Keep only rows encountered and fill unused entries with zeros.
+If the matrix has rows, divide it by two and use Li's deterministic vector balancing algorithm~\cite[Theorem~1.1]{Li26} to assign a sign in $\{-1,1\}$ to each column.
+Shift each positive block to the right by $H$ and leave each negative block in place.
+If the matrix has no rows, leave all blocks in place.
 
-本轮平移后，将名义长度为 $\hat p=H$ 的各道工序的位置向下舍入到 $\hat p$ 的整数倍，得到标号 $z$。
-后续各轮即使移动该工序，也保留这个标号。
+After the shift, give each operation of nominal length $\hat p=H$ the label $z$ obtained by rounding its position down to a multiple of $\hat p$.
+Keep this label fixed even if later rounds move the operation.
 
-\paragraph{第四步，按批调度。}
-按 $(z,\hat p)$ 分批，从时刻零起按字典序连续执行各批。
-批内各机并行，每台机器按工件编号连续加工。
-按观察~\ref{obs01} 恢复零工时工序。
+\paragraph{Step 4. Schedule the batches.}
+Batch operations by $(z,\hat p)$ and run the batches consecutively from time zero in lexicographic order.
+Within a batch, machines work in parallel, each processing its operations consecutively by job index.
+Restore zero-length operations by Observation~\ref{obs01}.
 
-\paragraph{运行时间。}
-每个工件至多访问每台机器一次，故工序总数至多为 $N_{\rm op}=nm$。
-由 $p_{ij}\le B$，逐次加倍可求得 $1\le\hat p_o\le D_m<2m$。
-权重 $(d+1)(9/25)^d$ 从 $1$ 开始递减，故每加一项，$k_H$ 至多增加一，用一次比较即可更新。
-由 $k_H(o)\le m$ 和 $\sum_H H<2D_m$，各位置均为 $O(mD_m)$。
-因此先逐次加倍确定位置所在范围，再二分查找，用 $O(\log m)$ 次比较和算术运算即可确定一个二进区间或标号。
+\paragraph{Running time.}
+Put $N_{\rm op}=nm$, an upper bound on the number of operations since each job visits each machine at most once.
+Doubling finds $1\le\hat p_o\le D_m<2m$ since $p_{ij}\le B$.
+The weights $(d+1)(9/25)^d$ decrease from $1$, so each addition increases $k_H$ by at most one and a comparison suffices to update it.
+Since $k_H(o)\le m$ and $\sum_H H<2D_m$, all positions remain $O(mD_m)$.
+By doubling to bracket the position and then bisecting, we find a dyadic interval or a label in $O(\log m)$ comparisons and arithmetic operations.
 
-每轮至多有 $N_{\rm op}$ 列，每道工序对每种二进长度至多贡献一项，故至多有 $O(N_{\rm op}\log(2N_{\rm op}))$ 行。
-两两比较行标三元组，$O(\log m)$ 轮共需 $O(N_{\rm op}^2\log^3(2N_{\rm op}))$ 次运算。
-计入分块、构造矩阵和按批调度后，除向量平衡外的工作合计需要 $O(N_{\rm op}^3)$ 次运算。
-对任意固定且可达到的矩阵乘法指数 $\omega_{\rm MM}>2$，Li 的算法~\cite[Theorem~1.1]{Li26} 每轮使用
+Each round has at most $N_{\rm op}$ columns.
+Each operation contributes at most one entry per dyadic length, giving $O(N_{\rm op}\log(2N_{\rm op}))$ rows.
+Comparing all pairs of row triples over the $O(\log m)$ rounds takes $O(N_{\rm op}^2\log^3(2N_{\rm op}))$ operations.
+Including the partitions, matrix construction and batch ordering, the work outside vector balancing takes $O(N_{\rm op}^3)$ operations.
+For any fixed attainable matrix multiplication exponent $\omega_{\rm MM}>2$, Li's algorithm~\cite[Theorem~1.1]{Li26} uses
 $O(N_{\rm op}^2\log(2N_{\rm op})+N_{\rm op}^{\omega_{\rm MM}+2}\log^3(2N_{\rm op}))$
-次算术运算和比较。
-取 $\omega_{\rm MM}<2.372$（见 Li~\cite[Section~2]{Li26}），包括轮数在内的对数因子均可吸收，总计 $O(N_{\rm op}^{4.372})$ 次基本运算。
-只有输入中列出的工序贡献行或列，且仅有 $O(\log m)$ 个尺度，故矩阵的行列数均为输入长度的多项式。
-由于 $d_o=O(\log m)$，矩阵元 $w_{d_o}c_o$ 的有理数编码长度有多项式上界。
-平移只用到向量平衡返回的符号，故采用 Li 的有理数实现时，整个算法的比特复杂度为多项式。
+arithmetic operations and comparisons per round.
+Choosing $\omega_{\rm MM}<2.372$ as in Li~\cite[Section~2]{Li26} absorbs the logarithmic factors, including the round count, into $O(N_{\rm op}^{4.372})$.
+The matrix dimensions are polynomial in the input length, since only listed operations contribute rows or columns and there are $O(\log m)$ scales.
+Since $d_o=O(\log m)$, each $w_{d_o}c_o$ has polynomial encoding length.
+Only the signs carry over to the shifts, so Li's polynomial-time implementation for rational inputs gives polynomial bit complexity throughout.
 
-\subsection{分析}
+\subsection{Analysis}
 
-若 $\hat p_o>1$，则由最小性得 $\hat p_o<2p_{ij}/\Delta_m$。
-故总有 $\hat p_o\le 2p_{ij}/\Delta_m+1$。
-每个工件至多有 $m$ 道工序，且各工件和各机器的负载均至多为 $B$，因此
+For $\hat p_o>1$, minimality gives $\hat p_o<2p_{ij}/\Delta_m$.
+Thus $\hat p_o\le 2p_{ij}/\Delta_m+1$ in all cases.
+Each job has at most $m$ operations, and the load of each job and machine is at most $B$, so
 \[
  0<c_o\le 1,\qquad \sum_{o\in J_j}\hat p_o\le 3m,\qquad
  \sum_{o\in M_i}\hat p_o c_o\le m.
 \]
 
 \begin{lemma}\label{lem01}
-沿每个工件的给定路线，工序批号严格递增。
-每种名义长度 $\hat p$ 对应 $O(m/\hat p)$ 批，每批在任一机器上的系数之和为 $O(1)$。
+Batch indices increase strictly along the prescribed route of each job.
+Each nominal length $\hat p$ gives $O(m/\hat p)$ batches, and in each batch the coefficients on any machine sum to $O(1)$.
 \end{lemma}
 
 \begin{proof}
-工件 $j$ 的每道工序的初始位置至多为
+For each operation of job $j$, the initial position is at most
 \[
  3\sum_{o\in J_j}\hat p_o\sum_{d\ge0}(d+1)(18/25)^d=O(m),
 \]
-因为尺度 $H=2^d\hat p_o$ 上的一个权重项至多贡献 $3H(d+1)w_d^2$。
-平移总量小于 $2D_m$。
+since a weight at scale $H=2^d\hat p_o$ contributes at most $3H(d+1)w_d^2$.
+All shifts together add less than $2D_m$.
 
-每轮的 $3H k_H(o)$ 加上本轮平移量后，沿工件路线仍不减。
-事实上，块号相同时平移量相同，块号增加时前一项至少增加 $3H$，平移量至多减少 $H$。
-在 $H=\hat p_o$ 这一轮，工序 $o$ 的权重为一，若有前一道工序，则块号较其增加一。
-因此二者的最终间距至少为 $2\hat p_o$。
-向下舍入的误差和确定标号后的平移总量各小于 $\hat p_o$，故 $o$ 的最终位置 $t$ 满足 $t-2\hat p_o<z\le t$。
-前一道工序的标号不超过其最终位置，因而严格小于 $z$。
-每种 $\hat p$ 的标号都是 $\hat p$ 的倍数，故至多有 $O(m/\hat p)$ 个。
+In each round the contribution $3H k_H(o)$ plus the shift is nondecreasing along the job.
+Indeed, equal indices give equal shifts, and a rise in the index adds at least $3H$ against a possible loss of $H$.
+At $H=\hat p_o$ the weight of $o$ is one, so its index rises by one from its predecessor, if any.
+Thus their final positions differ by at least $2\hat p_o$.
+Rounding loses less than $\hat p_o$ and all shifts after labeling total less than $\hat p_o$.
+Thus the final position $t$ of $o$ satisfies $t-2\hat p_o<z\le t$.
+The predecessor's label is at most its final position, hence strictly less than $z$.
+For each $\hat p$ there are only $O(m/\hat p)$ possible labels since they are multiples of $\hat p$.
 
-在一个块中，首项权重至多为一，其余权重之和小于一，因为前缀和的整数部分保持不变。
-块内各工序使用不同机器，故对应的行互不相交。
-因此矩阵除以 $2$ 之前的列范数平方为
+In a block the first weight is at most one and the remaining weights sum to less than one, since the integer part stays fixed.
+The operations use distinct machines and hence disjoint rows.
+Before division by two the squared column norm is therefore
 \[
  \sum_{o\in U:\,\hat p_o\le H}(d_o+1)w_{d_o}^2 c_o^2<2 .
 \]
-由 Li 的定理，原矩阵各行带符号和的绝对值均为 $O(1)$。
+Li's theorem thus bounds the absolute signed sum in each original row by a constant.
 
-固定批 $(z,\hat p)$，只计机器 $i$ 上名义长度为 $\hat p$ 的工序，每道质量为 $c_o$。
-对 $H=2D_m,D_m,\ldots,\hat p$，记 $\Phi_H$ 为第 $H$ 轮结束后区间
+Fix a batch $(z,\hat p)$.
+Give each operation of nominal length $\hat p$ on machine $i$ mass $c_o$.
+For $H=2D_m,D_m,\ldots,\hat p$, let $\Phi_H$ be $\hat p/H$ times the mass in
 \[
  I_H=[z+\hat p-H,z+\hat p)
 \]
-内的质量乘以 $\hat p/H$，其中 $2D_m$ 对应初始位置。
-由机器负载界得 $\Phi_{2D_m}\le m/(2D_m)\le 1/2$。
-另一端的 $\Phi_{\hat p}$ 恰为该批在机器 $i$ 上的质量。
+after round $H$, using the initial positions for $2D_m$.
+By the machine load bound, $\Phi_{2D_m}\le m/(2D_m)\le 1/2$.
+At the other end, $\Phi_{\hat p}$ is exactly the batch mass on $i$.
 
-第 $H$ 轮，$I_{2H}$ 左半 $I_H-H$ 的正号质量移入 $I_H$，右半 $I_H$ 的负号质量留在原处。
-两者之和恰为平移后 $I_H$ 内的质量。
-令 $d=\log(H/\hat p)$。
-每半的两端点均为 $\hat p$ 的倍数，故其中的极大二进子区间长度介于 $\hat p$ 和 $H$ 之间。
-每种长度至多有两个这样的子区间，合计至多 $2(d+1)$ 个，因为各父区间跨过一个端点且至多有一个极大子区间。
+In round $H$, the mass with positive sign in $I_H-H$ moves into $I_H$ and the mass with negative sign in $I_H$ stays there.
+These two halves of $I_{2H}$ account for all the mass in $I_H$ after the shift.
+Put $d=\log(H/\hat p)$.
+Each half has endpoints divisible by $\hat p$, so its maximal dyadic subintervals have lengths from $\hat p$ to $H$.
+There are at most two per length, hence at most $2(d+1)$ in all.
+Indeed, each parent crosses an endpoint and has at most one maximal child.
 
-每段内的正负质量之差等于相应行的带符号和除以 $w_d$，若该行未出现则为零，故这一差为 $O(1/w_d)$。
-每半送入 $I_H$ 的质量至多为自身质量的一半加 $O((d+1)/w_d)$。
-乘以 $\hat p/H$，再用 $\hat p/(Hw_d)=(5/6)^d$ 得
+On each piece the difference of positive and negative masses is the signed row sum divided by $w_d$, or zero if the row is absent.
+Thus the difference is $O(1/w_d)$.
+Each half contributes at most half its mass plus $O((d+1)/w_d)$ to $I_H$.
+Multiplying by $\hat p/H$ and using $\hat p/(Hw_d)=(5/6)^d$ gives
 \[
  \Phi_H \le \Phi_{2H} + O\bigl((d + 1)(5/6)^d\bigr).
 \]
-因 $\sum_{d\ge 0}(d+1)(5/6)^d$ 收敛，逐轮相加得 $\Phi_{\hat p}=O(1)$。
+Summing over the rounds gives $\Phi_{\hat p}=O(1)$ since $\sum_{d\ge 0}(d+1)(5/6)^d$ converges.
 \end{proof}
 
-\begin{proof}[定理~\ref{thm01} 的证明]
-由引理~\ref{lem01}，每个工件在每批至多出现一次，跨批按其给定路线加工。
-因此批内各机可独立加工，工时为整数保证所有工序（含恢复的工序）均在整数时刻开工。
-将系数和的界乘以 $\Delta_m\hat p$ 得每批耗时 $O(\Delta_m\hat p)$，同一长度的 $O(m/\hat p)$ 批共耗时 $O(B)$。
-长度至多有 $1+\lceil\log m\rceil$ 种，故 $C_{\max}=O(B\log m)$。
+\begin{proof}[Proof of Theorem~\ref{thm01}]
+By Lemma~\ref{lem01}, each job occurs at most once per batch and follows its prescribed route across batches.
+Thus the machines can work independently within a batch, and integer processing times give integral starts, including those restored.
+Multiplying the coefficient bound by $\Delta_m\hat p$ gives duration $O(\Delta_m\hat p)$ per batch.
+The $O(m/\hat p)$ batches of any one length take $O(B)$ time in total.
+There are at most $1+\lceil\log m\rceil$ lengths, so $C_{\max}=O(B\log m)$.
 \end{proof}
 
-\section{流水车间的 \texorpdfstring{$\Omega(\log m)$}{\unichar{937}(log m)} 近似下界}\label{sec22}
+\section{An \texorpdfstring{$\Omega(\log m)$}{\unichar{937}(log m)} lower bound for flow-shops}\label{sec22}
 
-为证明定理~\ref{thm02}，我们给出从布尔可满足性问题（{\sc SAT}）到 $F\Vert C_{\max}$ 的确定性多项式时间间隙归约。
-给定布尔公式 $\varphi$，问是否存在满足赋值。
-必要时与若干个 $x\vee\neg x$ 合取，使二进制编码长度 $N$ 超过固定阈值而不改变可满足性。
-取不小于 $\lceil\log_2 N\rceil$ 的最小素数 $P$。
-由伯特兰公设，$P=\Theta(\log N)$，试除法耗时 $(\log N)^{O(1)}$。
-将机器依次划分为 $P$ 层，每层再分为线和子线（表~\ref{tab02}）。
+We prove Theorem~\ref{thm02} by a deterministic polynomial-time gap reduction from {\sc SAT} to $F\Vert C_{\max}$.
+Given a Boolean formula $\varphi$, we ask whether it admits a satisfying assignment.
+Conjoin copies of $x\vee\neg x$ as needed to bring its binary length $N$ above a fixed threshold.
+Let $P$ be the least prime at least $\lceil\log_2 N\rceil$.
+By Bertrand's postulate, $P=\Theta(\log N)$ and trial division takes $(\log N)^{O(1)}$ time.
+The machines form $P$ layers of lines and sublines (Table~\ref{tab02}).
 
-第~\ref{sec03} 节和第~\ref{sec09} 节将 $\varphi$ 编码为线性检验。
-第~\ref{sec10} 节构造 $m=2^{\Theta(P)}$ 台机器，每条选中子线的差额工时为 $V$。
-满足赋值给出工期至多为 $5P^2V$ 的调度。
-若公式不可满足，则由第~\ref{sec11} 节和第~\ref{sec12} 节得工期下界 $\Omega(P^3V)$，故间隙为 $\Omega(P)$ 倍。
+Sections~\ref{sec03} and~\ref{sec09} encode $\varphi$ by linear tests.
+Section~\ref{sec10} constructs $m=2^{\Theta(P)}$ machines, with $V$ units of excess work per selected subline.
+A satisfying assignment gives makespan at most $5P^2V$.
+For unsatisfiable formulas, Sections~\ref{sec11} and~\ref{sec12} give a lower bound of $\Omega(P^3V)$, hence a gap of $\Omega(P)$.
 
 \begin{table}[!htbp]
-\caption{流水车间归约中的主要记号}\label{tab02}
+\caption{Notation for the flow-shop reduction}\label{tab02}
 \centering
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-记号 & 含义 & 章节 \\
+Notation & Meaning & Section \\
 \midrule
-$N,P$ & 公式编码长度与不小于 $\lceil\log_2 N\rceil$ 的最小素数 & \ref{sec22} \\
-$G,\,e=(x,y)$ & 平行重复后的投影游戏及一条从左到右的边 & \ref{sec09} \\
-$W_e,\,A_{e,u}$ & 检验 $(e,u)$ 的行空间与通过检验的向量集 & \ref{sec09} \\
+$N,P$ & Formula length and the least prime $\ge\lceil\log_2 N\rceil$ & \ref{sec22} \\
+$G,\,e=(x,y)$ & Repeated projection game and an edge from left to right & \ref{sec09} \\
+$W_e,\,A_{e,u}$ & Row space and accepted vectors for the test $(e,u)$ & \ref{sec09} \\
 \midrule
-$(\nu,x),\,(\nu,x,\ell,z)$ & 第 $\nu$ 层的一条线及其第 $\ell$ 个内层位置上的子线 & \ref{sec10} \\
-$J_0,\,\Omega$ & 每条子线的位置数与路径种子集 & \ref{sec09} \\
-$s_a=4^a$ & 第 $a$ 档路径上的主工序数 & \ref{sec10} \\
-$V,\,q_a=V/s_a$ & 工件在选中子线及单道主工序上超出单位工时的部分 & \ref{sec10} \\
+$(\nu,x),\,(\nu,x,\ell,z)$ & Line in layer $\nu$ and subline at inner position $\ell$ & \ref{sec10} \\
+$J_0,\,\Omega$ & Number of positions per subline and set of path seeds & \ref{sec09} \\
+$s_a=4^a$ & Number of main operations on a level-$a$ path & \ref{sec10} \\
+$V,\,q_a=V/s_a$ & Excess per selected subline and per main operation & \ref{sec10} \\
 \midrule
-$J_{\rm win},\,\Gamma$ & 每层的小窗数与每个小窗的长度 & \ref{sec11} \\
-$\Delta=J_{\rm win}\Gamma$ & 每层大窗的长度 & \ref{sec11} \\
-$g_{\ell\,w}(z,a)$ & 子线 $(\ell,z)$ 上第 $a$ 档在小窗 $w$ 内通过的种子比例 & \ref{sec11} \\
-$\mu_{\nu,x}(d)$ & 线 $(\nu,x)$ 上向量 $d$ 的权重 & \ref{sec11} \\
+$J_{\rm win},\,\Gamma$ & Number of small windows per layer and length of each & \ref{sec11} \\
+$\Delta=J_{\rm win}\Gamma$ & Length of the outer window of one layer & \ref{sec11} \\
+$g_{\ell\,w}(z,a)$ & Fraction of seeds passing on $(\ell,z)$ at level $a$ in window $w$ & \ref{sec11} \\
+$\mu_{\nu,x}(d)$ & Weight of vector $d$ on line $(\nu,x)$ & \ref{sec11} \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\subsection{带局部验证电路的低度投影游戏}\label{sec03}
+\subsection{Low-degree projection games with local verification circuits}\label{sec03}
 
-检验为每条基础入边的计算记录逐比特设置列，故须同时限制电路大小和顶点度数。
+The tests use one column per transcript bit on each incoming base edge, so we bound circuit size and vertex degrees.
 
-在二部多重图上的投影游戏中，给定左标号，每条边至多接受一个右标号。
-游戏值为同一标号方案能满足的最大边比例。
-删去孤立点，边均计重数。
+In a projection game on a bipartite multigraph, each edge maps each left label to at most one acceptable right label.
+The value is the maximum fraction of edges satisfied by a labeling.
+We discard isolated vertices and count edges with multiplicity.
 
 \begin{lemma}\label{lem02}
-存在固定整数 $\zeta\ge1$，使得下述结论成立。
-令 $T_*=2\lceil P^{1/\zeta}\rceil$，$L=P^{1/16}$。
-存在从 {\sc SAT} 到投影游戏的确定性多项式时间归约，公式可满足时游戏的值为一，否则至多为 $T_*^{-2}$。
-最大左度、最大右度、每个标号的比特长度及每个左顶点的验证电路描述长度均不超过 $L$。
-每个左标号都是一个右标号元组，每条关联边对应一个分量。
-若局部电路接受该元组，则各条边投影到相应分量，否则所有关联边均不被满足。
+There is a fixed integer $\zeta\ge1$ with the following property.
+Put $T_*=2\lceil P^{1/\zeta}\rceil$ and $L=P^{1/16}$.
+There is a deterministic polynomial-time reduction from {\sc SAT} to a projection game of value one for satisfiable formulas and at most $T_*^{-2}$ otherwise.
+The maximum degree on either side, the bit length of each label and the description length of each left verification circuit are at most $L$.
+A left label is a tuple of right labels, one per incident edge.
+If the local circuit accepts the tuple, each edge projects to its coordinate.
+Otherwise none of the incident edges is satisfied.
 \end{lemma}
 
-\subsubsection{用于降度和采样的正则图}\label{sec04}
+\subsubsection{Regular graphs for degree reduction and sampling}\label{sec04}
 
-给定非空有限集和偶数 $d\ge6$，Cohen 的算法~\cite[Lemma~2.4 and Section~3]{Coh16} 在该集的两个副本间构造由 $d/2$ 个完美匹配组成的二部 Ramanujan 多重图，确定性耗时关于集合大小和 $d$ 为多项式。
-将匹配对应的置换和扫描所得的逆置换作为 $d$ 个\emph{端口}，故任一固定端口序列都保持均匀分布。
-设双邻接矩阵为 $B_{\rm bip}$，合并副本得邻接矩阵 $B_{\rm bip}+B_{\rm bip}^{\mathsf T}$，保留重边，自环计两次。
-由文献~\cite[Definition~4.1 and the proof of Proposition~4.2]{FHY26}，对称转移矩阵在均匀测度下零均值函数空间上的范数至多为 $2\sqrt{2/d}$。
-游走取 $d=2^{13}$，范数至多为 $1/32$，每步用 $13$ 比特。
+For even $d\ge6$, Cohen's algorithm~\cite[Lemma~2.4 and Section~3]{Coh16} constructs a bipartite Ramanujan multigraph as $d/2$ perfect matchings between copies of any nonempty finite set, in deterministic time polynomial in $d$ and the set size.
+Use the matching permutations and their inverses (obtained by a scan) as $d$ \emph{ports}.
+Every fixed port sequence thus preserves uniformity.
+Identifying the copies gives adjacency matrix $B_{\rm bip}+B_{\rm bip}^{\mathsf T}$ for bi-adjacency matrix $B_{\rm bip}$, retaining multiplicities and counting loops twice.
+By~\cite[Definition~4.1 and the proof of Proposition~4.2]{FHY26}, the symmetric transition matrix has norm at most $2\sqrt{2/d}$ on mean-zero functions under uniform measure.
+For walks use $d=2^{13}$, hence norm at most $1/32$ and 13 bits per step.
 
-\subsubsection{缩小局部电路}\label{sec05}
+\subsubsection{Shrinking the local circuits}\label{sec05}
 
-\begin{proof}[引理~\ref{lem02} 的证明]
-从 $T_*$ 起反复取八次幂，直至首次达到或超过 $N$，再按逆序处理这些尺度。
-在尺度 $T$ 上，要求右度和右字母表大小均至多为 $T^{24}$，左度和电路描述长度均至多为 $M=T^b$，其中 $b>288$ 为充分大的固定整数。
-保持完美完备性，并在公式不可满足时将游戏值控制在 $T^{-2}$ 以内。
-初始时一个左顶点验证公式，每个变量对应一个右顶点（无变量则补一个虚设输入）。
+\begin{proof}[Proof of Lemma~\ref{lem02}]
+Starting at $T_*$, take eighth powers until reaching at least $N$, then process these scales in reverse.
+At scale $T$ bound the right degree and alphabet size by $T^{24}$ and the left degree and circuit description length by $M=T^b$ for a sufficiently large integer $b>288$.
+Maintain perfect completeness and value at most $T^{-2}$ in the negative case.
+Initially a single left vertex checks the formula with a right vertex per variable (add a dummy if needed).
 
-为降至尺度 $T^{1/8}$，按文献~\cite[Section~10.2]{FHY26} 的做法使用 Dinur 和 Harsha~\cite{DH13} 的复合构造。
-对每个左电路使用文献~\cite[Lemma~10.5]{FHY26} 的鲁棒解码器，取 $\nu=1/32$、误差 $1/T$，并选取 $b$ 使得 $b\alpha_\nu\ge1$ 且 $b\gamma_\nu\ge24$。
-各解码器的查询数相同，查询数和局部电路描述长度均至多为 $M^{1/32}$。
-证明长度、字母表大小和各解码器共用的种子数均为 $M$ 的多项式量级。
+To reach scale $T^{1/8}$ use the composition of Dinur and Harsha~\cite{DH13} as in~\cite[Section~10.2]{FHY26}.
+Apply the robust decoder of~\cite[Lemma~10.5]{FHY26} to each left circuit with $\nu=1/32$ and error $1/T$, choosing $b\alpha_\nu\ge1$ and $b\gamma_\nu\ge24$.
+The common query count and local circuit lengths are at most $M^{1/32}$.
+Proof lengths, alphabet sizes and the common number of seeds are polynomial in $M$.
 
-每个原左顶点各用一份证明，每个被查询的证明位置对应一个新右顶点。
-将每个原右顶点与每个种子配对，各设一个新左顶点，检查所有关联边上的解码器是否输出同一非拒绝符号。
-每次查询对应一条边。
-满足所有边的标号方案给出彼此一致的证明。
-反之，固定复合后的标号方案，任意补全证明中未查询的位置。
-由鲁棒可靠性~\cite[Eq.~(37)]{FHY26}，每个原左顶点都有一个至多含 $2T$ 个可接受元组的列表。
-若局部解码器输出的非拒绝符号未在列表中任一元组的相应坐标上出现，则被满足的查询边比例至多为证明与能给出这类输出的局部答案串的最大一致比例。
-对均匀抽取的原边和种子取平均，可知这类查询中被满足的边至多占全部边的 $1/T$。
-从每个非空列表均匀抽取一个元组，再独立地均匀抽取一个种子供所有原右顶点共用，各取相应的共同输出。
-遇到空表或拒绝时任取标号。
-若在这个种子下某条原边对应的查询边被满足且未计入上述情形，则该原边被满足的概率至少为 $1/(2T)$。
-若公式不可满足，则复合后的游戏值至多为 $1/T+2T\cdot T^{-2}=3/T$。
+Give each old left vertex a separate proof with a new right vertex for each queried position.
+For each old right vertex and seed, a new left vertex checks that all incident decoders output the same nonrejecting symbol, with one edge per query occurrence.
+A satisfying labeling supplies consistent proofs.
+Conversely, fix composed labels, completing unused proof positions arbitrarily.
+For each old left vertex take the list of at most $2T$ accepted tuples given by robust soundness~\cite[Eq.~(37)]{FHY26}.
+If a nonrejecting output lies outside the corresponding list coordinate, the fraction of its queries satisfied is at most the maximum agreement of the proof with a local word giving such an output. Averaged over a uniform old incidence and seed, these queries therefore contribute at most $1/T$ of all edges.
+Choose a uniform tuple from each nonempty list and independently one uniform seed for the right side.
+Use the common output there, with arbitrary defaults for empty lists or rejection.
+This recovers at least a $1/(2T)$ fraction of the remaining satisfied edges in expectation.
+Thus the composed value in the negative case is at most $1/T+2T\cdot T^{-2}=3/T$.
 
-在每个新右顶点处，用 $i$ 给关联边编号，在这些编号上构造第~\ref{sec04} 节中有 $8T$ 个端口的图。
-取素数 $Q\in[T^2,2T^2]$，以证明符号的各位 $Q$ 进制数字为系数，在 $\mathbb F_Q$ 上构造多项式。
-因次数为 $O_b(1)$，不同多项式取值相同的点至多占全域的 $1/T$。
-对每条关联边 $i$，从 $i$ 出发到达 $j$ 的每个端口与每个 $h\in\mathbb F_Q$ 配对，各生成一条通向右顶点副本 $(j,h)$ 的边，投影为相应多项式在 $h$ 处的取值。
+At each new right vertex index its incident edges by $i$ and use the graph of Section~\ref{sec04} on these indices with $8T$ ports.
+For a prime $Q\in[T^2,2T^2]$ encode a proof symbol by its base-$Q$ digits as polynomial coefficients over $\mathbb F_Q$.
+Distinct polynomials agree on at most a $1/T$ fraction of the field since the degree is $O_b(1)$.
+Replace incidence $i$ by one edge per port to $j$ and $h\in\mathbb F_Q$, projecting to the evaluation at $h$ on right copy $(j,h)$.
 
-固定左标号，令 $p$ 为该顶点处各合法投影的频率向量，$p_j$ 为在 $j$ 的邻点中统计的频率向量，非法标号只计入分母。
-在每个副本处，投影与该副本标号一致的比例不超过最大频率，因而至多为碰撞概率的平方根。
-相同合法符号对碰撞概率的贡献为 $\|p_j\|_2^2$，不同符号的贡献对 $h$ 取平均后至多为 $1/T$。
-对 $j,h$ 取平均，并对各符号的中心化示性函数应用平方范数界 $1/T$，得
+For fixed left labels let $p$ be the frequencies of valid projections at this vertex and $p_j$ the frequencies among neighbors of $j$, counting invalid labels only in denominators.
+At each copy the fraction of projections agreeing with its label is at most the square root of the collision probability.
+Equal valid symbols contribute $\|p_j\|_2^2$ to this probability, and distinct symbols contribute at most $1/T$ on average over $h$.
+Averaging over $j,h$ and applying the squared norm bound $1/T$ to centered symbol indicators gives
 \[
- \Pr[\mbox{投影与标号一致}]\le\sqrt{\mathbb E_j\|p_j\|_2^2+1/T}
+ \Pr[\text{agreement}]\le\sqrt{\mathbb E_j\|p_j\|_2^2+1/T}
  \le\sqrt{\|p\|_2^2+2/T}\le\sqrt{\max_z p(z)+2/T}.
 \]
-按右顶点的度加权取平均，公式不可满足时游戏值至多为 $\sqrt{5/T}\le T^{-1/4}$。
-完备性保持不变。
+Averaging over right vertices with weights proportional to their degrees gives value at most $\sqrt{5/T}\le T^{-1/4}$ in the negative case.
+Completeness is preserved.
 
-新的右度 $8T$ 和字母表大小 $Q$ 均至多为 $T^3$。
-在左端，用每个码字的前 $O_b(1)$ 个取值插值，检查解出的符号是否在规定范围内，重新编码核对所有副本，再执行复合检验。
-计入连线和域运算，固定的 $b$ 充分大时，左度和描述长度均至多为 $T^{24+3+o(1)}M^{1/32}\le T^{b/8}$。
-由文献~\cite[Section~6.1.2]{DH13} 和~\cite[Section~10.3]{FHY26} 的有限域构造，除全局编号外，枚举种子、查询和电路每条原边需 $T^{O(1)}$ 时间。
-最大尺度至多为 $N^8$，各尺度的对数按等比数列递减，故总耗时为 $N^{O(1)}$。
-取固定整数 $\zeta>16(b+1)$，则在尺度 $T_*$ 上，包括元组长度在内的各项规模均为 $O(T_*^b\log T_*)\le P^{1/16}$。
+The new right degree $8T$ and alphabet size $Q$ are at most $T^3$.
+On the left, interpolate each word from its first $O_b(1)$ evaluations, check range and all copies by re-encoding, and run the composed test.
+Including wiring and field arithmetic, degree and description length are bounded by $T^{24+3+o(1)}M^{1/32}\le T^{b/8}$ for large fixed $b$.
+The finite-field construction in~\cite[Section~6.1.2]{DH13} and~\cite[Section~10.3]{FHY26} lets us enumerate seeds, queries and circuits in $T^{O(1)}$ work per old edge, apart from global indexing.
+The largest scale is at most $N^8$ and log scales decrease geometrically, giving total time $N^{O(1)}$.
+At $T_*$ all required sizes including tuple lengths are $O(T_*^b\log T_*)\le P^{1/16}$ for fixed $\zeta>16(b+1)$.
 \end{proof}
 
-\subsection{投影游戏的线性检验}\label{sec09}
+\subsection{Linear tests for projection games}\label{sec09}
 
-为用同一检验控制全部 $P$ 层，先使不可满足公式对应的游戏值至多为 $P^{-2}$。
+To control all $P$ layers with a single test, we first reduce the value of the game for unsatisfiable formulas to at most $P^{-2}$.
 
-将引理~\ref{lem02} 的游戏独立平行重复 $4\zeta$ 次，得到 $G$，均匀抽边时计重数，约束逐坐标作用。
-将标号补齐到相同比特长度并拒绝非法编码。
-即使某个电路不接受任何元组，约束仍是 Dinur 和 Steurer~\cite[Section~2.1 and Corollary~1.3]{DS14} 所定义的投影。
-重复使用同一满足标号方案即可保持完备性。
-若公式不可满足，则由其平行重复界得
+Take $4\zeta$ independent parallel repetitions of the game from Lemma~\ref{lem02} to obtain $G$, with uniform edges counted with multiplicity and coordinate-wise constraints.
+Pad labels to a common bit length and reject malformed encodings.
+Even if a circuit accepts no tuple, the constraints are projections as in Dinur and Steurer~\cite[Section~2.1 and Corollary~1.3]{DS14}.
+Repeating a satisfying labeling preserves completeness.
+For unsatisfiable formulas their repetition bound gives
 \[
 \operatorname{val}(G)\le (4/T_*^2)^\zeta
 = \lceil P^{1/\zeta}\rceil^{-2\zeta}\le P^{-2}.
 \]
-由于 $\zeta$ 固定，可在 $N^{O(1)}$ 时间内构造 $G$ 的图和局部检验。
+Since $\zeta$ is fixed, we can construct the graph and local tests of $G$ in $N^{O(1)}$ time.
 
-递增路径指定工件在子线上增加工时的位置。
+An increasing path specifies where a job spends its extra time on a subline.
 
-\begin{lemma}[递增路径]\label{lem03}
-存在绝对有理常数 $0<c_{\rm p}\le 1$，使得对每个充分大的整数 $P$，可以在确定性 $2^{O(P)}$ 时间内构造如下路径族。
-所有档共用 $J_0=2^{O(P)}$ 个位置和同一个种子集 $\Omega$，其中 $\Omega$ 由某一固定长度 $O(P)$ 的所有比特串组成。
-对每个 $s=4^a$（$a\in[P]$），每个种子 $\omega\in\Omega$ 指定一条在 $[J_0]$ 中长度为 $s$ 的严格递增路径。
+\begin{lemma}[Increasing paths]\label{lem03}
+There is an absolute rational constant $0<c_{\rm p}\le 1$ such that, for every sufficiently large integer $P$, we can deterministically construct the following family of paths in time $2^{O(P)}$.
+All levels share $J_0=2^{O(P)}$ positions and a seed set $\Omega$ consisting of all bit strings of a fixed length $O(P)$.
+For each $s=4^a$ with $a\in[P]$, every seed $\omega\in\Omega$ specifies a strictly increasing path of length $s$ in $[J_0]$.
 
-给定这样的 $s$ 和任意槽表 $\mcA\subseteq[J_0]\times[sP]$，若能沿一条路径依次选取严格递增的槽，且每个位置与所选槽的配对均在 $\mcA$ 中，则称该路径可读。
-若至少 $7/8$ 的种子给出的路径可读，则 $|\mcA|\ge c_{\rm p}J_0s$。
+For any such $s$ and any slot table $\mcA\subseteq[J_0]\times[sP]$, call a path readable if its successive positions can be assigned strictly increasing slots with every position-slot pair in $\mcA$.
+If at least $7/8$ of the seeds specify readable paths, then $|\mcA|\ge c_{\rm p}J_0s$.
 \end{lemma}
 
-\noindent\emph{证明思路。}
-从左到右遍历二叉树输出位置。
-取充分小的常数 $\beta>0$，在每个分枝处分别以概率 $1/2,1/2-\beta,\beta$ 只访问左孩子、只访问右孩子或依次访问两个孩子。
-两个孩子各以概率 $1/2$ 最后被访问。
-令左孩子的预算为右孩子的 $1/(1+2\beta)$，抵消其较高的访问概率，使截断前两子树的期望输出数相等。
-在每个块内，用同一组随机数生成的较短地址串是较长地址串的前缀。
-因此生成器只需传递同一地址连续写入次数的上界。
-共用一张采样表便可将种子长度限制在 $O(P)$ 位。
+\noindent\emph{Proof idea.}
+Output positions by traversing a binary tree from left to right.
+At each branch visit the left child alone, the right alone, or both in order with probabilities $1/2,1/2-\beta,\beta$ for a small constant $\beta>0$.
+Each child is last with probability $1/2$.
+Scaling the left budget by $1/(1+2\beta)$ relative to the right offsets its higher visit probability and equalizes expected outputs before truncation.
+Within each block the shorter address sequence is a prefix of the longer one under a common choice of random draws.
+Thus the generator need only pass upper bounds on the lengths of runs.
+A single sampling table keeps the seed length at $O(P)$ bits.
 
-逐次贪心选取晚于上次读出时刻的首个可用槽即可读出任一可读路径。
-附录~\ref{sec14} 将成功率保证转移到参考遍历，再比较兄弟子树的进出时刻。
-熵界限制了读出时刻揭示的位置信息，从而每个位置平均需要 $\Omega(s)$ 个槽。
+Greedily taking the earliest available slot after each read succeeds for every readable path.
+Appendix~\ref{sec14} transfers success to a reference traversal and compares sibling entry and exit times.
+An entropy bound limits the position information revealed by the read time, forcing $\Omega(s)$ slots per position on average.
 
-在第~\ref{sec11} 节中，若某一档至少有 $7/8$ 的种子通过，就能得到这样一张槽表。
-对每个不同的位置与槽的配对计费 $V/s$，则每个这样的档至少需 $c_{\rm p}J_0V$，与 $s$ 无关。
+In Section~\ref{sec11} each level with at least $7/8$ of its seeds passing yields such a table.
+Charging $V/s$ per distinct pair gives at least $c_{\rm p}J_0V$ per such level, independent of $s$.
 
-\paragraph{用游走采样。}
-在任一非空有限字母表上，用第~\ref{sec04} 节中度为 $2^{13}$ 的图枚举所有起点和长度为 $P-1$ 的端口序列，游走计重数。
-均匀随机选取一个端口时，相应的转移算子将零均值函数 $f$ 映为 $L_2$ 范数至多为 $\|f\|_2/32$ 的函数。
+\paragraph{Sampling by walks.}
+On any nonempty finite alphabet, enumerate all starts and $(P-1)$-port sequences of the degree-$2^{13}$ graph from Section~\ref{sec04}, counting multiplicities.
+The transition operator for a uniform random port maps a mean-zero function $f$ to a function of $L_2$ norm at most $\|f\|_2/32$.
 
-下面将 $G$ 编码为 $\mathbb F_P$ 上的线性检验。
-记基础游戏的右字母表为 $\Sigma$。
-各基础左顶点使用扇入有界的门，将右标号 $0,\ldots,|\Sigma|-1$ 编为定长二进制串。
-至多 $L$ 个坐标各有至多 $L$ 位，拒绝越界编码共需 $O(L^2)$ 个门。
-故局部计算记录（输入、各门取值、合法性位和全部投影输出）长 $O(L^2)$ 位。
-次数至多为二的方程即可精确刻画合法计算。
-各比特满足 $z^2=z$，与门满足 $z=uv$，非门满足 $z=1-u$，另要求副本相等、常数取指定值、合法性位为一。
+We now encode $G$ by linear tests over $\mathbb F_P$.
+Let $\Sigma$ be the right alphabet of the base game.
+At each base left vertex, use bounded fan-in gates and fixed-length binary encodings of right labels $0,\ldots,|\Sigma|-1$.
+Rejecting out-of-range codes costs $O(L^2)$ gates for at most $L$ coordinates of at most $L$ bits each.
+Thus the local transcript (input, gate values, validity bit and all projection outputs) has $O(L^2)$ bits.
+Equations of degree at most two specify valid computations exactly.
+Impose $z^2=z$ on bits, $z=uv$ on AND gates, $z=1-u$ on NOT gates, equality on copies, prescribed constants and validity bit one.
 
-在平行重复后的每个左顶点 $x$ 处，将 $4\zeta$ 份局部计算记录排成一列，首部添上 $1$，得到列向量 $X$。
-在每个重复坐标上，为每条关联的基础边 $f$ 设置一个有 $|X|$ 行的矩阵块 $B_f$，记号中省略坐标下标。
-各列先对应沿 $f$ 的投影比特，再对应进入 $f$ 右端点的每条边的左端计算记录，记录按固定次序排列，平行边分别占位。
-各部分补齐到统一长度。
-在第零行，令投影比特和 $f$ 所占位置上的计算记录等于 $X$ 中的相应分量。
-在这份计算记录的方程中，将每个乘积 $X_i X_j$ 替换为该记录中对应于 $X_j$ 的列的第 $i$ 行元素。
-对每条基础边 $f$ 均施加这些线性方程，块内其余计算记录不受这些方程约束。
+At a repeated left vertex $x$, put the $4\zeta$ local transcripts in a column $X$ with leading entry $1$.
+In each coordinate, introduce a block $B_f$ with $|X|$ rows for every incident base edge $f$, suppressing the coordinate index.
+Its columns are for the projection on $f$, then the left transcripts of all edges entering its right endpoint, in fixed order with separate slots for parallel edges.
+Pad lengths uniformly.
+In row zero set the projection bits and the transcript in the slot of $f$ equal to the corresponding entries of $X$.
+In the equations for this transcript replace each product $X_i X_j$ by the entry in row $i$ of the column for $X_j$ in that slot.
+Impose these linear equations for each $f$, leaving its other transcript slots unconstrained.
 
-对平行重复后的边 $e=(f_1,\ldots,f_{4\zeta})$ 和检验向量 $u\in\mathbb F_P^t$，另要求
+For a repeated edge $e=(f_1,\ldots,f_{4\zeta})$ and challenge $u\in\mathbb F_P^t$, also require
 \begin{equation}\label{eq04}
  M_e u = -b,\qquad M_e = [X\mid B_{f_1}\mid\cdots\mid B_{f_{4\zeta}}].
 \end{equation}
-这里列数为 $t=O(\zeta L^3)$，$b$ 有 $|X|=O(\zeta L^2)$ 个分量。
-将 $X,b$ 和全部 $O(\zeta L)$ 个矩阵块中的自由元排成向量 $d$，补齐到统一长度 $\kappa=O(\zeta^2L^6)$。
-令 $W_e$ 为式~\eqref{eq04} 和线性化局部方程用齐次坐标 $(d,1)$ 表示后的系数矩阵行空间，省略对 $u$ 的依赖。
-记 $A_{e,u}=\{d:(d,1)\perp W_e\}$。
+Here $t=O(\zeta L^3)$ is the number of columns, and $b$ has $|X|=O(\zeta L^2)$ entries.
+List the free entries of $X,b$ and all $O(\zeta L)$ blocks in a vector $d$ padded to common length $\kappa=O(\zeta^2L^6)$.
+Let $W_e$ be the row space of~\eqref{eq04} and the linearized local equations in homogeneous coordinates $(d,1)$, suppressing $u$.
+Write $A_{e,u}=\{d:(d,1)\perp W_e\}$.
 
-给定满足基础游戏所有边的标号方案，令 $Y_y$ 以 $1$ 开头，随后按列的次序列出真实比特，补齐处填零。
-进入 $y$ 的所有边上的投影比特一致，每份计算记录列表也由相应的右端点确定。
-对每个 $x$，用真实列向量 $X_x$ 乘以各块对应的比特行向量，一次填好 $x$ 的全部矩阵块。
-这样既满足所有局部方程，又使所有边 $e=(x,y)$ 同时满足 $M_e=X_xY_y^\top$。
+Under a satisfying base labeling let $Y_y$ list a leading $1$ and the true bits in column order, with zero padding.
+The projection bits agree on all edges entering $y$, and each transcript list is fixed at its right endpoint.
+For each $x$, fill all its blocks once, multiplying the true column $X_x$ by the corresponding row of bits for each block.
+This satisfies all local equations and gives $M_e=X_xY_y^\top$ simultaneously for every $e=(x,y)$.
 
-下面同时控制各层通过检验的向量的平均总权重。
+We bound the mean accepted weight simultaneously in all layers.
 
 \begin{lemma}\label{lem04}
-设 $\operatorname{val}(G)\le P^{-2}$。
-对 $\nu\in[P]$ 及 $G$ 的左顶点 $x$，称二元组 $(\nu,x)$ 为一条线。
-给每条线指定一个非负测度 $\mu_{\nu,x}$，定义在向量 $d$ 上，总质量至多为一。
-存在同一组 $y,u$，使得对每一层 $\nu$ 都有
+Suppose $\operatorname{val}(G)\le P^{-2}$.
+For $\nu\in[P]$ and a left vertex $x$ of $G$, call the pair $(\nu,x)$ a line.
+Assign each line a nonnegative measure $\mu_{\nu,x}$ of mass at most one on the vectors $d$.
+There is a single choice of $y,u$ such that in every layer $\nu$,
 \[
  \mathbb E_{e=(x,y)} \mu_{\nu,x}(A_{e,u}) \le \frac 3P,
 \]
-其中期望是对从 $y$ 的入边中均匀抽取的边而言的，重边计重数。
+where the expectation is over a uniform incoming edge of $y$, counted with multiplicity.
 \end{lemma}
 \begin{proof}
-删去不满足线性化局部方程的向量不改变通过检验的质量。
-若 $X$ 给出合法的计算记录，则称 $d$ 可解码。
-此时 $M_e$ 的第零行包含沿 $e$ 的真实投影。
-否则每条关联边上的 $M_e$ 秩均至少为 $2$。
-事实上，若秩为 $1$，则每一列都等于 $X$ 乘以该列首项，故所选各块内替代乘积的元素均等于相应乘积，每个坐标的计算记录都合法。
+Discard vectors violating the linearized local equations without changing accepted mass.
+Call $d$ decodable if $X$ gives valid transcripts.
+Then row zero of $M_e$ contains the true projection along $e$.
+Otherwise every incident $M_e$ has rank at least $2$.
+Indeed, at rank $1$ each column equals $X$ times its first entry, so the substituted products in the selected blocks are exact and every coordinate is valid.
 
-按均匀随机边的右端点分布抽取 $y$，独立均匀抽取 $u$。
-给定 $y,u$，在第 $\nu$ 层均匀选取一条入边 $e=(x,y)$，再以概率 $\mu_{\nu,x}(d)$ 抽取 $d$，缺少的质量计为失败。
-令 $Z_\nu$ 为可解码且满足式~\eqref{eq04} 首行的概率，$Z'_\nu$ 为不可解码且满足所有行的概率。
-首行首项系数为一，故 $\mathbb E[Z_\nu\mid y]\le1/P$。
-不可解码样本对 $u$ 施加至少两个独立方程，故 $\mathbb E Z'_\nu\le P^{-2}$。
+Draw $y$ from the right marginal of a uniform edge and $u$ independently and uniformly.
+In layer $\nu$, given $y,u$, sample a uniform incoming edge $e=(x,y)$ and then $d$ with probability $\mu_{\nu,x}(d)$, counting missing mass as failure.
+Let $Z_\nu$ be the probability of decoding and satisfying the first row of~\eqref{eq04}, and $Z'_\nu$ that of being undecodable and satisfying all rows.
+The first row has leading coefficient one, so $\mathbb E[Z_\nu\mid y]\le1/P$.
+Undecodable samples impose at least two independent equations on $u$, so $\mathbb E Z'_\nu\le P^{-2}$.
 
-给定 $y$，独立抽取两组边和向量，共用同一个 $u$。
-由协方差的双线性，$\operatorname{Var}(Z_\nu\mid y)$ 等于相应示性函数对 $u$ 的协方差在两组样本上的平均。
-可解码向量给出的任意两个不同首行均以 $1$ 开头，因而线性无关，协方差为零。
-相同首行的贡献至多为 $1/P$，且两投影相同。
-记可解码且投影为 $\sigma$ 的条件概率为 $p_\sigma$，则
-$\operatorname{Var}(Z_\nu\mid y)\le\sum_\sigma p_\sigma^2/P\le\max_\sigma p_\sigma/P$。
-最大概率对 $y$ 的平均至多为 $\operatorname{val}(G)$。
-事实上，给各 $y$ 赋以取到最大值的标号，在各 $x$ 独立采样并解码（失败则任取标号），期望满足的边比例至少为上述平均。
+Given $y$, take two independent edge--vector samples sharing $u$.
+By bilinearity, $\operatorname{Var}(Z_\nu\mid y)$ is the average covariance over $u$ of the corresponding indicators.
+Distinct first rows from decodable vectors start with $1$ and are linearly independent, giving covariance zero.
+Identical first rows contribute at most $1/P$ and imply equal projections.
+Writing $p_\sigma$ for the conditional probability of decoding with projection $\sigma$ gives
+$\operatorname{Var}(Z_\nu\mid y)\le\sum_\sigma p_\sigma^2/P\le\max_\sigma p_\sigma/P$.
+The maximum averages to at most $\operatorname{val}(G)$ over $y$.
+Indeed, assigning each $y$ a maximizing label and independently sampling a decoded label at each $x$ (arbitrary on failure) satisfies at least this average fraction in expectation.
 
-故 $\mathbb E_y\operatorname{Var}(Z_\nu\mid y)\le\operatorname{val}(G)/P$。
-令 $\delta_\nu=P(Z_\nu-\mathbb E[Z_\nu\mid y])$。对 $P$ 层求和得 $\mathbb E\sum_\nu(2PZ^\prime_\nu+\delta_\nu^2)\le 2+P^2\operatorname{val}(G)\le3$。
-固定一组使该和不超过 $3$ 的 $y,u$。各项非负，故每层均有
+Thus $\mathbb E_y\operatorname{Var}(Z_\nu\mid y)\le\operatorname{val}(G)/P$.
+Set $\delta_\nu=P(Z_\nu-\mathbb E[Z_\nu\mid y])$. Then $\mathbb E\sum_\nu(2PZ^\prime_\nu+\delta_\nu^2)\le 2+P^2\operatorname{val}(G)\le3$.
+Fix $y,u$ for which the sum is at most $3$.
+Each summand is nonnegative, so in every layer
 \[
  2P(Z_\nu+Z^\prime_\nu)\le 2+2\delta_\nu+2PZ^\prime_\nu\le 3+\delta_\nu^2+2PZ^\prime_\nu\le6.
 \]
-因此，$y$ 处通过检验的平均质量至多为 $Z_\nu+Z'_\nu\le3/P$。
+The mean accepted mass at $y$ is at most $Z_\nu+Z'_\nu\le3/P$.
 \end{proof}
 
-\subsection{流水车间的构造与公式可满足时的调度}\label{sec10}
+\subsection{The flow-shop construction and the schedule for satisfiable formulas}\label{sec10}
 
-将子线 $(\nu,x,\ell,z)$ 按字典序排列，预先固定左顶点 $x$ 和向量 $z\in\mathbb F_P^\kappa$ 各自的次序。
-每条子线有 $J_0$ 个位置。
-工件用第~\ref{sec09} 节的游走在每层选一条线 $(\nu,x)$，再在线上为每个 $\ell\in[P]$ 选一条子线。
+Order sublines $(\nu,x,\ell,z)$ lexicographically, fixing orders on left vertices $x$ and on $z\in\mathbb F_P^\kappa$.
+Each subline has $J_0$ positions.
+We use the walks of Section~\ref{sec09} to select one line $(\nu,x)$ per layer and one subline per $\ell\in[P]$ on that line.
 
-内层种子由 $\mathbf t_0\in\mathbb F_P^{\kappa+1}$ 和一次游走组成，游走的字母为 $(\mathbf t_\ell,\omega_\ell)\in\mathbb F_P^{\kappa+1}\times\Omega$。
-用 $\Theta$ 列出所有内层种子，按起点和端口序列计重。
-对每个右顶点 $y$ 和 $u\in\mathbb F_P^t$，将 $y$ 的入边与 $\Theta$ 中的种子配成外层字母，每条外层游走生成一个工件，同样计重。
-第 $\nu$ 个字母同时指定边 $e=(x_\nu,y)$ 和内层种子，前者选定线 $(\nu,x_\nu)$，后者用于这条线。
+An inner seed consists of $\mathbf t_0\in\mathbb F_P^{\kappa+1}$ and a walk with letters $(\mathbf t_\ell,\omega_\ell)\in\mathbb F_P^{\kappa+1}\times\Omega$.
+Let $\Theta$ list these seeds, counting all starts and port sequences.
+For each right vertex $y$ and $u\in\mathbb F_P^t$, create one job per outer walk on the alphabet of incoming edges of $y$ paired with seeds in $\Theta$, again counting multiplicities.
+Its $\nu$th letter specifies both the edge $e=(x_\nu,y)$ selecting line $(\nu,x_\nu)$ and the inner seed for that line.
 
-对每个检验 $(e,u)$，用消元法求 $W_e$ 的一组基，以输入的前若干个分量为基向量的系数，得到线性满射 $R_e:\mathbb F_P^{\kappa+1}\to W_e$。
-与 $W_e$ 一样，记号中省略 $u$。
-在选中的线上令
+For each test $(e,u)$, compute a linear surjection $R_e:\mathbb F_P^{\kappa+1}\to W_e$ by taking the first coordinates as coefficients in a basis obtained by elimination.
+As in $W_e$, we suppress $u$.
+On the selected line set
 \begin{equation}\label{eq05}
  (z_\ell,a_\ell)=\mathbf t_0+R_e\mathbf t_\ell .
 \end{equation}
 
-工件在子线 $(\nu,x_\nu,\ell,z_\ell)$ 上选档 $a_\ell$ 和种子 $\omega_\ell$，其中档号取自 $[P]$，用 $P$ 代表零。
-每条游走只需起始字母和 $13(P-1)$ 个端口比特，由 $t=O(P^{3/16})$ 和 $\kappa=O(P^{3/8})$ 得
+The job uses seed $\omega_\ell$ at level $a_\ell$ on subline $(\nu,x_\nu,\ell,z_\ell)$, representing levels in $[P]$ with $P$ for zero.
+Specifying the starting letter and $13(P-1)$ port bits per walk, with $t=O(P^{3/16})$ and $\kappa=O(P^{3/8})$, gives
 \[
  |\Theta|\le P^{2(\kappa+1)}|\Omega|2^{O(P)},\qquad
  n\le |E(G)|P^t|\Theta|2^{O(P)}=2^{O(P)}.
 \]
 
-由引理~\ref{lem03}，在第 $a$ 档，种子指定一条长度为 $s_a=4^a$ 的路径。
-仅在路径经过的每个位置为该工件设一台专属机器。
-子线内按位置递增、同位置按档号递减、同档按工件编号排列机器。
-空位置仍计入 $J_0$。
-设共有 $m$ 台机器，令
+At level $a$, the seed specifies a path of length $s_a=4^a$ by Lemma~\ref{lem03}.
+Create one private machine for the job at each visited position and no others.
+Order machines on a subline by increasing position, then decreasing level, then job index.
+Empty positions still count toward $J_0$.
+With $m$ machines, set
 \[
  V=(nm+1)4^P,\qquad q_a=V/s_a.
 \]
-在每台 $a$ 档机器上，所属工件的\emph{主工序}用时 $1+q_a$，其余工件各用时一。
-因 $s_a$ 整除 $4^P$，工时均为整数，每条选中子线上的差额工时为 $s_aq_a=V$。
+On each level-$a$ machine the owner's \emph{main operation} takes $1+q_a$ units and every other job takes one.
+Since $s_a$ divides $4^P$, processing times are integral, with excess $s_aq_a=V$ per selected subline.
 
-仅一个外层起点就产生 $2^{13(P-1)}\ge4^P$ 个工件，每个工件选取 $P^2$ 条互异子线，在每条上产生 $4$ 至 $4^P$ 台机器。
-故
+Even one fixed outer start gives $2^{13(P-1)}\ge4^P$ jobs, each contributing between $4$ and $4^P$ machines per selected subline, on $P^2$ distinct sublines.
+Thus
 \[
  4^P \le n \le m \le nP^2 4^P = 2^{O(P)}.
 \]
-生成所有游走和路径、排列机器以及写出工时矩阵共需 $2^{O(P)}=N^{O(1)}$ 时间。
+Generating all walks and paths, ordering the machines and writing the matrix take $2^{O(P)}=N^{O(1)}$ time.
 
-若 $\varphi$ 可满足，取第~\ref{sec09} 节的矩阵 $M_e=X_xY_y^\top$。
-安排 $2P-1$ 个外轮，每个外轮含 $2P-1$ 个内轮。
-用 $[\cdot]_P$ 表示 $\{0,\ldots,P-1\}$ 中的代表元。
+If $\varphi$ is satisfiable, use the matrices $M_e=X_xY_y^\top$ from Section~\ref{sec09}.
+Use $2P-1$ outer rounds of $2P-1$ inner rounds each.
+Write $[\cdot]_P$ for the representative in $\{0,\ldots,P-1\}$.
 
-参数为 $y,u$ 的工件在第 $\nu$ 层用外轮 $\nu+[\xi]_P$，其中 $\xi=-u^\top Y_y$ 在各层相同。
-线 $(\nu,x)$ 和外轮号确定 $\xi$，从而在取 $b=\xi X_x$ 并用零补齐后确定向量 $d$。
-对该轮该线上的每个工件，局部方程成立且 $M_e u=X_x(Y_y^\top u)=-b$，故 $(d,1)\perp W_e$。
+A job with parameters $y,u$ uses outer round $\nu+[\xi]_P$ in layer $\nu$, where $\xi=-u^\top Y_y$ is fixed across layers.
+The line $(\nu,x)$ and outer round thus fix $\xi$ and hence $d$, taking $b=\xi X_x$ and zero padding.
+For each job there, the local equations hold and $M_e u=X_x(Y_y^\top u)=-b$, so $(d,1)\perp W_e$.
 
-内层位置 $\ell$ 用内轮 $\ell+[\langle\mathbf t_0,(d,1)\rangle]_P$。
-内轮偏移量在层内固定，故两级轮次均符合工件路线。
-将式~\eqref{eq05} 两边与 $(d,1)$ 作内积得
+Use inner round $\ell+[\langle\mathbf t_0,(d,1)\rangle]_P$ for position $\ell$.
+The offset is fixed within the layer, so both round orders respect the job's route.
+Taking inner products in~\eqref{eq05} gives
 \[
  a_\ell+\langle z_\ell,d\rangle=\langle\mathbf t_0,(d,1)\rangle .
 \]
-给定子线和内外轮号，$z_\ell,d$ 及内轮偏移量均固定，故档 $a_\ell$ 唯一。
-按外轮号和内轮号的字典序为每对轮次分配 $4^P$ 个长度为 $q_P+m+n$ 的时间区间。
-若某子线在该轮的档为 $a$，则将这些区间依次分为 $s_a$ 组，每组含 $4^{P-a}$ 个区间。
-每组开始后 $m+n-1$ 个时间单位，分配到该子线的工件同时在互异的机器上开始下一道主工序。
-这些工序均在组内完成，因为 $m+n-1+(1+q_a)=m+n+4^{P-a}q_P\le4^{P-a}(q_P+m+n)$。
+Thus a subline and round pair fix $z_\ell,d$ and the inner offset, hence $a_\ell$.
+In lexicographic order, give each round pair $4^P$ intervals of length $q_P+m+n$.
+On each active level-$a$ subline, form $s_a$ consecutive groups of $4^{P-a}$ intervals each.
+In each group the assigned jobs start their next main operations at offset $m+n-1$ on distinct machines. They finish in time since $m+n-1+(1+q_a)=m+n+4^{P-a}q_P\le4^{P-a}(q_P+m+n)$.
 
-对工件 $j$ 在机器 $i$ 上的单位工序，取其前一道主工序所在组的结束时刻为基准，若无前一道主工序则取时刻零。
-该单位工序在此后 $i+j-2$ 个时间单位开工。
-若仍在同一子线上，基准时刻是该轮该子线的公共分组边界。
-若已进入后续子线，则前一道主工序是原子线上的最后一道，其所在组恰在轮末结束。
-因此，机器 $i$ 在基准时刻起的 $m+n-1$ 个时间单位内没有主工序。
-偏移量沿同一工件严格递增，在同一机器上互异，且不同边界至少相隔一个区间。
+Start a unit visit of job $j$ to machine $i$ at offset $i+j-2$ from the end of the preceding main operation's group, or from time zero if none precedes it.
+On the same subline this is a common group boundary. On a later subline it is a round boundary, since the preceding main operation was the last on its subline.
+Thus machine $i$ is free of main operations for the first $m+n-1$ units.
+Offsets increase along a job and are distinct on a machine. Different boundaries are at least one interval apart.
 
-最后再留出 $m+n-1$ 个时间单位完成剩余的单位工序。
-由 $m\ge n\ge4^P\ge16$ 得 $5(m+n)\le q_P=nm+1$，故工期至多为
+Allow $m+n-1$ units for trailing visits.
+Since $m\ge n\ge4^P\ge16$, we have $5(m+n)\le q_P=nm+1$, so the makespan is at most
 \[
  (2P-1)^2 4^P(q_P+m+n)+m+n-1\le 4P^2V+5P^2 4^P(m+n)\le 5P^2V.
 \]
 
-\subsection{公式不可满足时同一工件逐层错过时限}\label{sec11}
+\subsection{Unsatisfiable formulas and missed deadlines}\label{sec11}
 
-设 $\varphi$ 不可满足。
-固定任一调度，将第 $\nu$ 层的时限定为 $\nu\Delta$，其中
+Suppose $\varphi$ is unsatisfiable.
+Fix any schedule and give layer $\nu$ the deadline $\nu\Delta$, where
 \[
  J_{\rm win} = \lfloor P/2^{18}\rfloor,\qquad
  \Gamma = c_{\rm p}PV/48,\qquad
  \Delta = J_{\rm win}\Gamma .
 \]
-将第 $\nu$ 层的大窗 $[(\nu-1)\Delta,\nu\Delta)$ 等分为 $J_{\rm win}$ 个长度为 $\Gamma$ 的小窗。
-工件在非空的线或子线上首次开工不早于窗的左端点、最后完工不晚于右端点，就称它在窗内通过该线或子线。
-固定子线、档和小窗，若有工件选用该子线、该档及给定种子，且在小窗内通过该子线，则称种子通过。
-对每条线，令 $g_{\ell w}(z,a)$ 为子线 $(\ell,z)$ 上第 $a$ 档在小窗 $w$ 内通过的种子比例，未用子线上取零。
+Divide layer $\nu$'s outer window $[(\nu-1)\Delta,\nu\Delta)$ into $J_{\rm win}$ small windows of length $\Gamma$.
+A job traverses a nonempty line or subline within a window if its first visit starts at or after the left endpoint and its last finishes at or before the right endpoint.
+For a given subline, level and small window, a seed passes if some job using that seed at that level on the subline traverses the subline within the window.
+For each line define $g_{\ell w}(z,a)$ as the fraction of seeds passing at level $a$ on subline $(\ell,z)$ in window $w$, taking zero on unused sublines.
 
-\begin{lemma}[通过子线]\label{lem05}
-对每条子线和每个小窗，都有 $\mathbb E_a g_{\ell w}(z,a)\le 8/9$。
+\begin{lemma}[Passage through a subline]\label{lem05}
+For every subline and small window, $\mathbb E_a g_{\ell w}(z,a)\le 8/9$.
 \end{lemma}
 \begin{proof}
-对各档的每个通过种子选一个见证工件。
-在第 $a$ 档，从小窗左端点起铺设长度为 $q_a/2$ 的左闭右开网格区间。
-每道主工序的前 $q_a$ 个时间单位内必含一个完整网格区间，选取其中一个。
-对每道主工序，在同一位置找出包含其所选区间的最大已选区间，将右端点分给该工序。
-各档网格嵌套，故此端点唯一，且为本档网格中小窗左端点之后的前 $\lfloor 2\Gamma/q_a\rfloor\le s_aP$ 个端点之一。
+For every passing seed at each level choose one witness job.
+At level $a$ lay a grid of half-open intervals of length $q_a/2$ starting at the left endpoint of the window.
+Each main operation contains a complete interval within its first $q_a$ units.
+Choose one per operation.
+At each position assign the operation the right endpoint of the largest chosen interval containing its own.
+The grids are nested, so the endpoint is unique and is among the first $\lfloor 2\Gamma/q_a\rfloor\le s_aP$ positive grid endpoints at this level.
 
-工件必在分配给它的端点之后离开该位置。
-若所选区间极大，这由工时 $1+q_a$ 中多出的一单位保证。
-否则，给出该端点的主工序与本工序重叠，档号更小，故所在机器在该位置上排得更晚。
-工件必须等那道主工序完工后才能在该机器上加工一个时间单位。
-故对每个通过的种子，沿其路径分配的端点给出严格递增的槽。
+The job leaves the position strictly after its assigned endpoint.
+For a maximal interval this follows from the extra unit in $1+q_a$.
+Otherwise the operation supplying the endpoint overlaps the job's main operation, has a smaller level and hence runs on a later machine at this position.
+The job must wait until that operation finishes to make its unit visit there.
+Thus the assigned endpoints give strictly increasing slots on every passing path.
 
-在第 $a$ 档，对每个不同的位置与槽的配对计费 $q_a$。
-若一档中至少有 $7/8$ 的种子通过，则由引理~\ref{lem03}，该档费用至少为 $c_{\rm p}J_0V$。
-在给定位置，长度为 $q/2$ 的极大区间对每档至多贡献一对，总费用至多为 $q\sum_{j\ge0}4^{-j}=4q/3$。
-该位置上不同极大区间两两不交，故所有位置的总费用至多为 $8J_0\Gamma/3$。
-因此，通过种子比例至少为 $7/8$ 的档至多有 $P/18$ 个，各档通过比例的平均值至多为 $7/8+1/(18\cdot8)<8/9$。
+Charge $q_a$ per distinct position--slot pair at level $a$.
+By Lemma~\ref{lem03}, each level with passing fraction at least $7/8$ costs at least $c_{\rm p}J_0V$.
+At one position a maximal interval of length $q/2$ supplies at most one pair per level, costing at most $q\sum_{j\ge0}4^{-j}=4q/3$.
+Maximal intervals at that position are disjoint, so the total is at most $8J_0\Gamma/3$.
+Thus at most $P/18$ levels pass at rate $7/8$ or more, giving mean at most $7/8+1/(18\cdot8)<8/9$.
 \end{proof}
 
-下面估计检验选出的种子在相应子线和档上通过的概率，允许每个内层位置选取最有利的小窗。
-在 $\mathbb F_P^{\kappa+1}$ 上的实函数空间中，内积按 $(z,a)$ 的均匀分布定义。
-向量 $z$ 与各线性形式 $L_d(z,a) = a + \langle d,z\rangle$（$d\in\mathbb F_P^\kappa$）两两独立。
-事实上，给定 $z$ 后每个 $L_d$ 仍均匀分布，且任意两个不同的线性形式线性无关。
-因此，$z$ 的函数组成的子空间与各 $L_d$ 的零均值函数组成的子空间两两正交。
-这些子空间的维数之和为 $P^\kappa + P^\kappa(P - 1) = P^{\kappa+1}$，故它们张成整个空间。
+We now bound the probability that the test selects a passing request, even if each position uses its most favorable window.
+Use the uniform inner product on real functions of $(z,a)\in\mathbb F_P^{\kappa+1}$.
+The vector $z$ and the forms $L_d(z,a) = a + \langle d,z\rangle$, $d\in\mathbb F_P^\kappa$, are pairwise independent.
+Indeed, each $L_d$ is uniform conditional on $z$, and any two distinct forms are linearly independent.
+Thus the functions of $z$ and the mean-zero functions of each $L_d$ form mutually orthogonal subspaces.
+Their dimensions sum to $P^\kappa + P^\kappa(P - 1) = P^{\kappa+1}$, so they span the whole space.
 
-对每条线 $(\nu,x)$，记 $g_{\ell w}$ 在 $L_d$ 的零均值函数子空间上的分量为 $g_{\ell w,d}$。
-在 $z$ 的函数子空间上的投影就是对 $a$ 取平均。
-据此将 $g_{\ell w}$ 分解并定义权重
+On each line $(\nu,x)$, let $g_{\ell w,d}$ denote the component of $g_{\ell w}$ in the mean-zero subspace for $L_d$.
+The projection onto functions of $z$ is the average over $a$.
+We use the decomposition and weights
 \[
  g_{\ell w} = \mathbb E_a g_{\ell w} + \sum_d g_{\ell w,d},
  \qquad
  \mu_{\nu,x}(d) = \sum_{\ell,w}\|g_{\ell w,d}\|_2^2 .
 \]
-由正交性和 $0 \le g_{\ell w} \le 1$，总质量至多为 $PJ_{\rm win}$。
-对 $\mu_{\nu,x}/(PJ_{\rm win})$ 应用引理~\ref{lem04}，固定所得的各层共用的 $y,u$。
-每层通过检验的质量对入边的平均值至多为 $3J_{\rm win}$。
+By orthogonality and $0 \le g_{\ell w} \le 1$, the total mass is at most $PJ_{\rm win}$.
+Apply Lemma~\ref{lem04} to $\mu_{\nu,x}/(PJ_{\rm win})$ and fix the resulting common $y,u$.
+In each layer the mean accepted mass over incoming edges is at most $3J_{\rm win}$.
 
-固定 $e=(x,y)$ 和 $\mathbf t_0$，由式~\eqref{eq05}，在位置 $\ell$ 和小窗 $w$ 内通过的内层字母比例等于 $g_{\ell w}$ 在陪集 $\mathbf t_0+W_e$ 上的平均值 $\bar g^e_{\ell w}(\mathbf t_0)$。
-若 $d\in A_{e,u}$，则 $(d,1)\perp W_e$，故 $L_d$ 在该陪集上为常数。
-否则 $L_d$ 在该陪集上均匀分布，相应分量的平均值为零。
-因此由引理~\ref{lem05} 得
+For fixed $e=(x,y)$ and $\mathbf t_0$, the fraction of inner letters passing at $\ell$ in window $w$ is the average $\bar g^e_{\ell w}(\mathbf t_0)$ of $g_{\ell w}$ on $\mathbf t_0+W_e$ by~\eqref{eq05}.
+If $d\in A_{e,u}$, then $L_d$ is constant on this coset since $(d,1)\perp W_e$.
+Otherwise $L_d$ is uniform there and the corresponding component averages to zero.
+Lemma~\ref{lem05} therefore gives
 \[
  \bar g^e_{\ell w}(\mathbf t_0) \le \frac89 + \sum_{d\in A_{e,u}} g_{\ell w,d}(\mathbf t_0).
 \]
-将右端的和按 $w$ 排成向量，以其欧氏范数控制最大分量。
-对 $e,\mathbf t_0,\ell$ 取平均，应用 Cauchy--Schwarz 不等式和各分量关于 $\mathbf t_0$ 的正交性，得
+The maximum over $w$ of the sums on the right is at most their Euclidean norm.
+Averaging over $e,\mathbf t_0,\ell$ and applying Cauchy--Schwarz and orthogonality in $\mathbf t_0$ gives
 \begin{equation}\label{eq06}
  \mathbb E_{e,\mathbf t_0}\frac1P\sum_\ell\max_w\bar g^e_{\ell w}(\mathbf t_0)
  \le\frac89+\sqrt{\mathbb E_e\mu_{\nu,x}(A_{e,u})/P}
  \le\frac89+\sqrt{3J_{\rm win}/P}.
 \end{equation}
 
-固定 $e,\mathbf t_0$，将计数器初值设为 $w=1$。
-在第 $\ell$ 步检验内层字母能否在小窗 $w$ 内通过。
-失败时将 $w$ 加一，超过最后一个小窗后的检验一律计为失败。
-若工件在大窗内通过所选线，则每次检验前的计数器值都不超过相应子线的开工小窗编号。
-事实上，若计数器值较小，它至多增加一，仍不超过当前子线的开工小窗编号。
-若两者相等且检验失败，则该子线的完工时刻必晚于当前小窗的右端点。
-逐步归纳即得上述结论，且若失败 $J_{\rm win}$ 次，工件必错过该层时限。
+For fixed $e,\mathbf t_0$, start a counter at $w=1$.
+At step $\ell$ test the inner letter for passage in window $w$.
+Increase $w$ by one on failure, counting every test beyond the last window as a failure.
+For a timely traversal, the counter before each test is at most the starting window of that subline.
+A lagging counter advances by at most one. At equality a failure forces completion past the right endpoint of the current window.
+This proves the assertion inductively, and $J_{\rm win}$ failures would force completion past the outer deadline.
 
-均匀抽取一条内层游走，当前检验通过的概率至多为 $\max_w\bar g^e_{\ell w}(\mathbf t_0)+1/40$。
-为此，令 $f_w$ 为当前字母和计数器值 $w$ 的联合密度，字母取均匀测度，计数器取计数测度。
-记 $D=\sum_w\|f_w-\mathbb Ef_w\|_2$，初值为零。
-检验将每个 $f_w$ 分成支集不交的两部分，两者的范数之和至多为 $\sqrt2\|f_w\|_2$。
-将各部分移至新的计数器值，再走一步，由第~\ref{sec04} 节的范数界归纳得
+Over a uniform inner walk the current test passes with probability at most $\max_w\bar g^e_{\ell w}(\mathbf t_0)+1/40$.
+To see this, let $f_w$ be the joint density of the current letter and counter value $w$ with respect to uniform letters and counting measure.
+Write $D=\sum_w\|f_w-\mathbb Ef_w\|_2$, initially zero.
+The test splits each $f_w$ into two disjoint parts, of combined norms at most $\sqrt2\|f_w\|_2$.
+Moving each part to its new counter value and applying one walk step gives
 \[
  D_{\rm next}\le(\sqrt2/32)\sum_w\|f_w\|_2
- \le(\sqrt2/32)(1+D)\le1/20 .
+ \le(\sqrt2/32)(1+D)\le1/20
 \]
-每个中心化密度的积分为零，故将各 $f_w$ 换为其均值后，通过概率的变化至多为 $D/2\le1/40$。
+by induction and Section~\ref{sec04}.
+Each centered density has integral zero, so replacing every $f_w$ by its mean changes the pass probability by at most $D/2\le1/40$.
 
-均匀外层字母给出独立均匀的 $e,\mathbf t_0$ 和内层游走。
-由式~\eqref{eq06}，失败至少 $J_{\rm win}$ 次的概率不小于
+A uniform outer letter supplies uniform $e,\mathbf t_0$ and an independent uniform inner walk.
+By~\eqref{eq06}, the probability of at least $J_{\rm win}$ failures is at least
 \[
- \frac{\mathbb E[\mbox{失败次数}]-J_{\rm win}}{P}
+ \frac{\mathbb E[\mbox{number of failures}]-J_{\rm win}}{P}
  \ge\frac19-\sqrt{3J_{\rm win}/P}-\frac1{40}-\frac{J_{\rm win}}P>\frac1{16}.
 \]
-将每层满足这一条件的外层字母组成一个集合。
-存在一条外层游走逐层命中这些集合。
-事实上，若当前可达集的密度为 $\alpha\ge1/32$，从该集走一步仍不可达的字母密度为 $\beta$，则对中心化示性函数应用范数界得 $\alpha\beta\le\sqrt{\alpha\beta}/32$。
-故 $\beta\le1/32$，下一指定集中可达的字母至少占整个字母表的 $1/32$，而首个指定集中的字母均可达。
-该游走对应的工件已在实例中。
-该工件在第一条所选线上开工不早于零。
-逐层归纳，若第 $\nu$ 层所选线开工不早于 $(\nu-1)\Delta$，则完工必晚于 $\nu\Delta$，下一层只能在此后开始。
-故工期超过 $P\Delta=\Omega(P^3V)$。
+Some outer walk hits these sets in every layer.
+Indeed, from a reachable set of density $\alpha\ge1/32$, the set unreachable in one step has density $\beta$ with $\alpha\beta\le\sqrt{\alpha\beta}/32$ by the norm bound on centered indicators.
+Thus $\beta\le1/32$, leaving at least $1/32$ of the alphabet reachable in the next prescribed set, starting with the entire first set.
+The corresponding job is already in the instance.
+This job starts the first selected line no earlier than zero.
+Inductively, starting its selected line in layer $\nu$ no earlier than $(\nu-1)\Delta$ forces completion after $\nu\Delta$ and delays entry into the next layer.
+Hence the makespan exceeds $P\Delta=\Omega(P^3V)$.
 
-\subsection{归约的规模与工期间隙}\label{sec12}
+\subsection{Size of the reduction and the makespan gap}\label{sec12}
 
-\begin{proof}[定理~\ref{thm02} 的证明]
-第~\ref{sec10} 节在确定性多项式时间内构造了整个工时矩阵，且 $4^P\le n\le m=2^{O(P)}$。
-每台机器恰有一道非单位工序，且 $1\le p_{ij}\le 1+(nm+1)4^P\le 1+(m^2+1)m$。
-由第~\ref{sec10}、\ref{sec11} 节，公式可满足时 ${\rm OPT}\le5P^2V$，不可满足时 ${\rm OPT}>P\Delta$。
-由于 $c_{\rm p}$ 是固定有理数，阈值 $P\Delta$ 也是有理数，且可在多项式时间内计算。
-工期间隙的比值满足
+\begin{proof}[Proof of Theorem~\ref{thm02}]
+Section~\ref{sec10} constructs the full matrix in deterministic polynomial time with $4^P\le n\le m=2^{O(P)}$.
+Each machine has exactly one non-unit operation and $1\le p_{ij}\le 1+(nm+1)4^P\le 1+(m^2+1)m$.
+By Sections~\ref{sec10} and~\ref{sec11}, satisfiable formulas give ${\rm OPT}\le5P^2V$ and unsatisfiable ones give ${\rm OPT}>P\Delta$.
+Since $c_{\rm p}$ is a fixed rational, the threshold $P\Delta$ is rational and computable in polynomial time.
+The gap satisfies
 \[
  \frac{P\Delta}{5P^2V}=\frac{c_{\rm p}J_{\rm win}}{240}=\Omega(P)=\Omega(\log m).
 \]
-取 $c_0>0$ 使该比值在 $P$ 充分大时超过 $c_0\log m$。
-若某确定性多项式时间算法对该族中所有充分大的 $m$ 保证 $c_0\log m$ 近似比，则由 $m\ge4^P$，补长短公式即可使此保证适用。
-公式可满足时返回工期至多为 $5c_0P^2V\log m<P\Delta$，否则超过 $P\Delta$，故可在多项式时间内判定 {\sc SAT}。
+Choose $c_0>0$ so this ratio exceeds $c_0\log m$ for large $P$.
+Suppose a deterministic polynomial-time algorithm guarantees a factor of $c_0\log m$ on the family for all sufficiently large $m$.
+Since $m\ge4^P$, padding short formulas ensures applicability.
+The returned makespan is at most $5c_0P^2V\log m<P\Delta$ for satisfiable formulas and greater than $P\Delta$ otherwise, deciding {\sc SAT} in polynomial time.
 \end{proof}
 
-\section{关于 \texorpdfstring{$h$}{h} 和 \texorpdfstring{$r$}{r} 的推论}\label{sec23}
+\section{Corollaries for \texorpdfstring{$h$}{h} and \texorpdfstring{$r$}{r}}\label{sec23}
 
-\subsection{无回访作业车间的上界}
+\subsection{Upper bounds for acyclic job-shops}
 
-\paragraph{修改舍入规则。}
-令 $L_r$ 为不超过 $m/(r+1)$ 的最大二幂。
-在第~\ref{sec02} 节第一步中，若 $p_{ij}\le\Delta_m$，仍取 $\hat p_o=1$。
-若 $p_{ij}>\Delta_m$ 且原名义长度小于 $L_r$，则将其提高到 $L_r$。
-按新的名义长度计算 $c_o=p_{ij}/(\Delta_m\hat p_o)$，第二至第四步不变。
+\paragraph{Modified rounding.}
+Let $L_r$ be the largest power of two at most $m/(r+1)$.
+In Step~1 of Section~\ref{sec02}, keep $\hat p_o=1$ for $p_{ij}\le\Delta_m$.
+For $p_{ij}>\Delta_m$, raise $\hat p_o$ to $L_r$ if it is smaller.
+Use $c_o=p_{ij}/(\Delta_m\hat p_o)$ with these new lengths and run Steps~2--4 unchanged.
 
-\begin{proof}[推论~\ref{cor01} 的证明]
-由于 $m\lambda_j\le B$，工时超过 $\Delta_m$ 的工序都是长工序。
-因此每个工件至多有 $r$ 道工序的名义长度发生变化，总增量至多为 $rL_r\le m$。
-每个工件的名义总长因而至多为 $4m$。
-系数仍满足 $0<c_o\le1$，且每个乘积 $\hat p_o c_o$ 不变。
-引理~\ref{lem01} 的证明只要求每个工件的名义总长为 $O(m)$，故同样得到整数调度，每种名义长度的总耗时为 $O(B)$。
+\begin{proof}[Proof of Corollary~\ref{cor01}]
+Since $m\lambda_j\le B$, every operation with $p_{ij}>\Delta_m$ is long.
+Thus at most $r$ operations per job change nominal length, and the total increase is at most $rL_r\le m$.
+The nominal length of each job is now at most $4m$.
+We still have $0<c_o\le1$, and each product $\hat p_o c_o$ is unchanged.
+The proof of Lemma~\ref{lem01} only requires the job bound to be $O(m)$, so we again obtain an integral schedule costing $O(B)$ per nominal length.
 
-相同工时对应相同的名义长度，故名义长度至多有 $h$ 种。
-除 $1$ 外，所有名义长度都是 $[L_r,D_m]$ 内的二幂，且 $D_m/L_r<4(r+1)$。
-因此同一调度使用的名义长度也只有 $O(\log(r+2))$ 种。
-扫描各工件的路线即可计算 $r$，其中未访问全部机器的工件取 $\lambda_j=0$。
-逐次加倍即可求出 $L_r$，故运行时间的阶不变。
+Equal processing times receive equal nominal lengths, giving at most $h$ lengths.
+All lengths other than $1$ are powers of two in $[L_r,D_m]$, and $D_m/L_r<4(r+1)$.
+Thus the same schedule uses $O(\log(r+2))$ lengths.
+We compute $r$ by scanning the listed routes, taking $\lambda_j=0$ whenever a route omits a machine, and find $L_r$ by doubling.
+This preserves the running time bound.
 \end{proof}
 
-\subsection{流水车间的下界}
+\subsection{Lower bounds for flow-shops}
 
-\begin{proof}[推论~\ref{cor02} 的证明]
-第~\ref{sec10} 节对两层游走都枚举了所有起始字母。
-在第一次内层游走中取 $\mathbf t_1=0$，由式~\eqref{eq05} 得 $(z_1,a_1)=\mathbf t_0$，故每档都出现。
-工时恰有 $1$ 和 $1+V/4^a$（$a\in[P]$），故 $h=P+1$。
-取到第 $P$ 档的工件至少有 $4^P$ 道非单位工序，因它在其他工件的专属机器上还有单位工序，故这些都是长工序。
-于是 $4^P\le r\le m$。
+\begin{proof}[Proof of Corollary~\ref{cor02}]
+Section~\ref{sec10} enumerates all starting letters of both walks.
+Taking $\mathbf t_1=0$ in the first inner walk gives $(z_1,a_1)=\mathbf t_0$ by~\eqref{eq05}, so every level occurs.
+Thus the lengths are $1$ and $1+V/4^a$ for $a\in[P]$, giving $h=P+1$.
+A job using level $P$ has at least $4^P$ non-unit operations, all long since it makes unit visits to other jobs' machines.
+Hence $4^P\le r\le m$.
 
-因 $m=2^{\Theta(P)}$，该族上 $h$ 和 $\log(r+2)$ 均为 $\Theta(\log m)$。
-定理~\ref{thm02} 的证明给出 $P$ 任意大且近似比超过 $c_0\log m$ 的实例，调整常数即得两界。
+As $m=2^{\Theta(P)}$, both $h$ and $\log(r+2)$ are $\Theta(\log m)$ on this family.
+The proof of Theorem~\ref{thm02} gives ratios above $c_0\log m$ for arbitrarily large $P$, proving both bounds after adjusting the constant.
 \end{proof}
 
-\section{允许回访的作业车间的近似阈值}\label{sec25}
+\section{The approximation threshold for job-shops with revisits}\label{sec25}
 
-逐件串行加工给出 $m$ 近似，因为总工时至多为任意调度工期的 $m$ 倍。
-为证明匹配的下界，固定 $m \ge 2$ 和 $0 < \varepsilon < m - 1$。
-我们把工件分成 $m$ 组，每场从每组选一件参加。
-若公式可满足，就能使同场工件给出相同答案，并行加工。
-否则，只有少数工件对能在相遇时同答，而答案的编码使异答工件的主加工很少重叠。
+Processing jobs one at a time gives an $m$-approximation, since the total work is at most $m$ times the makespan of any schedule.
+For the matching lower bound, fix $m \ge 2$ and $0 < \varepsilon < m - 1$.
+We arrange meetings of $m$ jobs, one from each of $m$ groups.
+If a formula is satisfiable, the participants can synchronize their answers and run in parallel.
+Otherwise, few pairs can agree, and we encode the answers so that different answers allow little overlap.
 
-记 $N$ 为 {\sc 3SAT} 实例的变量数与子句数之和。
-由 SH 的规模表述~\cite[Lemma~2.1]{MBD26}，对任意常数 $\tau > 0$，不存在时间为 $2^{O(N^{1-\tau})}$ 的确定性 {\sc 3SAT} 算法。
-由拟线性 PCP 定理~\cite[Theorem~6]{DM18} 得到变量出现次数有常数上界的 $3$-CNF 公式，含 $M = O(N\log^c N)$ 个子句。
-若原公式可满足，则新公式可满足，否则任意赋值都至少违反 $\gamma M$ 个子句，其中 $\gamma > 0$ 为常数。
-删去恒真子句、重复文字和不再出现的变量，仍以 $M$ 记剩余子句数。
-含空子句或 $M$ 有常数上界时直接判定。
-其余情形下，每个子句含一至三个不同变量。
+Let $N$ count the variables and clauses of a {\sc 3SAT} instance.
+Under SH, no deterministic algorithm solves {\sc 3SAT} in time $2^{O(N^{1-\tau})}$ for any constant $\tau>0$~\cite[Lemma~2.1]{MBD26}.
+Indeed, given a CNF formula of length $L$ (the total number of variables, clauses, and literal occurrences), reject it if it contains an empty clause and otherwise represent each clause by a binary OR tree whose root must be true.
+The Tseitin encoding uses one fresh variable and three clauses of width at most three per gate, giving an equisatisfiable instance with $N=O(L)$.
+Such an algorithm, with $\tau$ decreased if necessary to ensure $0<\tau<1$, would solve {\sc CNF-SAT} in time $2^{O(L^{1-\tau})}=O(2^{L^{1-\tau/2}})$, contradicting SH.
 
-\subsection{局部回答与同答工件对}\label{sec26}
+The quasilinear PCP theorem~\cite[Theorem~6]{DM18} gives a bounded-occurrence $3$-CNF formula with $M = O(N\log^c N)$ clauses.
+In the satisfiable case all clauses can be satisfied, and in the unsatisfiable case every assignment violates at least $\gamma M$ clauses for a constant $\gamma > 0$.
+Delete tautologies, repeated literals and unused variables, taking $M$ to be the remaining clause count.
+Handle empty clauses and bounded $M$ directly.
+Each remaining clause has one to three distinct variables.
 
-在 $\mathbb F_2$ 上，将每个变量 $v$ 写成两个份额之和 $X_{v,0} + X_{v,1}$。
-设子句 $e$ 中第 $j$ 个文字为假的指示量是 $v_j + c_j$。
-将下式中的乘积展开为 $s \le 27$ 项，保留零项，并引入下标模 $s$ 的位 $P_{e,t}$。
+\subsection{Local answers and agreeing pairs}\label{sec26}
+
+Over $\mathbb F_2$, write each variable $v$ as $X_{v,0} + X_{v,1}$.
+For a clause $e$, let $v_j + c_j$ indicate that its $j$th literal is false.
+Expand the product below into $s \le 27$ terms, keeping zero terms, and introduce bits $P_{e,t}$ with indices modulo $s$.
 \begin{equation}\label{eq07}
  \prod_j (X_{v_j,0} + X_{v_j,1} + c_j) = \sum_{t=0}^{s-1} f_t,
  \qquad P_{e,t+1} = P_{e,t} + f_t .
 \end{equation}
-从任意 $P_{e,0}$ 出发，递推能闭合当且仅当子句 $e$ 满足。
-故在不可满足情形下，任意位赋值至少违反 $\gamma M$ 条递推式。
-每式至多涉及五位，对每个变量至多读一个份额，每位只出现常数次。
+Starting with either value of $P_{e,0}$, the recurrence closes exactly when $e$ is satisfied.
+Thus in the unsatisfiable case any bit assignment violates at least $\gamma M$ recurrences.
+Each recurrence reads at most five bits, including at most one share per variable, and each bit occurs in constantly many recurrences.
 
-取有理数 $0 < \eta < \min\{1/20,\varepsilon/(6m)\}$，令 $\theta = (\eta/m)^2$。
-稍后选定正整数常数 $d$，令 $g$ 为不超过 $M^{1/(12d)}$ 且模 $m!$ 余一的最大正整数。
-每组有 $g$ 个工件，编号取自 $\mathbb Z/g\mathbb Z$。
-对每个 $(u,w) \in (\mathbb Z/g\mathbb Z)^2$ 安排一场，第 $i$ 组由 $u + iw$ 号工件参加。
-任意两组的组号差模 $g$ 可逆，故任意跨组两件恰相遇一次。
+Choose a rational $0 < \eta < \min\{1/20,\varepsilon/(6m)\}$ and put $\theta = (\eta/m)^2$.
+For an integer constant $d$ chosen below, let $g$ be the largest integer at most $M^{1/(12d)}$ congruent to $1$ modulo $m!$.
+Each group has $g$ jobs indexed by $\mathbb Z/g\mathbb Z$.
+At meeting $(u,w) \in (\mathbb Z/g\mathbb Z)^2$, group $i \in [m]$ sends job $u + iw$.
+Any two jobs from distinct groups meet exactly once since the difference of their group indices is invertible modulo $g$.
 
-每对组 $i < j$ 使用一份式~\eqref{eq07}，各份的变量和子句分开编号。
-每条递推式分给第 $i$ 组的 $d$ 个工件，每一位分给第 $j$ 组的 $d$ 个工件，编号表允许重复。
-第 $i$ 组的工件为所持的每条式给出一组满足该式的位值，第 $j$ 组的工件为所持的每一位给出一个值。
-两件相遇时，对前者的每条式，逐一比较后者持有的式中各位。
-其余到场工件也各回答这一位。
-把所有组对的比较按固定顺序串接，每件由此给出一个回答串。
-一件在各场使用的一套局部取值称为一个\emph{候选}，同一条式或同一位多次被问及时复用所给的值。
+For each pair of groups $i < j$, use a separate copy of the system~\eqref{eq07} with its own variables and clauses.
+Assign each recurrence to a list of $d$ jobs in group $i$ and each bit to a list of $d$ jobs in group $j$, allowing repetitions.
+A job in group $i$ supplies a satisfying tuple for each assigned recurrence, and a job in group $j$ supplies a value for each assigned bit.
+At their meeting compare each bit of each such tuple with the value supplied by the other job whenever it holds that bit.
+All other participants also give a value for that bit.
+Concatenate the comparisons for all group pairs in a fixed order, so each participant gives one answer string.
+A \emph{candidate} for a job specifies all these local choices for all its meetings, reusing the same tuple or bit whenever requested.
 
-\paragraph{分配编号。}
-把一条递推式的编号表和其中各位的编号表排成一行，式在先，各位按统一次序排列。
-每张表有 $L = g^d$ 种取法。
-对任意指定的 $a$ 张表，$1 \le a \le 6$，要求以它们为前缀的行数至多为 $C^a M/L^a$，其中 $C$ 为与 $d$ 无关的充分大常数。
-于是对每种行长，满足任一给定条件的行数至多为独立均匀选表时该条件的概率乘 $C^6M$。
-一张表含指定编号的概率至多为 $d/g$。
-故每件分到 $O(M/g)$ 条式或位，而一次比较要求两张表分别含两个指定编号，故每场有 $O(M/g^2)$ 次比较。
-一件在其参加的 $g$ 场中还需为其他组代答至多 $O(M/g)$ 位。
+\paragraph{Assigning the lists.}
+For each recurrence form a row consisting of its list followed by the lists of its bits in a fixed global order.
+There are $g^d$ possible lists.
+For each prescribed prefix of $a$ lists, $1 \le a \le 6$, we require at most $C^a M/g^{ad}$ rows with that prefix, for a sufficiently large constant $C$ independent of $d$.
+For any fixed row length, the number of rows satisfying any condition on the lists is then at most $C^6 M$ times its probability under independent uniform lists.
+A list contains a given job with probability at most $d/g$.
+Thus each job holds $O(M/g)$ recurrences or bits, and each meeting has $O(M/g^2)$ comparisons, since each requires two specified jobs on two lists.
+The $g$ meetings of a job add at most $O(M/g)$ bits to answer for other groups.
 
-先依次给各式选表，再按统一次序给各位选表。
-每步只延长常数行的前缀。
-对每个这样的行，禁用新前缀计数已达上界一半的选择。
-由短一张表的前缀上界，每行至多禁用 $2L/C$ 张表，首张表由总行数 $O(M)$ 得到 $O(L/C)$ 的上界。
-单步增加量有常数上界，而 $M/L^6 \ge \sqrt M$。
+Assign the recurrence lists first, then the bit lists in global order.
+At each step only constantly many rows extend their prefixes.
+For each such row forbid extensions whose count has reached half its bound.
+By the preceding prefix bound, this forbids at most $2g^d/C$ lists per row, or $O(g^d/C)$ for the first list since there are $O(M)$ rows.
+One step adds only constantly many rows to any count, whereas $M/g^{6d} \ge \sqrt M$.
 
-还要求同件所持的不同式不涉及同一变量或子句，单独回答的不同位也如此，包括代答的位。
-与当前式或位冲突的对象只有常数个。
-给定持式工件和代答工件，本场第 $j$ 组的持位工件唯一。
-故每个冲突只须再排除 $O_{m,d}(1)$ 个编号，即 $O_{m,d}(L/g)$ 张表。
-同一位多次交给同一件代答不产生冲突。
-先取 $C$ 足够大，再固定 $d$，则对充分大的 $M$ 总能枚举找到可用的表。
+We also require that distinct recurrences assigned to a job share no variable or clause, and likewise for distinct individual bits it answers, including those for other groups.
+Only constantly many objects conflict with the object being assigned.
+For an additional participant, fixing its index and the index of the job holding the recurrence determines the job in group $j$ uniquely.
+Thus each conflict excludes only $O_{m,d}(1)$ indices, hence $O_{m,d}(g^{d-1})$ lists.
+Repeated requests for the same bit pose no conflict.
+Choose $C$ large enough first, then fix $d$.
+For large $M$ we can always find a list by enumeration.
 
 \begin{lemma}\label{lem06}
-若公式不可满足，则无论每个工件选哪个候选，任意两组中在相遇时同答的工件对都少于 $\theta g^2$ 对。
+If the formula is unsatisfiable, then for any choice of one candidate per job, fewer than $\theta g^2$ pairs of jobs from any two distinct groups agree at their meeting.
 \end{lemma}
 \begin{proof}
-否则取这样的两组 $i < j$，第 $i$ 组在左，第 $j$ 组在右，考虑这一组对的式~\eqref{eq07}。
-在同答的工件对之间连边，得到二部图。
-至少有 $\theta g/2$ 个左件的度数不低于 $\theta g/2$。
-从中均匀抽取一个左件，记其右邻集为 $Y$。
-每位取其表中首个落在 $Y$ 的右件给出的值，没有则任取。
-若一行的每位都选到右件，且该式的表中有这些右件的公共左邻，则该行成功。
-所选值与该左邻给出的整组值一致，故该式成立。
+Otherwise take two such groups $i < j$, with group $i$ on the left and group $j$ on the right, and consider their copy of~\eqref{eq07}.
+Join two jobs if they agree at their meeting.
+At least $\theta g/2$ left jobs have degree at least $\theta g/2$.
+Choose one of them uniformly and let $Y$ be its neighborhood.
+For each bit take the value given by the first job on its list in $Y$, or an arbitrary value if there is none.
+A row succeeds if every bit finds such a job and the recurrence list contains a common neighbor of the selected jobs.
+Their values then agree with that neighbor's satisfying tuple.
 
-固定此图，先用独立均匀的表估计一行的失败概率。
-给定 $Y$，至少有一位漏选的概率至多为 $5(1-\theta/2)^d$。
-对固定的 $Y$，在全部 $\ell \le 5$ 张位表均命中 $Y$ 的条件下，所选编号独立均匀分布在 $Y$ 中，允许重复。
-固定任一由 $\ell$ 个右件组成的有序元组，记其公共左邻比例为 $z$。
-这些右件全部落入 $Y$ 的概率至多为 $2z/\theta$，而独立选取的递推式编号表错过所有公共左邻的概率为 $(1-z)^d$。
-故选全右件且错过公共左邻的概率至多为
+With the graph fixed, count failures first for independent uniform lists.
+Given $Y$, the probability of missing some bit is at most $5(1-\theta/2)^d$.
+For fixed $Y$, conditional on all $\ell \le 5$ bit lists hitting $Y$, the selected indices are independent and uniform in $Y$, with repetitions allowed.
+For a fixed ordered tuple of $\ell$ right jobs, let $z$ be the fraction of left jobs adjacent to all of them.
+The tuple lies in $Y$ with probability at most $2z/\theta$, and the independent recurrence list misses their common neighbors with probability $(1-z)^d$.
+Hence the probability of finding all jobs but missing a common neighbor is at most
 \[
- \sum_{\mbox{所有元组}} \frac {2z}\theta \left(\frac 2{\theta g}\right)^\ell (1-z)^d
+ \sum_{\rm tuples} \frac {2z}\theta \left(\frac 2{\theta g}\right)^\ell (1-z)^d
  \le \frac {(2/\theta)^6}{d+1},
 \]
-因为共有 $g^\ell$ 个元组，且 $z(1-z)^d \le 1/(d+1)$。
-取 $d$ 足够大，使两类失败概率之和小于 $\gamma/(5C^6)$。
-对每个固定的 $Y$，失败与否只取决于该行各表和已固定的图。
-对 $\ell = 1,\ldots,5$ 分别应用整行重数上界，再对抽取的左件取平均，实际分配下的失败行数期望小于 $\gamma M$，矛盾。
+since there are $g^\ell$ tuples and $z(1-z)^d \le 1/(d+1)$.
+Choose $d$ so that the two failure bounds sum to less than $\gamma/(5C^6)$.
+For each fixed $Y$ failure depends only on the row of lists and the fixed graph.
+Apply the row count bound for each $\ell = 1,\ldots,5$ and average over the chosen left job.
+The expected number of failed rows in the actual assignment is less than $\gamma M$, a contradiction.
 \end{proof}
 
-\subsection{候选次序与共同循环路线}\label{sec27}
+\subsection{Candidate order and a common cyclic route}\label{sec27}
 
-给变量和子句分配数位，变量位在前，同一工件涉及的不同对象占不同数位。
-每个对象只涉及常数件，每件只涉及 $O(M/g)$ 个对象。
-分别对变量和子句的冲突图贪心着色，共需 $p = O(M/g)$ 个数位。
-取 $B_0 = \lceil 2p/\eta\rceil$。
-每件按字典序由 $D = B_0^p$ 个向量 $y \in \{0,\ldots,B_0-1\}^p$ 生成候选，允许重复。
-单独回答的位取所属变量或子句数码的奇偶性。
-持式者同样读出 $f_t$ 所需的份额和 $P_{e,t}$，再由式~\eqref{eq07} 算出 $P_{e,t+1}$。
+Assign digit positions to variables and clauses, with all variable positions first and distinct positions for objects used by the same job.
+Each object occurs in constantly many jobs and each job uses $O(M/g)$ objects.
+Greedy coloring of the two conflict graphs separately therefore uses $p = O(M/g)$ positions in total.
+Put $B_0 = \lceil 2p/\eta\rceil$.
+Each job takes the $D = B_0^p$ vectors $y \in \{0,\ldots,B_0-1\}^p$ in lexicographic order, counting repeated candidates.
+For an individual bit use the parity of its variable or clause digit.
+For a recurrence read the shares in $f_t$ and the bit $P_{e,t}$ in the same way, then compute $P_{e,t+1}$ by~\eqref{eq07}.
 
-\paragraph{同步候选。}
-给定满足赋值 $(z_v)$，令所有工件共同按字典序遍历 $x \in \{0,\ldots,B_0\}^p$。
-每件将各数码减去一个只依赖此前全局数码的比特，若有数码越界则本件跳过本轮。
-逐位反解可知每个 $y$ 恰出现一次，且首个不同数位的次序不变。
-总轮数至多为 $D\exp(p/B_0) \le (1+\eta)D$。
+\paragraph{Synchronizing candidates.}
+Given a satisfying assignment $(z_v)$, let all jobs enumerate $x \in \{0,\ldots,B_0\}^p$ in lexicographic order.
+Each job subtracts from each digit a bit depending only on earlier global digits, skipping the round if any local digit is out of range.
+Every $y$ has a unique preimage by successive inversion, and the first differing digit preserves order.
+This gives at most $D\exp(p/B_0) \le (1+\eta)D$ rounds.
 
-全局令 $X_{v,0}$ 为变量数码的奇偶性，$X_{v,1} = X_{v,0} + z_v$。
-若一件需读后一个份额，就将该数码减去 $z_v$。
-令 $P_{e,0}$ 为子句数码的奇偶性，按式~\eqref{eq07} 递推出其余各位。
-若需直接读 $P_{e,t}$，则将子句数码减去按此前全局变量位算出的比特 $\sum_{j<t} f_j$。
-其余数码不变。
-每件对同一变量至多直接读一个份额，对同一子句至多直接读一个起始位，故每轮同场的工件全部同答。
+Globally set $X_{v,0}$ to the parity of the variable digit and $X_{v,1} = X_{v,0} + z_v$.
+A job reading the second share subtracts $z_v$ from that digit.
+Set $P_{e,0}$ to the parity of the clause digit and use~\eqref{eq07} to obtain the other bits.
+A job reading $P_{e,t}$ directly subtracts the bit $\sum_{j<t} f_j$ computed from the earlier global variable digits.
+Leave all other digits unchanged.
+Each job directly reads at most one share per variable and one starting bit per clause.
+Thus all participants present in a round agree at each meeting.
 
-\paragraph{将每次出场编码为工序。}
-对每个候选，每件按统一场序列出自己参加的 $g$ 场，共做 $A = mg$ 遍。
-每次出场形成一条记录，以遍号、场号和回答串为标记。
-令 $R$ 为不小于 $4mg/\eta$ 的最小的 $2$ 的幂，$k = \lceil M/g^2\rceil$，$q = Rk$。
-为 $K = 2^{O(k)}$ 个标记各选一个 $0,\ldots,q-1$ 的排列，使任意两个排列都没有长度为 $k$ 的公共子序列。
-固定某个已选排列中的 $k$ 个字母，恰有 $\binom qk (q - k)! = q!/k!$ 个排列保持这些字母的相对次序。
-因此每步至多有 $K\binom qk q!/k!$ 个排列不合格。
-由 $q = Rk$ 和 $R/k = o(1)$ 得 $K\binom qk/k! \le K({\rm e}^2 R/k)^k = o(1)$，故当 $M$ 充分大时，不合格的排列少于 $q!$ 个。
-逐个处理标记，枚举排列，直至通过与所有已选排列的比较。
-比较时枚举字母子集，若两个排列在某个大小至少为 $k$ 的子集上次序相同，就舍弃新排列。
+\paragraph{Encoding a meeting.}
+Fix a common order of all meetings.
+For each candidate a job makes $A = mg$ passes through its $g$ meetings in this order.
+One participation gives one record tagged by the pass number, meeting and answer.
+Let $R$ be the least power of two at least $4mg/\eta$, $k = \lceil M/g^2\rceil$ and $q = Rk$.
+Assign each of the $K = 2^{O(k)}$ tags a permutation of $0,\ldots,q-1$ so that no two permutations share a subsequence of length $k$.
+For any $k$ letters of a previously chosen permutation, exactly $\binom qk (q - k)! = q!/k!$ permutations preserve their order.
+Thus at most $K\binom qk q!/k!$ permutations are forbidden at any step.
+For large $M$ this is less than $q!$, since $q = Rk$ and $R/k = o(1)$ give $K\binom qk/k! \le K({\rm e}^2 R/k)^k = o(1)$.
+For each tag in turn, enumerate permutations and take the first that passes the following test against every earlier choice.
+Enumerate all subsets of the $q$ letters and reject the new permutation if the two orders agree on a subset of size at least $k$.
 
-在每一遍 $a \in [A]$ 中，第 $i$ 组都以机器 $i$ 为主机器。
-在工时多重集相同的构造中，改用机器 $1 + ((i+a-2)\bmod m)$。
-两种情形下，同场各组的主机器都互异。
-取 $H = R^{q+1}$。
-按排列次序，对每个字母 $c$ 重复 $R^c$ 次如下操作。
-依次访问 $1,\ldots,m$ 两圈，仅第二圈在主机器上的主工序耗时 $H/R^c$，其余均为单位探测工序。
-与 Mastrolilli 和 Svensson~\cite[Section~3.1.1]{MS11} 的构造一样，穿插的访问迫使工件等待忙碌的机器。
-每条记录的主工时为 $V = qH$。
-记 $T = DAg^2V$，则总主工时为 $mT$，探测总长至多为
+Group $i$ uses machine $i$ as its primary machine in every pass $a \in [A]$.
+For the symmetric variant use $1 + ((i+a-2)\bmod m)$ instead.
+In either case the primary machines are distinct at every meeting.
+Put $H = R^{q+1}$.
+For each letter $c$ in permutation order, make $R^c$ repetitions of two circuits through $1,\ldots,m$.
+Only the primary operation on the second circuit takes $H/R^c$ time.
+All other operations are unit probes.
+As in Mastrolilli and Svensson~\cite[Section~3.1.1]{MS11}, intervening visits force a job to wait for a busy machine.
+Each record has primary work $V = qH$.
+Writing $T = DAg^2V$, the total primary work is $mT$, and the probes take at most
 \[
  2m^2 DAg^2 qR^{q-1} \le \eta T .
 \]
-每件的循环次数均为 $b = 2DAg\sum_{c=0}^{q-1}R^c$，工时均为 $2$ 的幂。
-轮换主机器时，每件以每台机器为主机器的次数相等，且每条记录中每个字母恰出现一次，故所有工件在所有机器上的工时多重集均相同。
+Every job makes $b = 2DAg\sum_{c=0}^{q-1}R^c$ circuits, and all lengths are powers of two.
+Under rotation each job uses each primary machine equally often, and every record uses every letter once.
+Thus the multiset of lengths is the same for every job--machine pair in this variant.
 
-\subsection{工期间隙与归约规模}\label{sec28}
+\subsection{The makespan gap and the size of the reduction}\label{sec28}
 
-\begin{proof}[定理~\ref{thm03} 的证明]
-若公式可满足，则依次按同步轮、遍号和场号加工。
-同场工件使用相同排列。
-每次重复两圈操作时，串行完成前置探测，并行执行等长主工序，再串行完成后置探测。
-每轮有 $A$ 遍，每遍至多 $g^2$ 场，每场主加工用时至多为 $V$。
-计入探测后，工期至多为 $(1+\eta)T + \eta T$。
+\begin{proof}[Proof of Theorem~\ref{thm03}]
+If the formula is satisfiable, process the synchronized rounds in order, then passes and meetings within each round.
+At a meeting all participating jobs use the same permutation.
+For each repetition, run the initial probes serially, the equal primary operations in parallel, and the remaining probes serially.
+Each round has $A$ passes of at most $g^2$ meetings each, with at most $V$ time for primary work per meeting.
+Including the probes gives makespan at most $(1+\eta)T + \eta T$.
 
-若公式不可满足，固定任意调度，计算所有工件对的主加工重叠总长。
-跨度从首道工序开始到末道工序结束，左闭右开，只计正长重叠。
-两条异标记记录中，两边主加工有重叠的相同字母依次组成公共子序列，贡献至多 $kH = V/R$。
-字母不同时，较短主工序的长度至多为较长者的 $1/R$。
-较长者至多与对方一道主工序重叠，因为对方在任意两次主加工之间都要探测每台机器。
-两方向合计再贡献至多 $2V/R$。
-两件各有 $DAg$ 条记录，相交的记录对至多 $2DAg$ 个，因为每对可计入较早结束的记录。
-对所有工件对求和，异标记部分至多为 $3(mg-1)mT/R \le \eta mT$。
+Otherwise fix any schedule and sum pairwise overlaps of primary operations.
+Use half-open spans from the start of the first operation to the completion of the last, counting only positive overlaps.
+For two differently tagged records, the letters whose primary work overlaps with the same letter form a common subsequence, contributing at most $kH = V/R$.
+For distinct letters the shorter operation lasts at most $1/R$ times the longer.
+The longer operation can meet at most one primary operation of the other job, since between any two the other job probes every machine.
+Charging in both directions adds at most $2V/R$.
+Two jobs have at most $2DAg$ intersecting pairs of record spans, by charging each pair to the earlier end.
+Summing over all job pairs bounds the overlap from distinct tags by $3(mg-1)mT/R \le \eta mT$.
 
-同标记要求同遍同场，故必属不同组。
-在全部 $mgD$ 个候选起点切开时间轴。
-每个切点至多切开每件的一遍，故每件的遍跨度至多分成 $DA + mgD = 2DA$ 段。
-固定时间段和遍号，设该遍跨度与此段相交的工件共有 $s$ 件。
-这 $s$ 件在此段内各自只用一个候选，对其余工件任意补选候选。
-可能产生同标记重叠的工件对至多有 $s^2$ 对。
-由引理~\ref{lem06}，任意两组间至多有 $\theta g^2$ 对工件同答，故这类工件对的总数也不超过 $m^2\theta g^2 = (\eta g)^2$。
-跨组两件每遍只相遇一次，每对至多贡献 $V$，故本段本遍的同标记重叠至多为
+Equal tags require the same pass and meeting, hence distinct groups.
+Cut time at the $mgD$ candidate starts.
+Each cut splits at most one pass per job, so each job has at most $DA + mgD = 2DA$ pieces of passes.
+Fix an interval and a pass number, and let $s$ count the jobs whose span for this pass intersects the interval.
+Each of these jobs uses a single candidate in the interval.
+Extend their choices arbitrarily to the remaining jobs.
+At most $s^2$ job pairs can contribute equal-tag overlap.
+By Lemma~\ref{lem06}, at most $\theta g^2$ pairs agree across any two groups, giving a second bound of $m^2\theta g^2 = (\eta g)^2$.
+Two jobs from distinct groups meet only once per pass, so each pair contributes at most $V$.
+The equal-tag overlap in this interval and pass is therefore at most
 \[
  V\min\{s^2,(\eta g)^2\} \le V\eta gs.
 \]
-对所有时间段和遍号求和，每件至多被计入 $2DA$ 次，合计至多为 $2DA\cdot mg\cdot V\eta g = 2\eta mT$。
-若某时刻有 $j$ 道主工序同时执行，则 $j \le 1 + \binom j2$。
-积分得工期至少为 $(1-3\eta)mT$。
+Summing over intervals and passes counts each job at most $2DA$ times, giving at most $2DA\cdot mg\cdot V\eta g = 2\eta mT$.
+If $j$ primary operations run at a given time, then $j \le 1 + \binom j2$.
+Integration gives a makespan of at least $(1-3\eta)mT$.
 
-两界之比 $m(1-3\eta)/(1+2\eta)$ 大于 $m-\varepsilon$。
-总工时至多为 $(m+\eta)T$，故即使用一元编码，输入长度也只有 $O_m(T)$。
-至多检验 $K^2 q!$ 对排列，每对至多比较 $2^q q^2$ 次字母间的相对次序。
-由 $k \le q$ 和 $p,q = O(M/g)$ 可知，$T$ 和 $K^2 q!\,2^q q^2$ 均至多为 $2^{O((M/g)\log M)}$。
-枚举编号表、排列与候选并列出全部工序共需时间
+The ratio $m(1-3\eta)/(1+2\eta)$ exceeds $m-\varepsilon$.
+Even in unary the input length is $O_m(T)$ since the total work is at most $(m+\eta)T$.
+We test at most $K^2 q!$ pairs of permutations, using at most $2^q q^2$ order comparisons per pair.
+Since $k \le q$ and $p,q = O(M/g)$, both $T$ and $K^2 q!\,2^q q^2$ are at most $2^{O((M/g)\log M)}$.
+Enumerating the lists, permutations and candidates and writing all operations takes
 \[
- {\rm poly}(N) + 2^{O((M/g)\log M)} = 2^{O(N^{1-\tau})},
- \qquad \tau = 1/(24d).
+ {\rm poly}(N) + 2^{O((M/g)\log M)} = 2^{O(N^{1-\tau})}
+ \qquad\mbox{for }\tau = 1/(24d).
 \]
-若有多项式时间 $(m-\varepsilon)$ 近似算法，将其输出工期与 $(1-3\eta)mT$ 比较即可在上述时间内判定 {\sc 3SAT}，与 SH 矛盾。
+A polynomial-time $(m-\varepsilon)$-approximation would decide {\sc 3SAT} within this time by comparing its makespan with $(1-3\eta)mT$, contradicting SH.
 \end{proof}
 
-\section{开放车间的 \texorpdfstring{$4/3$}{4/3} 下界}\label{sec13}
+\section{A \texorpdfstring{$4/3$}{4/3} lower bound for open-shops}\label{sec13}
 
-我们从 $3$-SAT 出发，沿用 Williamson 等~\cite{WHH97} 的非全等条件。
-对每个子句 $a\vee b\vee c$，要求 $(a,b,t)$ 和 $(\neg t,c,f)$ 各自同时含有真、假两种取值，其中 $t$ 为该子句独有，$f$ 为所有子句共用。
-将全部变量取反不影响条件，故可令 $f$ 为假。
-若 $c$ 为假，则第二个三元组强制 $t$ 为假，第一个要求 $a\vee b$ 为真。
-若 $c$ 为真，则令 $t$ 与 $a$ 取值相反即可。
-因此只需实现这些三元组，下文称之为子句。
-设至少有一个子句且无闲置变量。
+We reduce from $3$-SAT, using the not-all-equal condition as in Williamson and coauthors~\cite{WHH97}.
+For each clause $a\vee b\vee c$ require both truth values in each of the triples $(a,b,t)$ and $(\neg t,c,f)$, where $t$ is private to the clause and $f$ is common to all clauses.
+Complementing all variables preserves the condition, so take $f$ false.
+If $c$ is false, the second triple forces $t$ false and the first requires $a\vee b$.
+If $c$ is true, we can choose $t$ opposite to $a$.
+Thus it suffices to enforce these triples, called clauses below.
+Assume at least one clause and no unused variables.
 
-用简单二部图表示开放车间，两侧分别为机器集 $M$ 和工件集 $J$。
-长为 $p_{ij}>0$ 的边同时占用两端，非边的零工时工序排在时刻零。
-称 $[t,t+1)$ 为槽 $t$。
+Represent the open-shop by a simple bipartite graph with machines $M$ and jobs $J$.
+An edge of length $p_{ij}>0$ occupies both endpoints, and non-edges represent zero-time operations scheduled at time zero.
+Call $[t,t+1)$ slot $t$.
 
 \begin{observation}\label{obs02}
-若边长均为整数，将所有开工时刻向下取整后调度仍可行，工期恰为原工期向下取整。
+If all lengths are integral, rounding all starts down preserves feasibility and rounds the makespan down.
 \end{observation}
 \begin{proof}
-依次加工的两条共端点边 $e,f$ 满足 $\lfloor S_e\rfloor + p_e = \lfloor S_e + p_e\rfloor \le \lfloor S_f\rfloor$，且向下取整与取最大值可交换。
+For incident edges in order $e,f$, we have $\lfloor S_e\rfloor + p_e = \lfloor S_e + p_e\rfloor \le \lfloor S_f\rfloor$, and rounding commutes with taking the maximum.
 \end{proof}
 
-\subsection{变量构件的构造及其性质}
+\subsection{Construction and properties of the variable gadget}
 
-取由两条或三条长为 $3$ 的边组成的路径，称其两个端点为\emph{叶子}。
-在至多七槽的整数调度中，路径上相邻两边必有一条在 $0$ 或 $1$ 开工，另一条在 $3$ 或 $4$ 开工。
-故路径上的\emph{早边}和\emph{晚边}交替出现。
-叶子的早晚由其所接的路径边决定。
-连接早叶与晚叶的边称为\emph{混合边}。
+We use paths of two or three edges of length $3$.
+Call their endpoints \emph{leaves}.
+In an integral schedule of at most seven slots, adjacent edges on such a path start at $0$ or $1$ and at $3$ or $4$, in either order.
+Thus \emph{early} and \emph{late} edges alternate.
+Each leaf takes the type of its path edge.
+An edge joining unlike leaves is \emph{mixed}.
 
 \begin{lemma}\label{lem07}
-长为 $2$ 的边不能是混合边。
-每个叶子至多关联两条混合单位边。
-若有两条，则在早叶处必用槽 $6$，在晚叶处必用槽 $0$。
+No length-$2$ edge is mixed.
+At most two mixed unit edges meet a leaf.
+If there are two, their slots include $6$ if the leaf is early and $0$ if it is late.
 \end{lemma}
 \begin{proof}
-混合边仅可使用互不连续的槽 $0,3,6$。
-早叶的路径边还占用 $0,3$ 之一，晚叶的路径边还占用 $3,6$ 之一。
+Only the nonconsecutive slots $0,3,6$ remain for a mixed edge.
+The path edge at an early leaf blocks one of $0,3$, and at a late leaf one of $3,6$.
 \end{proof}
 
 \begin{lemma}\label{lem08}
-对出现 $k_x$ 次的变量 $x$，可用 $O(k_x)$ 个顶点在 $J$ 侧构造两个各含 $2k_x$ 个叶子的集合 $S_x,S_{\neg x}$。
-七槽内一组全早，另一组全晚。
-六槽内两种取法均可实现，且能让两组中的每个早叶空出槽 $3,5$，每个晚叶空出槽 $0,2$。
+For a variable $x$ with $k_x$ occurrences we can construct two sets $S_x,S_{\neg x}$ of $2k_x$ leaves each on side $J$ using $O(k_x)$ vertices.
+In seven slots one set is entirely early and the other entirely late.
+Either choice is possible in six slots, leaving slots $3,5$ free at each early leaf in the sets and slots $0,2$ at each late one.
 \end{lemma}
 \begin{proof}
-称含两条边的上述路径为星，两个叶子分别称为入口和出口。
-将 $8k_x+1$ 棵星连成一条链，第一棵星的叶子在 $J$ 侧，每个出口到下一入口的连接边长为 $2$。
-由引理~\ref{lem07}，每条连接边的两端同型。
-故链两端的叶子都在 $J$ 侧且类型相反，连接边的类型交替出现。
-从 $1$ 起给连接边编号，$4k_x$ 条偶数号边与首入口同型，$4k_x$ 条奇数号边与末出口同型。
+Call a two-edge path a star, with leaves called its entry and exit.
+Join $8k_x+1$ stars in a chain by length-$2$ links from each exit to the next entry, starting with leaves on $J$.
+By Lemma~\ref{lem07} each link joins like leaves.
+Thus the two end leaves lie on $J$ and have opposite types.
+Number the links from $1$.
+The $4k_x$ even links have the type of the first entry and the $4k_x$ odd links that of the last exit.
 
-从首入口用偶数号边构造 $S_x$，从末出口用奇数号边构造 $S_{\neg x}$。
-从两端分别出发，各重复以下步骤 $2k_x$ 次。
-将当前叶子放入该端对应的集合。
-取两条符合指定奇偶性且尚未使用的连接边，将它们的 $J$ 侧端点和当前叶子分别用单位边接到一条新三边路径的 $M$ 侧端点。
-从该路径的 $J$ 侧端点继续。
-归纳地，三个旧叶子均与起始叶子同型。
-新路径的 $M$ 侧端点必与它们同型，否则该端点关联三条混合边。
-由早晚交替，其 $J$ 侧端点也同型。
+Build $S_x$ from the first entry using even links and $S_{\neg x}$ from the last exit using odd links.
+From each end repeat the following step $2k_x$ times.
+Place the current leaf in the set for that end.
+Take two unused links of the designated parity and join their $J$-endpoints and the current leaf by unit edges to the $M$-end of a fresh three-edge path.
+Continue from its $J$-end.
+Inductively, all three old leaves have the type of the starting leaf.
+The new $M$-end must agree, since otherwise it would meet three mixed edges.
+The new $J$-end has the same type by alternation.
 
-六槽内，早、晚路径边分别排在 $[0,3)$ 和 $[3,6)$。
-每组三条单位边有三个公共空槽，将中间槽分给当前叶子，首末槽分给两个连接边端点。
-每条连接边仅在一端失去首槽或末槽，仍有两个连续空槽。
-反转时间即可交换两组的类型。
+In six slots put early and late path edges in $[0,3)$ and $[3,6)$, respectively.
+Of the three free slots common to each triple of unit edges, give the middle one to the current leaf and the others to the two link endpoints.
+Each link loses just one extreme slot at one end, leaving two consecutive slots.
+Time reversal exchanges the two sets' types.
 \end{proof}
 
-当且仅当 $S_x$ 全早时令 $x$ 为真。
-对文字 $\lambda$ 的每次出现，在 $S_\lambda$ 中取 $u$，在 $S_{\neg\lambda}$ 中取 $v,w$，其中 $\neg\neg x$ 视作 $x$。
-每次出现从任一组中至多取两个叶子，故所取叶子可互不相同。
-如图~\ref{fig01}，构造三棵星，入口、出口分别记作 $a_i,b_i$。
-用单位边连接 $b_0,a_1$，用长为 $2$ 的边连接 $b_1,a_2$。
-用单位边将 $u$ 连到 $a_0,a_2$，再将 $v,w$ 各自连到 $b_0,b_2$。
+Set $x$ true if $S_x$ is early.
+For each occurrence of a literal $\lambda$ take a fresh $u\in S_\lambda$ and two fresh $v,w\in S_{\neg\lambda}$, identifying $\neg\neg x$ with $x$.
+Each occurrence uses at most two leaves from either set.
+Create three stars with entries $a_i$ and exits $b_i$ as in Figure~\ref{fig01}.
+Join $b_0$ to $a_1$ by a unit edge and $b_1$ to $a_2$ by a length-$2$ edge.
+Join $u$ to both $a_0,a_2$ and each of $v,w$ to both $b_0,b_2$ by unit edges.
 
 \begin{figure}[htbp]
 \centering
@@ -1301,119 +1296,122 @@ $\operatorname{Var}(Z_\nu\mid y)\le\sum_\sigma p_\sigma^2/P\le\max_\sigma p_\sig
  \draw[one] (\s) -- node[tm] {$\z$} (\t);
 }
 \end{tikzpicture}
-\caption{真文字的一次出现。
-圆形和方形分别表示 $M$ 侧和 $J$ 侧的叶子，实心点为星的中心。
-细线、双线和粗线的边长依次为 $1,2,3$。
-数字为六槽调度中的开工时刻。}\label{fig01}
+\caption{One occurrence of a true literal.
+Circles and squares denote leaves on $M$ and $J$, respectively. Dots are star centers.
+Thin, double and thick edges have lengths $1,2,3$, respectively.
+Numbers give start times in a six-slot schedule.}\label{fig01}
 \end{figure}
 
 \begin{lemma}\label{lem09}
-七槽内，$a_0$ 为早叶当且仅当 $\lambda$ 为真。
-六槽内，若 $\lambda$ 为真，则可在 $a_0$ 空出 $[4,6)$，若为假则可空出 $[0,2)$。
+In seven slots $a_0$ is early exactly when $\lambda$ is true.
+In six slots we can leave $[4,6)$ free at $a_0$ for a true literal and $[0,2)$ for a false one.
 \end{lemma}
 \begin{proof}
-由时间反转，只需考虑 $u$ 早而 $v,w$ 晚的情形。
-若 $a_0$ 晚，则 $b_0$ 早且已关联两条混合边。
-由引理~\ref{lem07}，$a_1$ 必早，故 $b_1,a_2$ 晚，$b_2$ 早。
-此时 $v,w$ 各有一条混合边占用槽 $0$，分别连到不同的出口 $b_0,b_2$。
-两个出口的星边都只能占用 $[1,4)$，迫使两个入口的星边都占用 $[4,7)$。
-但 $u$ 必在槽 $6$ 连到其中一个入口，矛盾。
+By time reversal assume $u$ is early and $v,w$ are late.
+If $a_0$ were late, then $b_0$ would be early and already incident to two mixed edges.
+By Lemma~\ref{lem07}, $a_1$ would be early, $b_1$ and $a_2$ late, and $b_2$ early.
+Now $v$ and $w$ must each use slot $0$ on a mixed edge, reaching different exits $b_0,b_2$.
+Both exits' star edges must then occupy $[1,4)$, forcing both entries' star edges into $[4,7)$.
+But $u$ must use slot $6$ at one of these entries, a contradiction.
 
-六槽内，若 $\lambda$ 为真，将从 $v,w$ 引出的两个完美匹配排在槽 $0,2$，将 $ua_0,ua_2$ 分别排在槽 $3,5$。
-令 $b_0a_1,b_1a_2$ 分别在 $1,3$ 开工。
-与 $a_0,b_1,a_2$ 相接的星边在 $0$ 开工，其余星边在 $3$ 开工。
-若 $\lambda$ 为假，则关于时刻 $3$ 反转。
-在共用的三个叶子处，这两种安排都只用到引理~\ref{lem08} 保证的空槽。
+If $\lambda$ is true, schedule the two matchings from $v,w$ in slots $0,2$ and the edges $ua_0,ua_2$ in slots $3,5$, respectively.
+Start $b_0a_1$ at $1$ and $b_1a_2$ at $3$.
+The star edges at $a_0,b_1,a_2$ start at $0$, the others at $3$.
+If $\lambda$ is false, reflect this schedule about time $3$.
+These schedules use only the free slots guaranteed by Lemma~\ref{lem08} at the three shared leaves.
 \end{proof}
 
-\subsection{归约与工期间隙}
+\subsection{The reduction and the makespan gap}
 
-从每个 $a_0$ 引出边长依次为 $(2,4,2)$ 的新路径，末端在 $J$ 侧。
-对每个子句在 $M$ 侧新建顶点，用长为 $2$ 的\emph{读出边}连接相应的三个路径末端。
-即使变量重复，各次出现的路径末端也不同。
+At each $a_0$ attach a fresh path of lengths $(2,4,2)$ ending on $J$.
+For each clause join a new vertex on $M$ to its three path endpoints by length-$2$ \emph{readout edges}.
+Distinct occurrences have distinct endpoints even for repeated variables.
 
-给定满足赋值，采用引理~\ref{lem08} 和~\ref{lem09} 的六槽调度。
-真文字的三条路径边依次用 $[4,6),[0,4),[4,6)$，假文字的安排关于时刻 $3$ 反转。
-故路径末端分别空出 $[0,4)$ 和 $[2,6)$。
-在每个子句中选一真一假，读出边分别用 $[0,2)$ 和 $[4,6)$，余下一条用 $[2,4)$。
-星的中心负载为 $6$，故 ${\rm OPT}=6$。
+Given a satisfying assignment, use the six-slot schedules of Lemmas~\ref{lem08} and~\ref{lem09}.
+For a true literal put the path edges in $[4,6),[0,4),[4,6)$, and for a false one reflect these intervals about time $3$.
+This leaves $[0,4)$ or $[2,6)$ free at the endpoint, respectively.
+In each clause place one true readout in $[0,2)$, one false readout in $[4,6)$ and the remaining one in $[2,4)$.
+A star center has load $6$, so ${\rm OPT}=6$.
 
-反过来，给定七槽调度，考虑从 $b_0$ 经星中心和 $a_0$ 到子句顶点的六条边。
-连续三边总长至少为 $8$，故相邻边的先后次序必须交替。
-记 $e\prec f$ 表示 $e$ 完工不晚于 $f$ 开工。
-对真文字，由引理~\ref{lem09} 得
+Conversely, in a seven-slot schedule consider the six edges from $b_0$ through its star center and $a_0$ to the clause vertex.
+Every three consecutive lengths sum to at least $8$, so the order of adjacent edges must alternate.
+Writing $e\prec f$ if $e$ finishes by the start of $f$, Lemma~\ref{lem09} gives, for a true literal,
 \[
  \underbrace{e_1}_{3} \succ \underbrace{e_2}_{3}
  \prec \underbrace{e_3}_{2} \succ \underbrace{e_4}_{4}
  \prec \underbrace{e_5}_{2} \succ \underbrace{e_6}_{2}.
 \]
-由于 $e_5$ 在 $e_6$ 之后占两槽，读出边 $e_6$ 落在 $[0,5)$ 内。
-假文字的次序反向，读出边落在 $[2,7)$ 内。
-每个子句的三条读出边共需六槽，故必有真、假两种取值。
+The readout $e_6$ lies in $[0,5)$ since $e_5$ needs two slots after it.
+For a false literal the comparisons reverse, placing $e_6$ in $[2,7)$.
+Three readouts at a clause need six slots, forcing both truth values.
 
-八槽总是足够。
-任选赋值，按上述方法排好变量构件和路径，再将每条路径的末边移至 $[6,8)$，即可把每个子句的三条读出边排在前六槽。
-由观察~\ref{obs02}，不可满足时 ${\rm OPT}=8$。
+Eight slots always suffice.
+Start with any assignment and schedule the gadgets and paths as above.
+Moving the last edge of each path to $[6,8)$ frees the first six slots for the three readouts at each clause.
+By Observation~\ref{obs02}, unsatisfiable formulas thus give ${\rm OPT}=8$.
 
 \begin{lemma}\label{lem10}
-取所构造图的六个副本并添加单位边，可以使两侧顶点数相等、每个顶点负载均为 $6$ 且度数至多为 $4$，同时保持图的简单性和最优工期。
+By taking six copies of the constructed graph and adding unit edges, we can equalize the two sides and give every vertex load $6$ and degree at most $4$, preserving simplicity and the optimum.
 \end{lemma}
 \begin{proof}
-记顶点 $v$ 的负载和度数为 $\ell_v,d_v$。
-加入读出边前任一赋值均可排入六槽，加入后路径末端和子句顶点的负载分别为 $4$ 和 $6$，故 $\ell_v\le6$。
-各顶点均关联一条长至少为 $3$ 的边或至少两条长为 $2$ 的边，故 $\ell_v\ge3$，且边长超出一的部分之和 $\ell_v-d_v\ge2$。
+Write $\ell_v,d_v$ for the load and degree of $v$.
+Any assignment gives a six-slot schedule before adding readouts, which bring path endpoints to load $4$ and clauses to $6$.
+Thus $\ell_v\le6$.
+Every vertex meets an edge of length at least $3$ or two of length $2$, so $\ell_v\ge3$ and the total excess over unit lengths is $\ell_v-d_v\ge2$.
 
-取三个原图副本和三个对调两侧的副本，使两侧等大。
-每个 $v$ 在两侧各有三个副本，按 $K_{3,3}$ 的不同循环移位加入 $6-\ell_v\le3$ 个边不交的单位边完美匹配。
-新边均跨副本，故图仍简单，$v$ 的各副本负载为 $6$，度数为 $d_v+6-\ell_v\le4$。
+Take three copies and three with sides interchanged, equalizing side sizes.
+Between the two triples representing each $v$ add $6-\ell_v\le3$ edge-disjoint perfect matchings of unit edges by distinct cyclic shifts of $K_{3,3}$.
+These edges run between copies, preserving simplicity, and give each copy of $v$ load $6$ and degree $d_v+6-\ell_v\le4$.
 
-在六个副本中重复同一最优整数调度（观察~\ref{obs02}）。
-星的中心负载为 $6$，故 $v$ 的各副本有相同的 ${\rm OPT}-\ell_v\ge6-\ell_v$ 个空槽。
-为 $v$ 新增的匹配各用一个不同的空槽，不同原顶点的匹配无公共顶点，可独立安排。
-反过来，限制到任一副本即得原图的调度。
+Repeat one optimal integral schedule (Observation~\ref{obs02}) in all six copies.
+Since a star center has load $6$, the copies of $v$ share ${\rm OPT}-\ell_v\ge6-\ell_v$ free slots.
+Assign each new matching for $v$ a distinct such slot, independently for different vertices since their matchings are vertex-disjoint.
+Conversely, any schedule restricts to one for the original graph.
 \end{proof}
 
-\begin{proof}[定理~\ref{thm04} 的证明]
-由引理~\ref{lem10}，所得方阵元素属于 $\{0,1,2,3,4\}$，每行每列之和均为 $6$，非零元均至多四个。
-变量 $x$ 用 $O(k_x)$ 个顶点，每次出现只增加常数个顶点和边。
-$\sum_x k_x$ 为子句数的三倍，故补齐后图规模仍为线性，矩阵可在多项式时间内写出。
-公式可满足与不可满足时的最优工期分别为 $6$ 和 $8$，故区分二者是 NP 困难的。
-若有固定 $1\le\rho<4/3$ 的确定性多项式时间 $\rho$ 近似算法，则由 $6\rho<8$ 可区分二者，推出 ${\rm P}={\rm NP}$。
+\begin{proof}[Proof of Theorem~\ref{thm04}]
+By Lemma~\ref{lem10}, the matrix is square with entries in $\{0,1,2,3,4\}$, each row and column summing to $6$ with at most four nonzeros.
+Variable $x$ needs $O(k_x)$ vertices and each occurrence adds only a constant number of vertices and edges.
+Since $\sum_x k_x$ is three times the clause count, the padded graph has linear size and its matrix takes polynomial time to write.
+The optima $6$ and $8$ for satisfiable and unsatisfiable formulas give the claimed NP-hardness.
+For any fixed $1\le\rho<4/3$, a deterministic polynomial-time $\rho$-approximation would distinguish them since $6\rho<8$, implying ${\rm P}={\rm NP}$.
 \end{proof}
 
-\section{结论}\label{sec24}
+\section{Conclusions}\label{sec24}
 
-我们给出了无回访作业车间的确定性 $O(\log m)$ 近似算法。
-假设 ${\rm P}\ne{\rm NP}$，即使在工时均为正整数且每台机器恰有一道非单位工序的流水车间中，这一近似比在常数因子内也是最优的。
-对无回访作业车间，我们还得到了 $\Theta(h)$ 和 $\Theta(\log(r+2))$ 两个紧界。
+For acyclic job-shops we gave a deterministic $O(\log m)$-approximation.
+Assuming ${\rm P}\ne{\rm NP}$, this ratio is tight up to a constant factor even for flow-shops with positive integer processing times and exactly one non-unit operation per machine.
+For acyclic job-shops we also obtained tight bounds of $\Theta(h)$ and $\Theta(\log(r+2))$.
 
-即使工件路线完全相同，是否允许回访也会影响最优近似比。
-按顺序 $1,\ldots,m$ 访问一遍对应流水车间。
-若循环次数不受限制，在 SH 下，对每个固定的 $m\ge2$，最优确定性多项式时间近似比均为 $m$，即使工时采用一元编码也成立。
+The effect of revisits is already visible on a common route.
+One pass through $1,\ldots,m$ gives a flow-shop.
+When the number of passes is unrestricted, the optimal deterministic polynomial-time approximation ratio is $m$ for every fixed $m\ge2$ under SH, even with unary processing times.
 
-对于开放车间 $O\Vert C_{\max}$，我们证明，即使每个工件和每台机器的负载均为 $6$，区分最优工期为 $6$ 和 $8$ 仍是 NP 困难的。
-这解决了 Woeginger 提出的 $(6,8)$ 问题，并在 ${\rm P}\ne{\rm NP}$ 的假设下将不可近似下界从 $5/4$ 提高到 $4/3$。
+For open-shop makespan minimization $O\Vert C_{\max}$, we proved that it is NP-hard to distinguish optimal makespans of $6$ and $8$ even when every machine and every job has load $6$.
+This settles the $(6,8)$ case of Woeginger's open question and raises the inapproximability bound from $5/4$ to $4/3$ under ${\rm P}\ne{\rm NP}$.
 
-\section*{声明}
-\addcontentsline{toc}{section}{声明}
+\section*{Declarations}
+\addcontentsline{toc}{section}{Declarations}
 
-\paragraph*{数据可用性。}
-无。
+\paragraph*{Data availability.}
+None.
 
-\paragraph*{Lean~4 源码。}
+\paragraph*{Lean~4 source code.}
 \url{https://github.com/jiaxuanma0311-prog/shop-scheduling-lean}
 
-\paragraph*{利益冲突。}
-作者声明，据其所知，不存在可能影响本文所报告工作的经济利益冲突或个人关系。
+\paragraph*{Interests.}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\paragraph*{生成式人工智能与人工智能辅助技术使用声明。}
-我们通过多个并行会话使用 OpenAI Codex 开展本项研究。
-人工智能协助我们设计作业车间和流水车间的近似算法、证明不可近似下界、完善开放车间的归约、简化和核查证明，并协助撰写论文。
+\paragraph*{Declaration of generative AI and AI-assisted technologies.}
+We used OpenAI Codex for this research, working in parallel across multiple sessions.
+The AI assisted us in developing the approximation algorithms and inapproximability proofs for job-shops and flow-shops,
+refining the reduction for open-shop scheduling, and simplifying and checking the proofs.
+It also assisted in preparing the manuscript.
 
-四条定理和两条推论均已通过 Lean~4 验证，所用前提见形式化代码。
+We verified all four theorems and both corollaries in Lean~4 under the assumptions in our code.
 
-我们感谢人工智能在本项研究中提供的大量帮助。
-我们对论文结果的正确性及全文内容承担全部责任。
+We gratefully acknowledge the substantial assistance of AI throughout this work.
+We take full responsibility for the correctness of the results and the contents of this paper.
 
 \apptocmd{\thebibliography}{\interlinepenalty=10000
   \setlength{\itemsep}{2pt plus 1pt minus 1pt}
@@ -1590,508 +1588,507 @@ Tae-Sun Yu and Michael Pinedo.
 \clearpage
 \appendix
 
-\section{引理~\texorpdfstring{\ref*{lem03}}{\getrefnumber{lem03}}（递增路径）的证明}\label{sec14}
+\section{Proof of Lemma~\texorpdfstring{\ref*{lem03}}{\getrefnumber{lem03}} (Increasing Paths)}\label{sec14}
 
-固定一档和一张槽表 $\mcA$，设至少 $7/8$ 的种子所指定的路径可读。
-生成器在子树间复用随机位（第~\ref{sec15} 节）。
-第~\ref{sec17} 节将可读率转化为参考遍历中期望 $\Omega(s)$ 次有限读出，第~\ref{sec19} 节据此推出 $\mcA$ 至少有 $\Omega(J_0s)$ 个配对。
-主要记号见表~\ref{tab03}。
+Fix a level and a table $\mcA$ that reads the paths of at least $7/8$ of the seeds.
+The generator reuses bits across subtrees (Appendix~\ref{sec15}).
+We transfer readability to a reference traversal with $\Omega(s)$ expected finite reads (Appendix~\ref{sec17}), forcing $\Omega(J_0s)$ pairs in $\mcA$ (Appendix~\ref{sec19}).
+Table~\ref{tab03} lists the notation.
 
 \begin{table}[!htbp]
-\caption{引理~\ref{lem03} 证明中的主要记号}\label{tab03}
+\caption{Notation for the proof of Lemma~\ref{lem03}}\label{tab03}
 \centering
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-记号 & 含义 & 章节 \\
+Notation & Meaning & Section \\
 \midrule
-$s,\,S,\,s_v$ & 路径长度、根的预算和节点 $v$ 的预算 & \ref{sec15} \\
-$k$ & 根前缀取至第 $k$ 个零或串尾，$k=0$ 时取空前缀 & \ref{sec15} \\
-$\mcA,\,T$ & 槽表与补齐后的槽数 & \ref{sec15} \\
-$\mathsf R_v,\,n$ & 参考遍历中的子树计数与传给块的长度上界 & \ref{sec15} \\
-$\mu_v=2^{-|v|}$ & 均匀选取的位置以 $v$ 为前缀的概率 & \ref{sec15} \\
+$s,\,S,\,s_v$ & Path length, root budget and budget at node $v$ & \ref{sec15} \\
+$k$ & Target zero count for the root prefix (empty for $k=0$) & \ref{sec15} \\
+$\mcA,\,T$ & Slot table and number of slots after padding & \ref{sec15} \\
+$\mathsf R_v,\,n$ & Subtree count in the reference law and input bound for a block & \ref{sec15} \\
+$\mu_v=2^{-|v|}$ & Probability that a uniform position has prefix $v$ & \ref{sec15} \\
 \midrule
-$Q_v,\,P_v$ & 节点 $v$ 处局部调整前后的子树分布 & \ref{sec17} \\
-$\pi_v^0,\,\pi_v$ & 原始遍历访问 $v$ 的概率与保留访问 $v$ 的概率 & \ref{sec17} \\
-$T_v,\,w_v$ & 给定保留和入口时刻的子树分布与权重 $\pi_v s_v/S$ & \ref{sec17} \\
-$E_v,\,R_v,\,Z_v$ & 缩放后的进入概率、退出概率和期望读出数 & \ref{sec17} \\
-$u_v(t)$ & 保留访问区间覆盖时刻 $t$ 的概率除以 $\mu_v$ & \ref{sec17} \\
-$S\zeta_k$ & 给定好取值 $k$ 时保留的有限时刻读出数的期望 & \ref{sec17} \\
-$\tau_v^-,\,\tau_v,\,\tau_v^+$ & 细、中、粗三种时间块的长度 & \ref{sec17} \\
+$Q_v,\,P_v$ & Subtree laws before and after the local tilt at $v$ & \ref{sec17} \\
+$\pi_v^0,\,\pi_v$ & Probabilities of a raw visit and a retained visit to $v$ & \ref{sec17} \\
+$T_v,\,w_v$ & Law given retention and entry time, and weight $\pi_v s_v/S$ & \ref{sec17} \\
+$E_v,\,R_v,\,Z_v$ & Scaled entry and exit probabilities and expected read counts & \ref{sec17} \\
+$u_v(t)$ & Probability that a retained visit spans $t$, divided by $\mu_v$ & \ref{sec17} \\
+$S\zeta_k$ & Expected finite retained read count for good $k$ & \ref{sec17} \\
+$\tau_v^-,\,\tau_v,\,\tau_v^+$ & Fine, intermediate and coarse time block lengths & \ref{sec17} \\
 \midrule
-$F_k,\,U$ & 有限读出的位置与时刻的联合分布和扩充槽表上的均匀分布 & \ref{sec19} \\
-$D_k$ & 好取值 $k$ 对应的相对熵 $D(F_k\Vert U)$ & \ref{sec19} \\
+$F_k,\,U$ & Finite read law and uniform law on the extended table & \ref{sec19} \\
+$D_k$ & Relative entropy $D(F_k\Vert U)$ for good $k$ & \ref{sec19} \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\subsection{递增路径的构造}\label{sec15}
+\subsection{Constructing the paths}\label{sec15}
 
-固定 $a\in[P]$，令 $s=4^a$，$\beta=2^{-25}$，$\rho=1/(1+2\beta)$。
-取使 $S=\rho^{-L_0}\le s/4$ 的最大整数 $L_0$，则 $S>s/6$。
-位置为按字典序排列的 $d_*=C_{\rm tree}P$ 位串。
-因 $L_0=O(P)$，由二项尾界可为各档统一选取整数 $C_{\rm tree}$，使 $J_0=2^{d_*}\ge4^P$ 且 $\Pr\{{\rm Bin}(d_*,1/2)<P+L_0\}\le2^{-10P}$。
+Fix $s=4^a$, $a\in[P]$, and set $\beta=2^{-25}$, $\rho=(1+2\beta)^{-1}$.
+Choose the largest integer $L_0$ with $S=\rho^{-L_0}\le s/4$, so $S>s/6$.
+Order the $J_0=2^{d_*}$ binary strings of length $d_*=C_{\rm tree}P$ lexicographically.
+Since $L_0=O(P)$, a binomial tail bound gives a common integer $C_{\rm tree}$ with
+$J_0\ge4^P$ and $\Pr\{{\rm Bin}(d_*,1/2)<P+L_0\}\le2^{-10P}$.
 
-\paragraph{原始遍历。}
-取不超过 $P$ 的最大二幂 $K$，均匀选 $k\in\{0,\ldots,K-1\}$。
-均匀选一个位置，以截至第 $k$ 个零的前缀为根（$k=0$ 时取空前缀），预算为 $S$。
-不足 $k$ 个零时以整串为根并立即截断，即使 $S=1$ 也如此。
-否则，预算 $s_v=1$ 的前缀 $v$ 为正常终端，均匀补足至 $d_*$ 位后输出。
-若 $s_v>1$ 且 $|v|=d_*$，则截断。
-截断处输出空串。
+\paragraph{The raw traversal.}
+Choose $k$ uniformly in $\{0,\ldots,K-1\}$, where $K$ is the largest power of two at most $P$.
+From a uniform position take the prefix through its $k$th zero as root (empty for $k=0$), with budget $S$.
+If there are fewer than $k$ zeros, use the whole position and truncate even for $S=1$.
+Otherwise a prefix $v$ with budget $s_v=1$ is an ordinary terminal outputting a uniform extension to length $d_*$.
+If $s_v>1$ and $|v|=d_*$, truncate.
+Truncations output the empty string.
 
-其余各节点独立地以概率 $1/2,1/2-\beta,\beta$ 分别只访 $v0$、只访 $v1$ 或依次访问两者。
-取 $s_{v0}=\rho s_v$，$s_{v1}=s_v$。
-两孩子各以概率 $1/2$ 最后被访问，访问率分别为 $1/(2\rho),1/2$，故各贡献期望预算 $s_v/2$。
-固定 $k$，可能的根和终端分别将位置集划分为权重 $\mu_v=2^{-|v|}$ 的前缀类。
-截断要求不足 $k+L_0$ 个零，故截断前缀总权至多为 $2^{-10P}$。
-根的原始访问率 $\pi_v^0=\mu_v$，逐层递推得各点 $\pi_v^0s_v=S\mu_v$。
+At each remaining node independently visit $v0$ alone, $v1$ alone or both in order with probabilities $1/2,1/2-\beta,\beta$.
+Set $s_{v0}=\rho s_v$ and $s_{v1}=s_v$.
+Each child is last with probability $1/2$ and contributes expected budget $s_v/2$, since their visit probabilities are $1/(2\rho),1/2$.
+For fixed $k$ both the roots and the terminals partition the positions into prefixes of weights $\mu_v=2^{-|v|}$.
+Truncations have total weight at most $2^{-10P}$ since they require fewer than $k+L_0$ zeros.
+The raw visit probability $\pi_v^0$ equals $\mu_v$ at roots, so $\pi_v^0s_v=S\mu_v$ throughout by induction.
 
-为分析路径，在 $\mcA$ 前加一空槽，末尾补空至最小二幂 $T\ge1+sP$，故 $T\le2sP$。
-每个位置取严格晚于当前时刻的首个可用槽读取，失败则进入吸收态 $\infty$。
-出口时刻随入口时刻单调不减。
-从时刻 $1$ 开始，贪心读取不晚于任意可行读法，故可读等价于有限退出。
+To analyze a path, prepend one blank slot to $\mcA$ and pad with blanks to the least power of two $T\ge1+sP$, so $T\le2sP$.
+Read each position in the first available slot strictly after the current time, with failure absorbing at $\infty$.
+Exit time is nondecreasing in entry time.
+Starting at time $1$, greedy reads are no later than any feasible ones, so finite exit characterizes readability.
 
-\paragraph{不同长度共用一个地址流。}
-给正常终端赋标签一，在各截断处独立抽取均值为 $s_v$、取值为正整数的几何标签。
-记节点 $v$ 的标签为 $\mathsf R_v$，内部节点的标签为其所访孩子的标签之和。
-取 $c=10^{-5}$，自根起每 $g=\lfloor c\log_2P\rfloor$ 层组成一块。
-从非终止块根 $A$ 下行 $g$ 层或提前到达终端，可能的停点称为候选 $D$，至多 $2^g$ 个。
-非终端候选是下一块的根。
+\paragraph{A common stream for all lengths.}
+Give ordinary terminals label one and truncations independent geometric labels of mean $s_v$ on the positive integers.
+Let $\mathsf R_v$ denote the label at $v$, summing the visited children's labels at internal nodes.
+Group levels from the root into blocks of height $g=\lfloor c\log_2 P\rfloor$, $c=10^{-5}$.
+From a nonterminal block root $A$ stop after $g$ levels or at earlier terminals.
+Call the at most $2^g$ endpoints candidates, with nonterminal ones starting new blocks.
 
-置 $p_v=1/s_v$。
-将每个访问的候选地址 $D$ 连写 $\mathsf R_D$ 次，等价于如下过程。
-首地址逐层以概率 $1/2+\beta$ 选左，否则选右。
-每写一次，独立抽取均匀数 $U\in[0,1)$。
-若 $U<p_A$ 则结束，若 $U$ 落在通向 $D$ 的某次左转对应的区间 $[p_v,p_{v0})$，则从 $v1$ 按首地址规则重选，否则重复 $D$。
-右转不改变 $p_v$，故左转区间恰好划分 $[p_A,p_D)$。
+Put $p_v=1/s_v$.
+Write each visited candidate $D$ consecutively $\mathsf R_D$ times.
+Equivalently, choose the first address by turning left with probability $1/2+\beta$ and right otherwise at each step.
+After each write draw a fresh uniform $U\in[0,1)$.
+Stop for $U<p_A$ and restart at $v1$ by the first-address rule for $U\in[p_v,p_{v0})$ at a left turn on the path to $D$.
+Otherwise repeat $D$.
+Right turns preserve $p_v$, so the left-turn intervals partition $[p_A,p_D)$.
 
-为验证等价性，考察从 $v$ 开始直至首次抽到 $U<p_v$ 的过程。
-在终端，这恰好给出规定的重复次数。
-若首次向左，则左子树的末次抽样独立于其输出且均匀分布在 $[0,p_{v0})$，故以概率 $p_v/p_{v0}=\rho$ 结束对 $v$ 的访问，否则重新从右子树开始。
-只访左孩子和双访的概率分别为 $(1/2+\beta)\rho=1/2$ 和 $(1/2+\beta)(1-\rho)=\beta$。
-从终端向上归纳，即得原始遍历的联合分布及 $\mathsf R_v\sim{\rm Geo}(p_v)$。
-给定 $\mathsf R_A=r$，前 $r-1$ 次抽样独立均匀取自 $[p_A,1)$，最后一次只决定停止，不影响地址。
-故对不同的 $r$，只需从 $[p_A,1)$ 独立抽样产生同一地址流，再分别取其前 $r$ 项。
+To verify the equivalence, run from $v$ until the first $U<p_v$.
+At a terminal this gives its prescribed geometric count.
+After a left turn the last draw below $v0$ is uniform on $[0,p_{v0})$ independently of the output there.
+It ends the visit to $v$ with probability $p_v/p_{v0}=\rho$ and otherwise starts a fresh right traversal.
+Thus left alone and both have probabilities $(1/2+\beta)\rho=1/2$ and $(1/2+\beta)(1-\rho)=\beta$.
+Induction from the terminals gives the raw joint law and $\mathsf R_v\sim{\rm Geo}(p_v)$.
+Given $\mathsf R_A=r$, the first $r-1$ draws are independent uniform on $[p_A,1)$ and the stopping draw does not affect the addresses.
+Thus all conditional sequences are prefixes of one stream using draws on $[p_A,1)$.
 
-\paragraph{传递长度上界。}
-生成器的初始输入为整数 $s/2$。
-在每个非终止块根 $A$，取输入与 $\lfloor P^cs_A\rfloor$ 中的较小者 $n$，使用地址流的前 $n$ 项。
-对每一段连续相同的地址，调用一次对应的候选，传入连续写入次数的上界。
-正常终端均匀补足后输出一个位置，截断处不输出位置。
+\paragraph{Passing upper bounds.}
+Start the generator with the integer $s/2$.
+At each nonterminal block root $A$ cap its input at $\lfloor P^cs_A\rfloor$ and denote the resulting bound by $n$.
+Use $n$ addresses of the stream.
+For each run call its candidate once with an upper bound on the run length.
+Ordinary terminals output one uniform extension and truncations output nothing.
 
-将 $1,\ldots,n-1$ 尽量均分为 $\min(n-1,P^{300})$ 个连续格，$n=1$ 时不设格。
-若第 $j$ 次写入后地址改变，记录新地址与 $j$ 所在的格号，同格内的变化也按序保留。
-用结束格的末下标减去起始格的首下标，作为连续写入次数的上界，两端分别用单点格 $\{0\}$ 和 $\{n\}$。
-每次变化只增加一个格的直径，且地址在变化时严格递增，故各上界之和至多为 $n+2^g n/P^{300}$。
+Record a change after write $j$ by its new address and the index of the cell containing $j$.
+Divide $1,\ldots,n-1$ as evenly as possible into $\min(n-1,P^{300})$ consecutive cells, using none for $n=1$.
+Keep changes in order even within a cell.
+Bound each run by the last index in its ending cell minus the first in its starting cell, using singleton cells at $0,n$ for the outer boundaries.
+The bounds sum to at most $n+2^g n/P^{300}$, since each change adds its cell's diameter and addresses strictly increase at changes.
 
-固定入口时刻和有限阈值 $t$。
-若精确生成前 $n$ 项中的全部地址变化，采用上述上界且各子调用使用独立均匀种子，记出口晚于 $t$ 的概率为 $p$。
-改为共用一个种子且每块只用 $O(\log P)$ 个新位后，下面证明相应上尾 $q$ 满足
+Fix an entry time and finite threshold $t$.
+Let $p$ be the probability of exit after $t$ with these bounds, all changes in the exact $n$-address stream and independent uniform child seeds.
+Sharing one seed and using $O(\log P)$ fresh bits per block gives a tail $q$ for which we prove
 \begin{equation}\label{eq13}
  q\ge p-P^{-0.995}\min(p,1-p)-P^{-130}.
 \end{equation}
 
-\paragraph{各块和各档共用的抽样表。}
-将 $n-1$ 步尽量均分为 $W=\lceil P^{3c}\rceil$ 段。
-记录每段的地址变化，每结束一次连续写入，再记录 $13L_{\rm walk}$ 个独立公平位，末次调用的位记在第 $W$ 段，其中 $L_{\rm walk}=60\lceil\log_2P\rceil$。
-各次调用均从同一均匀种子 $y$ 出发，在第~\ref{sec04} 节的图上按这些位指定的端口游走。
-每个块深度预先取足以覆盖所有子调用的种子长度 $|y|$，以游走终点为子种子，忽略多余位。
+\paragraph{One sampling table.}
+Split the $n-1$ steps as evenly as possible among $W=\lceil P^{3c}\rceil$ segments.
+Record the changes in each segment together with $13L_{\rm walk}$ independent fair bits per completed run, including the final run in segment $W$, where $L_{\rm walk}=60\lceil\log_2 P\rceil$.
+For each run follow these ports from a common uniform seed $y$ in the graph of Section~\ref{sec04}.
+Fix $|y|$ at each block depth to cover all child calls.
+Use the endpoint as child seed, ignoring surplus bits.
 
-给定段首地址，用一个 $O(\log P)$ 位的字即可抽取本段记录，总变差至多 $P^{-210}$。
-事实上，地址变化至多 $300/c$ 次的记录只有 $P^{O(1)}$ 种。
-若 $n<W$，则每段至多一步。
-否则 $p_A\le P^c/n\le1/2$，且地址变化要求 $U<\max_D p_D\le P^cp_A$。
-每段在 $[p_A,1)$ 上至多独立抽样 $2n/W$ 次，满足此条件的次数期望至多为 $4P^{2c}/W$。
-故由二项尾界，其余记录的总概率小于 $P^{-250}$。
-保留足够多的二进制小数位，将各记录的概率向下取整，余量分给一条正概率记录。
+Given the starting address, one $O(\log P)$-bit word samples a segment record within total variation $P^{-210}$.
+Indeed, records with at most $300/c$ changes number $P^{O(1)}$.
+If $n<W$ each segment has at most one step.
+Otherwise a change requires $U<\max_D p_D\le P^cp_A$ and $p_A\le P^c/n\le1/2$.
+Among at most $2n/W$ independent draws on $[p_A,1)$ the expected number of such draws is at most $4P^{2c}/W$.
+The binomial tail thus gives the remaining records total probability below $P^{-250}$.
+Round record probabilities down to dyadic multiples using sufficiently many bits, assigning the remainder to one record of positive probability.
 
-初始地址或最近一次变化后的地址决定下一步转移。
-每步后将相同的部分记录合并并累加概率，在第 $W$ 段补入末次调用的端口。
-因地址严格递增，变化至多 $2^g$ 次，共有 $P^{O(2^g)}=2^{O(P)}$ 种记录。
-各步概率由 $\rho$ 的幂、条件 $U\ge p_A$ 和公平位给出，公分母只有 $O(P)$ 位。
-取其 $n$ 次方即可作为整个计算的公分母，故计算时间为 $2^{O(P)}$。
+The initial address or the last destination determines the next transition.
+Sum weights of identical partial records after each step and append ports for the final run in segment $W$.
+Strictly increasing addresses give at most $2^g$ changes, hence $P^{O(2^g)}=2^{O(P)}$ records.
+Step probabilities have a common denominator of $O(P)$ bits by the powers of $\rho$, the conditioning $U\ge p_A$ and the fair bits.
+Its $n$th power suffices for the whole calculation, giving time $2^{O(P)}$.
 
-各段按 $g$ 位一个字母分组，末尾补齐，得到 $W$ 行、常数列的数组，字母表大小 $Q=2^g$。
-每列独立均匀选取下述抽样表的一行。
-计入行号及首地址的至多 $25g$ 位，每块仅在共用种子外增加 $O(\log P)$ 位。
-每条链至多 $1+d_*/g$ 块，连同 $k$、根前缀、终端后缀及各档补齐共需 $O(P)$ 位。
+Split each segment's bits into $g$-bit letters, padding as needed.
+This gives $W$ rows and constantly many columns over $Q=2^g$ letters.
+Draw each column independently as a uniform row of the table below.
+With the column indices and at most $25g$ bits for the first address, each block adds $O(\log P)$ bits to the shared seed.
+With at most $1+d_*/g$ blocks per chain, $O(P)$ bits suffice even including $k$, root prefix, terminal suffix and padding across levels.
 
-抽样表有 $M=2^{13L_{\rm walk}}\ge P^{780}$ 行，每行 $gW$ 位。
-对逐层读取一个字母、宽度至多 $D_*=\lceil P^{0.998}\rceil$ 的任意分层分枝程序，要求均匀表行与独立均匀字母下的接受率相差至多 $\epsilon=P^{-300}$。
-枚举程序的转移表、初态和接受集，检验数满足 $\log_2N_*=O(WQD_*\log D_*)=O(P)$。
-由 Hoeffding 不等式，独立均匀行的预期违例数至多 $2N_*\exp(-2M\epsilon^2)<1$。
-逐行枚举 $2^{gW}$ 种选择，使违例数的条件期望不增，最终即无违例。
-枚举输入求每个程序的接受率。
-余下 $j$ 行的接受数服从二项分布，故违例概率可用多项式位长的公分母 $2^{gWj}$ 精确计算。
-因 $gW=O(P)$ 且 $M$ 为多项式，仅由 $P$ 即可在 $2^{O(P)}$ 时间内构造抽样表及 $2^{O(P)}$ 个种子上的图。
+Use $M=2^{13L_{\rm walk}}\ge P^{780}$ rows of $gW$ bits.
+A uniform row must match independent uniform letters within $\epsilon=P^{-300}$ in acceptance probability for every layered branching program of width at most $D_*=\lceil P^{0.998}\rceil$ reading one letter per layer.
+Counting transitions, initial states and accepting sets gives $N_*$ tests with $\log_2N_*=O(WQD_*\log D_*)=O(P)$.
+For independent uniform rows, Hoeffding's inequality bounds expected violations by $2N_*\exp(-2M\epsilon^2)<1$.
+Try all $2^{gW}$ choices per row to keep conditional expectation nonincreasing, ending with zero violations.
+Enumerate inputs to compute each test's acceptance probability.
+The acceptance count among $j$ remaining rows is binomial, giving violation probabilities with common denominator $2^{gWj}$ of polynomial bit length.
+Since $gW=O(P)$ and $M$ is polynomial, the table and graphs on $2^{O(P)}$ seeds are constructible from $P$ alone in $2^{O(P)}$ time.
 
-为证明~\eqref{eq13}，先用独立均匀字母。
-概率取整的总误差至多为 $WP^{-210}$，故先用精确记录并固定地址流。
-从右向左依次将独立子种子换成游走终点。
-固定左侧种子和右侧端口，当前入口已定而 $y$ 仍均匀。
-按本次出口排列补齐的 $N_y=2^{|y|}$ 个种子，平局按字典序。
-给定 $y$ 后，右侧调用均已固定且对时刻的转移单调，故使最终出口不超过 $t$ 的种子构成该次序下的一个初段，其长度可依赖 $y$。
+To prove~\eqref{eq13}, first use independent uniform letters.
+Rounding costs at most $WP^{-210}$, so take exact records and condition on the address stream.
+Replace independent child seeds by walk endpoints from right to left.
+Fix seeds to the left and ports to the right, fixing the current entry but leaving $y$ uniform.
+Sort the $N_y=2^{|y|}$ padded seeds by current exit, breaking ties lexicographically.
+For each $y$ the suffix is fixed and monotone in time.
+Thus final exit by $t$ selects a prefix in this fixed order, of possibly $y$-dependent length.
 
-对该次序下的二进区间 $I$，由游走范数界，从 $y$ 出发的命中率与均匀质量之差的 $L_2(y)$ 范数至多为 $32^{-L_{\rm walk}}\sqrt{|I|/N_y}$。
-在同一尺度的区间划分上将范数平方求和，得最大绝对偏差的期望至多为 $32^{-L_{\rm walk}}$。
-任一初段可在每个尺度至多取一个区间拼成，故各调用的误差合计至多为 $2^g(1+|y|)\epsilon$。
+For a dyadic interval $I$ of seeds in this order, the $L_2(y)$ discrepancy between its hit probability and uniform mass is at most $32^{-L_{\rm walk}}\sqrt{|I|/N_y}$.
+At each scale even the expected maximum absolute discrepancy is at most $32^{-L_{\rm walk}}$, by summing squares over the partition.
+Any prefix uses at most one interval per scale, so the total error over all calls is at most $2^g(1+|y|)\epsilon$.
 
-\paragraph{逐列替换。}
-固定 $n$、首地址、$y$ 和其余列，逐段扫描当前列，只记最近有地址变化的段号、该段的段首地址及当前列的字母。
-重放该段即可恢复当前地址及本次连续写入的起始格，首次变化前用首地址和格号零。
-因此，时钟外共 $O(W2^gQ)=O(P^{5c})$ 个控制状态，各段对时刻的转移单调。
+\paragraph{Replacing columns.}
+Fix $n$, the first address, $y$ and all but one column.
+Scan this column storing the last segment with a change by its index, starting address and letter.
+Replaying that segment recovers the current address and the cell where its run began, using the initial address and zero until the first change.
+Thus there are $O(W2^gQ)=O(P^{5c})$ control states apart from time, and transitions are monotone in time.
 
-在每层、每个控制状态下，记余下字母独立均匀时从当前时刻起未取整的上尾概率为 $v$。
-置 $\gamma=P^{-0.9975}/W$。
-每步后按以下两个指标分组，令时钟退至同组的最早时刻。
+For each layer and control state let $v$ be the unrounded tail from the current time under independent uniform remaining letters.
+Put $\gamma=P^{-0.9975}/W$.
+After each step round down to the earliest time with the same two indices
 \[
  \lfloor\log_{1+\gamma}(v+\epsilon)\rfloor,\qquad
  \lfloor\log_{1+\gamma}(1-v+\epsilon)\rfloor .
 \]
-由单调性，两指标沿相反方向变化，故宽度为 $O(P^{5c}\gamma^{-1}\ln P)\le D_*$。
-取整只会使时刻提前，且末层的零与一分属不同组，所以取整后的事件指标逐点不超过原指标。
+By monotonicity the indices run in opposite directions, giving width $O(P^{5c}\gamma^{-1}\ln P)\le D_*$.
+Time only decreases under rounding, and the indices separate the terminal values zero and one.
+Thus the rounded indicator never exceeds the true one.
 
-在独立均匀字母下，每步取整前保持 $v$ 的期望。
-取整使两个对数的真数各乘以 $[(1+\gamma)^{-1},1+\gamma]$ 内的因子。
-若替换一列使上尾由 $p_0$ 变为 $p_1$，则由抽样表的保证得
+Under uniform letters each step preserves the expectation of $v$ before rounding.
+Rounding changes both displayed arguments by factors in $[(1+\gamma)^{-1},1+\gamma]$.
+Hence if a column replacement changes the tail from $p_0$ to $p_1$, the table guarantee gives
 \[
  p_1+\epsilon\ge (1+\gamma)^{-W}(p_0+\epsilon)-\epsilon,\qquad
  1-p_1+\epsilon\le (1+\gamma)^W(1-p_0+\epsilon)+\epsilon .
 \]
-对所有固定的选择取平均，两式仍成立。
-复合常数列后，损失至多为较小尾概率的 $O(W\gamma)$ 倍，另有 $O(\epsilon)$ 的加性误差。
-计入此前的误差即得~\eqref{eq13}。
+Both bounds survive averaging over all fixed choices.
+Composing over constantly many columns gives relative loss $O(W\gamma)$ on the smaller tail and additive error $O(\epsilon)$, proving~\eqref{eq13} with the earlier errors.
 
-候选按递增次序出现，每块传出的上界之和至多为输入的 $1+P^{-90}$ 倍，故输出严格递增，长度至多为 $(1+P^{-90})^{d_*}s/2\le s$。
-用最小的未用位置补足 $s$ 项后排序。
-共至多 $2^{O(P)}$ 个节点，每个种子至多访问每个节点一次，故所有档和种子的路径可在 $2^{O(P)}$ 时间内构造，与 $\mcA$ 无关。
+Candidates occur in increasing order.
+Since each block passes on at most $1+P^{-90}$ times its input in total, the output is strictly increasing with length at most $(1+P^{-90})^{d_*}s/2\le s$.
+Pad to $s$ with the smallest unused positions and sort.
+There are at most $2^{O(P)}$ nodes, each visited at most once per seed, so construction over all levels and seeds takes $2^{O(P)}$ time independently of $\mcA$.
 
-\subsection{参考遍历与生成路径的比较}\label{sec17}
+\subsection{Comparing the reference traversal with the generated paths}\label{sec17}
 
-在非终止块根处，提高早退出的概率以抵消~\eqref{eq13} 的相对误差，再将少量出口重置为入口以抵消加性误差。
+At each nonterminal block root we favor early exits to offset the relative error in~\eqref{eq13} and reset a small fraction of exits to offset the additive error.
 
-对每个入口时刻自底向上构造参考分布 $P_v$，先定义调整前的 $Q_v$。
-正常终端均匀补足后缀并读取，标签为 $1$。
-截断处抽取几何标签，时钟不动。
-内部节点按原概率分枝，依次按 $P_i$ 访问选中的孩子，以其标签之和为本节点的标签，双访时以左出口作右入口。
+For each entry time construct the reference law $P_v$ bottom up, starting with its untilted law $Q_v$.
+Ordinary terminals read a uniform extension with label one.
+Truncations draw their geometric label without advancing time.
+Internal nodes branch as before, run the selected children in order under $P_i$, and sum their labels, passing the left exit to the right on double visits.
 
-仅在非终止块根 $A$ 处调整 $Q_A$，其余处取 $P_v=Q_v$。
-给定入口和标签，按出口时刻平分质量，并列时随机拆分。
-两半分别乘 $1+\eta$ 和 $1-\eta$ 得 $P_A$，其中 $\eta=P^{-0.99}$，标签分布不变。
-按调整后的分布，从最晚退出的历史起依次标记，直至标记的总质量达到 $P^{-120}$。
-若标签超过 $P^c s_A$，则标记全部历史。
-将标记出口重置为入口。
-两种分布记录完整历史及重置前后的出口，共用并列拆分、标记和重置规则，故 $1-\eta\le dP_v/dQ_v\le1+\eta$。
+Tilt $Q_A$ only at nonterminal block roots, taking $P_v=Q_v$ elsewhere.
+Given entry and label, split the mass equally in exit order with random tie breaking.
+To obtain $P_A$, multiply the two halves by $1+\eta$ and $1-\eta$, respectively, with $\eta=P^{-0.99}$, preserving the label law.
+Mark the latest $P^{-120}$ of the tilted mass, or all of it if the label exceeds $P^c s_A$.
+Reset marked exits to entry.
+Both laws record the full history and both exits with the same tie breaking, marks and resets, so $1-\eta\le dP_v/dQ_v\le1+\eta$.
 
-给定 $k$，若补足至长度 $s$ 的路径以至少 $3/4$ 的概率可读，则称 $k$ 为好取值。
+Call $k$ good if the padded path is readable with conditional probability at least $3/4$.
 
-\begin{claim}[短种子模拟]\label{clm01}
-至少有 $K/2$ 个好取值。
-对每个好取值 $k$，按原分布选根，从时刻 $1$ 启动参考遍历，有限退出的概率至少为 $1/2$。
+\begin{claim}[Short-seed simulation]\label{clm01}
+At least $K/2$ values of $k$ are good.
+For each good $k$, the reference traversal from the random root at time one has finite exit time with probability at least $1/2$.
 \end{claim}
 
 \begin{proof}
-对任意入口时刻，按块归纳证明以下两个断言。
-参考遍历在 $v$ 处的标签服从 ${\rm Geo}(p_v)$。
-给定标签 $r$，对生成器的每个不小于 $r$ 的整数输入，参考出口在随机序下都不晚于生成路径补足前的出口。
-两者在终端均成立。
+We prove two assertions by induction on blocks for every entry time.
+The reference label at $v$ has law ${\rm Geo}(p_v)$, and given label $r$ the reference exit is stochastically no later than the unpadded generator exit for \emph{every} integer input at least $r$.
+Both assertions hold at terminals.
 
-在 $Q_A$ 下，由归纳假设可提出与入口无关的各候选标签概率。
-由于每个入口已由此前历史确定，其余条件概率从右向左求和得 $1$。
-故地址和标签仍服从原联合分布，调整密度后块根的标签分布不变。
+Under $Q_A$ factor out the candidate label probabilities, independent of entry by induction.
+The conditional history laws integrate to one from right to left since preceding histories fix each entry.
+Thus the addresses and labels have the raw law, and tilting preserves the root label distribution.
 
-若 $r>P^cs_A$，则参考出口重置为入口。
-否则，即使将生成器的输入限制在 $\lfloor P^cs_A\rfloor$ 以内，仍有 $r\le n$。
-给定 $r$，取~\eqref{eq13} 中长度为 $n$ 的同一地址流的前 $r$ 次写入。
-此前缀中各候选的连续写入次数就是其标签，且不超过传给它的上界，即使最后一个候选在此前缀之后还会继续写入。
-追加对后续新地址的调用只会推迟退出。
-再从右向左逐个将前缀和整串共有的调用换成独立的生成器调用。
-给定地址流，左侧历史确定当前入口，右侧已生成的串对时钟转移单调，故由归纳每次替换都不会降低上尾。
-因此，在 $Q_A$ 下重置前的上尾满足 $p'\le p$。
-由单调性及 $\eta\ge P^{-0.995}$，调整密度后的上尾满足
+If $r>P^cs_A$, the reference exit resets to entry.
+Otherwise $r\le n$ even after capping.
+Given $r$, use the first $r$ writes of the same $n$-address stream as in~\eqref{eq13}.
+Each candidate's prefix run length is its label, covered by its input bound even if the last run continues beyond the prefix.
+Append the calls for later addresses, which can only delay exit.
+Then replace the common calls from right to left by independent generator calls.
+Given the stream, earlier histories fix the current entry and the generated suffix is monotone in time.
+Induction therefore gives pre-reset tail $p'\le p$ under $Q_A$.
+The tilt changes this tail to
 \[
  p'-\eta\min(p',1-p')\le p-\eta\min(p,1-p)\le q+P^{-130}.
 \]
-若 $t$ 不早于入口，则重置出口将此上尾减 $P^{-120}$ 再取正部，结果至多为 $q$。
-若 $t$ 早于入口，则两上尾均为 $1$。
+For $t$ at or after entry, resetting subtracts $P^{-120}$ and takes the positive part, leaving at most $q$.
+For earlier thresholds both tails are one.
 
-总失败率至多 $1/8$，每个非好取值下失败率大于 $1/4$，故至少有 $K/2\ge P/4$ 个好取值。
-对每个好取值 $k$，补足前的路径仍是补足后路径的子序列，故补足前可读的概率至少为 $3/4$。
-在根 $v$ 处，$\Pr(\mathsf R_v>s/2)\le e^{-s/(2S)}\le e^{-2}$。
-在 $t=T$ 处应用上述比较，得有限退出的概率至少为 $3/4-e^{-2}>1/2$。
+The overall failure probability is at most $1/8$, so at least $K/2\ge P/4$ choices of $k$ are good.
+For each, the unpadded path is readable with probability at least $3/4$ since padding preserves it as a subsequence.
+At the root $\Pr(\mathsf R_v>s/2)\le e^{-s/(2S)}\le e^{-2}$.
+The comparison at $t=T$ now gives finite exit probability at least $3/4-e^{-2}>1/2$.
 \end{proof}
 
-\paragraph{保留访问。}
-重置出口时撤销标记节点下方的读出。
-只保留严格祖先均未标记的访问，固定 $k$。
-对每个节点 $v$ 和每个入口时刻（可为无穷），考虑在此时刻进入 $v$ 且该访问被保留的事件。
-令 $T_v$ 为给定该事件时的历史分布，$w$ 为该事件的概率乘以 $s_v/S$。
-若 $w=0$，取 $T_v=P_v$。
-将 $w$ 对入口求和得 $w_v=\pi_v s_v/S$，其中 $\pi_v$ 为保留访问率。
-记 $Y_v=\mathsf R_v/s_v$，$L=\lceil P^{1/50}\rceil$，$\chi=(1+\rho)/2<1$。
-令 $D_v=\sum_{\rm entries}w D(T_v\Vert Q_v)$，对数取自然对数。
-若 $v$ 距根 $j$ 层，则
+\paragraph{Retained visits.}
+A reset cancels the reads below the marked node.
+Retain visits with no marked strict ancestor and fix $k$.
+For each node $v$ and entry time, possibly infinite, let $T_v$ denote the conditional history law given this retained visit and $w$ its probability times $s_v/S$.
+Take $T_v=P_v$ at zero mass. Summing $w$ over entries gives $w_v=\pi_v s_v/S$, where $\pi_v$ is the retained visit probability.
+Write $Y_v=\mathsf R_v/s_v$, $L=\lceil P^{1/50}\rceil$ and $\chi=(1+\rho)/2<1$.
+Put $D_v=\sum_{\rm entries}w D(T_v\Vert Q_v)$ using natural logarithms.
+At depth $j$ below a root,
 \begin{equation}\label{eq14}
  D_v+\sum_{\rm entries} w\,\mathbb E_{T_v}(1+Y_v)^2\le 6 C_j\mu_v,\qquad C_j=e^{(j+1)\eta}.
 \end{equation}
-事实上，去掉保留限制和从根到 $v$ 沿途的密度调整，记相应的入口权重为 $a$，则 $\sum a=\pi_v^0s_v/S=\mu_v$。
-由于后续历史的条件概率之和为 $1$，对每个入口有 $w T_v\le C_j a Q_v$。
-由 $w\ln(C_j a/w)\le C_j a$ 和几何分布的二阶矩即得上式。
+Dropping retention constraints and undoing the tilts on this branch gives $w T_v\le C_j a Q_v$ at each entry, where $\sum a=\pi_v^0s_v/S=\mu_v$.
+Indeed, later histories integrate to one.
+Use $w\ln(C_j a/w)\le C_j a$ and the geometric second moment.
 
-\begin{claim}[有限读出的质量]\label{clm02}
-对每个好取值 $k$，保留的有限时刻读出数的期望为 $S\zeta_k$，其中 $1/50\le\zeta_k\le1$。
+\begin{claim}[Mass of finite reads]\label{clm02}
+For good $k$, the expected number of retained reads at finite times is $S\zeta_k$ with $1/50\le\zeta_k\le1$.
 \end{claim}
 
 \begin{proof}
-给定任一入口，$Q_v$ 下的标记概率至多为 $(P^{-120}+e^{1-P^c})/(1-\eta)\le P^{-100}$。
-先证
+At every entry the $Q_v$ mark probability is at most $(P^{-120}+e^{1-P^c})/(1-\eta)\le P^{-100}$.
+We first show
 \begin{equation}\label{eq15}
  \mathcal K=\sum_v D_v=O(P^{-0.94}),\qquad \mathcal W=\sum_v w_v=O(P).
 \end{equation}
-在内部节点 $v$，将已标记的历史投影为同一个符号，未标记的历史投影为分枝选择及选中孩子的历史。
-按原概率分枝并依次按 $P_i$ 访问所选孩子，再给该符号加上 $P^{-100}$ 的质量，所得测度逐点不小于投影后的 $Q_v$。
-将此测度归一化，由数据处理不等式，投影后的 $T_v$ 相对于所得分布的散度至多为 $D(T_v\Vert Q_v)+P^{-100}$。
-按访问顺序用链式法则。
-每次访问孩子之前已确定其入口，故相应的比较分布为 $P_i$。
-孩子保留当且仅当父节点保留、未标记且选中它。
-用末位表示两个孩子，按孩子和入口合并，由凸性得
+At an internal node $v$, project a history to a single symbol if marked, and otherwise to its branch and selected child histories.
+The projected $Q_v$ is dominated by the raw branch law running children under $P_i$ in order, plus mass $P^{-100}$ on the symbol.
+After normalization the divergence from the projected $T_v$ to this law is at most $D(T_v\Vert Q_v)+P^{-100}$ by data processing.
+Apply the chain rule in visit order. Before each child its entry is fixed, so the comparison law there is $P_i$.
+Pooling by child and entry using convexity gives, with children indexed by their last bit,
 \[
  \sum_{i=0,1}(s_v/s_i)\sum_{\rm entries} w D(T_i\Vert P_i)\le D_v+P^{-100}w_v.
 \]
-对每个这样的入口，由 Pinsker 不等式和 $\ln x\le x-1$ 得
-$\mathbb E_{T_i}\ln(dP_i/dQ_i)\le\eta\sqrt{2D(T_i\Vert Q_i)}$。
-令 $z=\sum_i(s_v/s_i)D_i=D_0/\rho+D_1$，则
+Indeed, a child is retained precisely when selected by a retained, unmarked parent.
+At each such entry, Pinsker and $\ln x\le x-1$ give
+$\mathbb E_{T_i}\ln(dP_i/dQ_i)\le\eta\sqrt{2D(T_i\Vert Q_i)}$.
+Put $z=\sum_i(s_v/s_i)D_i=D_0/\rho+D_1$. Then
 \[
  z\le D_v+P^{-100}w_v+2\eta\sqrt{w_vz}
  \le D_v+z/(32L)+O(L\eta^2 w_v),
 \]
-其中用了 Cauchy--Schwarz 不等式和 $\sum_i(s_v/s_i)w_i\le2w_v$。
+by Cauchy--Schwarz and $\sum_i(s_v/s_i)w_i\le2w_v$.
 
-取 $p=1-1/L$，由 H\"older 不等式得
+Take $p=1-1/L$.
+By H\"older,
 \[
  \frac{D_0^p+D_1^p}{2^{1/L}}
  \le\left(\frac{1+\rho^{L-1}}2\right)^{1/L}z^p
  \le(1-1/(4L))D_v^p+O(L\eta^2)w_v^p,
 \]
-最后一步用了次可加性、$(L\eta^2)^p=O(L\eta^2)$ 及 $\big((1+\rho^{L-1})/2\big)^{1/L}=1-(\ln2+o(1))/L$。
-两边乘以 $\mu_v^{1/L}$ 后求和。
-由密度调整幅度的上界，根处有 $D_v\le\eta^2\mu_v$。
-由~\eqref{eq14} 及 $P\eta=o(L)$，有 $(D_v/\mu_v)^{1/L}\le2$。
-再由 $\sum\mu_v=O(P)$ 和加权算术几何平均不等式，得
-$\mathcal K\le2\sum_v\mu_v^{1/L}D_v^p=O(L^2\eta^2)(P+\mathcal W)$。
+using subadditivity, $(L\eta^2)^p=O(L\eta^2)$ and $\big((1+\rho^{L-1})/2\big)^{1/L}=1-(\ln2+o(1))/L$.
+Multiply by $\mu_v^{1/L}$ and sum.
+Root terms satisfy $D_v\le\eta^2\mu_v$ by the tilt bound.
+By~\eqref{eq14}, $(D_v/\mu_v)^{1/L}\le2$ since $P\eta=o(L)$.
+Thus
+$\mathcal K\le2\sum_v\mu_v^{1/L}D_v^p=O(L^2\eta^2)(P+\mathcal W)$,
+using $\sum\mu_v=O(P)$ and weighted arithmetic-geometric means.
 
-对 $y=\mathbb E_{T_v}Y_v$，还有
+For $y=\mathbb E_{T_v}Y_v$ we also have
 \begin{equation}\label{eq16}
  D(T_v\Vert Q_v)\ge y-1-\ln y\ge(\sqrt y-1)^2 .
 \end{equation}
-事实上，对 $t<1$ 有 $\mathbb E_{Q_v}e^{tY_v}=p_v/(e^{-tp_v}-1+p_v)\le1/(1-t)$。
-由对数和不等式得 $D(T_v\Vert Q_v)\ge ty+\ln(1-t)$，取 $t=1-1/y$ 即可。
-每层保留标签之和至多为根标签，故 $\sum wy=O(P)$。
-于是 $\mathcal W\le2\mathcal K+O(P)$，结合上段估计即得~\eqref{eq15}。
+Indeed, $\mathbb E_{Q_v}e^{tY_v}=p_v/(e^{-tp_v}-1+p_v)\le1/(1-t)$ for $t<1$.
+The log-sum inequality gives $D(T_v\Vert Q_v)\ge ty+\ln(1-t)$. Take $t=1-1/y$.
+As retained labels at each depth sum to at most the root label, $\sum wy=O(P)$, so $\mathcal W\le2\mathcal K+O(P)$, proving~\eqref{eq15}.
 
-为估计损失的标签总量，从叶子开始逐层将标记代价中心化。
-对每个入口，令
+To bound lost labels, center the mark costs from the leaves up.
+At each entry put
 \[
  B_v=Y_v\mathbf1_{\rm mark}+\mathbf1_{\rm unmarked}\sum_{i\ {\rm selected}}(s_i/s_v)(B_i-\mathbb E_{P_i}B_i)
 \]
-其中各孩子的期望均按其实际入口计算。
-由几何分布的四阶矩，第一项在 $Q_v$ 下的 $L_2$ 范数为 $O(P^{-25})$。
-双访时，给定第一个孩子的历史，第二个孩子的项仍具有零均值。
-故在 $Q_v$ 下，乘以未标记事件的示性函数之前，孩子各项之和的二阶矩至多为 $\chi\sup\mathbb E_{P_i} B_i^2$，上确界取遍孩子及入口。
-当 $P$ 充分大时，$(1+\eta)\chi<1$，故由归纳得 $\|B_v\|_{2,P_v}=O(P^{-25})$。
-在根处展开递推式。
-对每个保留访问的非根节点 $v$，将父节点处减去的均值移至另一边，根节点则取自身的均值。
-于是，保留访问中被标记节点的标签总量的期望除以 $S$ 后为 $\sum w\mathbb E_{P_v} B_v=O(P^{-24})$。
-由~\eqref{eq14}，截断造成的相应损失至多为 $6C_{d_*}2^{-10P}$。
+using each child's actual entry.
+Under $Q_v$ the first term has norm $O(P^{-25})$ in $L_2$ by the geometric fourth moment.
+The child sum before masking has second moment at most $\chi\sup\mathbb E_{P_i} B_i^2$ over children and entries, since a second child is centered given the first history.
+Thus $\|B_v\|_{2,P_v}=O(P^{-25})$ by induction since $(1+\eta)\chi<1$ for large $P$.
+Expand at the root. Each retained $v$ contributes the mean subtracted at its parent, or its own mean for a root. Thus the expected label mass at retained marks divided by $S$ is $\sum w\mathbb E_{P_v} B_v=O(P^{-24})$.
+Truncations cost at most $6C_{d_*}2^{-10P}$ by~\eqref{eq14}.
 
-对保留访问的节点 $v$，令 $X_v$ 为其子树内保留的读出次数，含读取失败者。
-由标签的可加性得 $\mathbb E(\mathsf R_{\rm root}-X_{\rm root})=O(P^{-24})S$。
-由断言~\ref{clm01}，根节点以至少 $1/2$ 的概率在有限时刻退出，此时所有保留读出均成功。
-根标签服从几何分布，每个取值的概率至多为 $1/S$，故 $\Pr(\mathsf R_{\rm root}<S/4)\le1/4$。
-只计根节点在有限时刻退出且根标签至少为 $S/4$ 的情形，再扣除期望损失，得
+For retained $v$ let $X_v$ count retained reads in its subtree, including failures.
+By additivity $\mathbb E(\mathsf R_{\rm root}-X_{\rm root})=O(P^{-24})S$.
+By Claim~\ref{clm01}, the root exits at a finite time with probability at least $1/2$, in which case all retained reads succeed.
+The geometric root label has atoms of mass at most $1/S$, so $\Pr(\mathsf R_{\rm root}<S/4)\le1/4$.
+Restricting to finite exits with root label at least $S/4$ and subtracting the expected loss gives
 \[
  S\zeta_k\ge\frac S4\left(\frac12-\frac14\right)-\mathbb E(\mathsf R_{\rm root}-X_{\rm root})\ge S/50.
 \]
-上界由 $X_{\rm root}\le\mathsf R_{\rm root}$ 和 $\mathbb E\mathsf R_{\rm root}=S$ 得到。
+The upper bound follows from $X_{\rm root}\le\mathsf R_{\rm root}$ and $\mathbb E\mathsf R_{\rm root}=S$.
 \end{proof}
 
-\paragraph{入口、出口与读出时刻。}
-固定好取值 $k$，只计保留访问。
-在有限时刻上，记进入、退出概率乘以 $s_v/(S\mu_v)$ 后的向量为 $E_v,R_v$，$v$ 下的读出期望数除以 $S\mu_v$ 后的向量为 $Z_v$。
-记 $u_v(j)$ 为访问区间 $[\mbox{入口},\mbox{出口})$ 覆盖 $j$ 的概率除以 $\mu_v$。
-正常终端按位置 $x$ 细分，取 $s_x=1,\mu_x=1/J_0$ 同样定义 $E_x,R_x,Z_x,u_x$，故 $Z_x=R_x$。
-截断处的延长取 $Z_x=u_x=0$。
-访问区间依次拼接且同深度互不相交，故 $Z_v,u_v$ 是两孩子或各终端后缀的均匀平均。
-根以概率 $\mu_v$ 选取，故根处 $u_v\le1$。
-占用量的变化来自进入和退出，而每次遍历在 $j$ 至多读出一次且须覆盖 $j-1$，所以
+\paragraph{Entry, exit and read times.}
+Fix good $k$ and count only retained visits.
+On finite times let $E_v,R_v$ be the entry and exit masses scaled by $s_v/(S\mu_v)$, and $Z_v$ the expected read counts below $v$ divided by $S\mu_v$.
+Let $u_v(j)$ be the probability that the visit interval $[\mbox{entry},\mbox{exit})$ covers $j$, divided by $\mu_v$.
+At ordinary terminals define $E_x,R_x,Z_x,u_x$ by refining visits by position $x$ with $s_x=1,\mu_x=1/J_0$, so $Z_x=R_x$.
+On extensions of truncations put $Z_x=u_x=0$.
+Visit intervals concatenate and are disjoint at each depth, so $Z_v,u_v$ average uniformly over children or terminal suffixes.
+At roots $u_v\le1$ since selection has probability $\mu_v$.
+Occupancy changes by entries minus exits.
+There is at most one read at $j$, requiring coverage at $j-1$.
+Thus
 \[
  u_v(0)=0,\qquad u_v(j)-u_v(j-1)=(S/s_v)(E_v(j)-R_v(j)),\qquad S Z_v(j)\le u_v(j-1).
 \]
 
-对非负向量记 $H^2(a,b)=\sum_i(\sqrt{a_i}-\sqrt{b_i})^2$。
-由 Cauchy--Schwarz 不等式，合并分量时 $H^2$ 不增。
-对概率分布，由 Jensen 不等式得 $H^2\le D$。
-内部节点的孩子简记为 $0,1$，令 $\Delta_v$ 为下列三对向量间的 $H^2$ 之和，
+For nonnegative vectors $H^2(a,b)=\sum_i(\sqrt{a_i}-\sqrt{b_i})^2$ contracts under pooling by Cauchy--Schwarz and satisfies $H^2\le D$ on probability laws by Jensen.
+Abbreviate the children by $0,1$ and let $\Delta_v$ sum $H^2$ over
 \[
- E_0\approx E_v,\qquad E_1\approx(1-2\beta)E_v+2\beta R_0,\qquad R_v\approx(R_0+R_1)/2 .
+ E_0\approx E_v,\qquad E_1\approx(1-2\beta)E_v+2\beta R_0,\qquad R_v\approx(R_0+R_1)/2.
 \]
-则 $\sum_v\mu_v\Delta_v=O(P^{-0.94})$。
-由 $H^2\le D$ 及~\eqref{eq15}，将 $T_v$ 换成 $Q_v$，投影到父节点未标记且选中孩子 $i$ 的事件，倍率为 $2s_i/s_v\le2$。
-再忽略父节点的标记并取重置前出口，总代价增加 $O(P^{-99})$。
-此时倍率恰好抵消访问率。
-左出口分布与随后是否访右无关，右访问中有 $2\beta$ 的比例从左出口启动，两孩子各以概率 $1/2$ 最后被访问，故三式精确成立。
-按入口合并，再对 $H$ 用三角不等式即得。
+Then $\sum_v\mu_v\Delta_v=O(P^{-0.94})$.
+Use $H^2\le D$ and~\eqref{eq15} to replace $T_v$ by $Q_v$, projecting onto selection of child $i$ by an unmarked parent with multiplier $2s_i/s_v\le2$.
+Ignoring the parent's mark and taking its pre-reset exit costs $O(P^{-99})$ in total.
+Now each multiplier cancels the visit probability.
+The left exit law is independent of whether the right child follows, a fraction $2\beta$ of right visits start at the left exit, and each child is last with probability $1/2$.
+This gives the three identities before errors.
+Pool by entry and use the triangle inequality for $H$.
 
-\paragraph{按时间分组。}
-为比较退出与全部读出的时刻，将槽按二幂长度 $\tau$ 连续分块，块内先求和再计算的 $H$ 记作 $H_\tau$。
-取 $a_v=\lfloor\log_2 s_v\rfloor$ 和 $d_1=\lceil L^{3/4}\rceil$，置
+\paragraph{Grouping times.}
+To compare exits with all read times, write $H_\tau$ for $H$ after grouping slots into consecutive blocks of dyadic length $\tau$ and summing within blocks.
+With $a_v=\lfloor\log_2 s_v\rfloor$ and $d_1=\lceil L^{3/4}\rceil$ put
 \[
  \tau_v=\max(1,2^{a_v-d_1}),\qquad
  \tau_v^-=\max(1,2^{a_v-2d_1}),\qquad \tau_v^+=\min(T,2^{a_v+d_1}).
 \]
-我们证明细分组和粗分组分别满足
+We prove the fine and coarse estimates
 \begin{equation}\label{eq17}
  \sum_v\mu_v H^2_{\tau_v^-}(R_v,Z_v)=O(P^{-1/2}),\qquad
  \sum_{v\ {\rm internal}}\mu_v\sum_{i\ {\rm child}} H^2_{\tau_v^+}(E_i,R_i)=O(1).
 \end{equation}
 
-考虑一组距各自根 $j$ 层的节点 $i$，它们向上 $h$ 层的祖先 $v$ 具有相同的预算 $s_v$。
-若一次保留访问在长度为 $\tau$ 的块 $(l,r]$ 中进入，在 $r$ 之后退出（可为无穷），则称它跨过块 $(l,r]$ 的右端点。
-由访问区间互不相交，至多有 $T/\tau$ 次跨界。
-由 Cauchy--Schwarz 不等式和~\eqref{eq14}，
+At depth $j$ below the respective roots, consider nodes $i$ whose ancestors $v$ at distance $h$ have a common budget $s_v$.
+A retained visit crosses a block $(l,r]$ of length $\tau$ if it enters in $(l,r]$ and exits after $r$, possibly at infinity.
+At most $T/\tau$ visits cross by disjointness. By Cauchy--Schwarz and~\eqref{eq14},
 \[
  \mathbb E\sum_{i\ {\rm crossing}}\frac{s_i+\mathsf R_i}S
  \le\left(\frac{6TC_j}{S\tau}\sum_i\mu_i s_i\right)^{1/2}
  \le\left(\frac{6TC_js_v}{S\tau}\chi^h\right)^{1/2}.
 \]
-第一个不等式对距根 $j$ 层的任意节点子集均成立。
-将 $s_i/s_v$ 对 $h$ 个独立均匀位取平均即得第二个不等式。
+The first bound holds for any subset at depth $j$. The second averages $s_i/s_v$ over $h$ uniform bits.
 
-对粗分组，取 $h=1$ 和 $\tau=\tau_v^+$。
-分组后，仅跨界访问会造成入口和出口向量的差异。
-每次跨界对以 $\mu_i$ 加权的 $\ell_1$ 距离至多贡献 $2s_i/S$，此距离也控制加权的 $H^2$。
-父节点的权重为 $\mu_v=2\mu_i$。
-若 $\tau<T$，则由 $T/S=O(P)$ 及 $P\eta=o(d_1)$，按深度和预算分成的 $O(P^2)$ 组的总贡献可忽略。
-若 $\tau=T$，则合并距根 $j$ 层的所有预算，用 $\sum_i\mu_i s_i\le S\chi^j$ 得界 $O(\sqrt{C_j\chi^j})$，对 $j$ 可求和。
+For the coarse estimate take $h=1$ and $\tau=\tau_v^+$.
+Only crossings contribute to the grouped entry-exit difference, at most $2s_i/S$ each in $\mu_i$-weighted $\ell_1$ distance, which bounds weighted $H^2$. The parent weight is $\mu_v=2\mu_i$.
+For $\tau<T$ the bound is negligible over $O(P^2)$ depth-budget groups since $T/S=O(P)$ and $P\eta=o(d_1)$.
+For $\tau=T$ pool all budgets at depth $j$ and use $\sum_i\mu_i s_i\le S\chi^j$.
+The resulting $O(\sqrt{C_j\chi^j})$ is summable.
 
-对细分组，从每个 $v$ 向下 $L$ 层，遇终端即停。
-逐层将 $R_v$ 换成孩子的平均，$Z_v$ 已是所得截面的加权平均。
-每个节点至多用 $L$ 次，故由联合凸性和三角不等式，总平方代价至多为 $L^2\sum_v\mu_v\Delta_v$。
-截面上正常终端有 $R_i=Z_i$，截断处的总代价为 $O((L+1)C_{d_*}2^{-10P})$。
-其余各截面节点在上方 $L$ 层均有唯一的祖先 $v$。
-取 $h=L$ 和 $\tau=\tau_v^-$。
-由于 $s_v/\tau\le2^{2d_1+1}$ 且 $d_1=o(L)$，跨界估计对所有组求和后仍可忽略。
+For the fine estimate cut $L$ steps below each $v$ or at earlier terminals.
+Replace $R_v$ by successive child averages, while $Z_v$ averages exactly.
+Convexity and the triangle inequality give total squared cost at most $L^2\sum_v\mu_v\Delta_v$, since each node occurs at most $L$ times.
+Ordinary terminals have $R_i=Z_i$ and truncations cost $O((L+1)C_{d_*}2^{-10P})$.
+Each remaining cut node has a unique ancestor $L$ steps above it. Take $h=L$ and $\tau=\tau_v^-$.
+The crossing bound is negligible even summed over all groups, since $s_v/\tau\le2^{2d_1+1}$ and $d_1=o(L)$.
 
-若入口有限，则把出口和全部 $X_i$ 次读出（含失败）移到入口块。
-无穷入口取零质量。
-每次跨界的加权 $\ell_1$ 代价至多为 $2(s_i+\mathsf R_i)/S$。
-每个损失的标签至多计 $d_*+1$ 次，故将 $X_i$ 换成 $\mathsf R_i$ 的总代价为 $O(P^{-23})$。
-此时两个向量只相差入口处的条件均值因子 $\mathbb E_{T_i}Y_i$。
-由~\eqref{eq16} 和合并分量时 $H^2$ 不增，剩余平方代价至多为 $\mathcal K$。
-由 $L^2P^{-0.94}=O(P^{-0.90})$ 即得细分组的估计。
+Thus we may move the exit and all $X_i$ reads to their entry block, including failures for finite entry and omitting infinite entries.
+The weighted $\ell_1$ cost per crossing is at most $2(s_i+\mathsf R_i)/S$.
+Replace $X_i$ by $\mathsf R_i$ at total cost $O(P^{-23})$, since each lost label is counted at most $d_*+1$ times.
+The two vectors now differ only by the conditional mean multiplier $\mathbb E_{T_i}Y_i$ at entry.
+By~\eqref{eq16} and pooling, the remaining squared cost is at most $\mathcal K$. Thus the fine estimate follows from $L^2P^{-0.94}=O(P^{-0.90})$.
 
-\subsection{由读出时刻估计槽数}\label{sec19}
+\subsection{Bounding the number of slots}\label{sec19}
 
-若 $|\mcA|\ge J_0S$，由 $S>s/6$ 即得结论。
-否则，在 $[J_0]\times[T]$ 中将移位后的槽表补至 $\lceil J_0S\rceil$ 个不同配对，令 $U$ 为各 $k$ 共用的扩充表上的均匀分布。
-对好取值 $k$，用断言~\ref{clm02} 的 $S\zeta_k$ 归一化有限读出期望数，得位置与时刻的联合分布 $F=F_k$，其中 $F(v,t)=\mu_v Z_v(t)/\zeta_k$ 为前缀质量。
-扩充前的移位配对在 $F$ 下质量为 $1$，在 $U$ 下至多为 $|\mcA|/(J_0S)$。
-投影得 $D_k=D(F\Vert U)\ge\ln(J_0S/|\mcA|)$。
+If $|\mcA|\ge J_0S$, we are done since $S>s/6$.
+Otherwise extend the shifted table to $\lceil J_0S\rceil$ distinct pairs in $[J_0]\times[T]$ and let $U$ be uniform on this common extension.
+For good $k$, normalizing expected finite read counts by $S\zeta_k$ (Claim~\ref{clm02}) gives the position-time law $F=F_k$ with prefix masses $F(v,t)=\mu_v Z_v(t)/\zeta_k$.
+The shifted pairs before extension have mass $1$ under $F$ and at most $|\mcA|/(J_0S)$ under $U$.
+Projection gives $D_k=D(F\Vert U)\ge\ln(J_0S/|\mcA|)$.
 
-\begin{claim}[相对熵界]\label{clm03}
-当 $P$ 充分大时，存在一个好取值 $k$ 使 $D_k=O(1)$。
+\begin{claim}[Relative entropy bound]\label{clm03}
+For all sufficiently large $P$, some good $k$ satisfies $D_k=O(1)$.
 \end{claim}
 
 \begin{proof}
-我们用细时间块对位置各位揭示的信息总量估计 $D_k$。
-粗块总共只揭示 $O(1)$ 的信息。
-我们利用各 $k$ 共用的分布 $U$ 选取一个 $k$，控制细化时间块带来的额外信息。
+We bound $D_k$ by the total information that fine time blocks reveal about successive position bits.
+Coarse blocks reveal only $O(1)$ information.
+We choose $k$ using the common law $U$ to control the gain from finer blocks.
 
-\paragraph{势差。}
-对长度为 $\tau$ 的块 $C=(l,r]$，记 $Z_v(C)=\sum_{t\in C}Z_v(t)$，$E_v,R_v$ 同理。
-定义
+\paragraph{Changes in potential.}
+For blocks $C=(l,r]$ of length $\tau$, write $Z_v(C)=\sum_{t\in C}Z_v(t)$ and likewise for $E_v,R_v$.
+Define
 \[
  \Lambda(a,b)=\int_0^1\ln(1+(1-z)a+zb)\,dz\ge\ln(1+a)-1,\qquad
  \Phi_v^\tau=\sum_C Z_v(C)\Lambda(u_v(l),u_v(r)).
 \]
-对 $\ln((1-z)(1+a))$ 积分即得不等式。
-在 $F$ 的支撑上，$F(x,t)/U(x,t)\le 2SZ_x(t)/\zeta_k\le100u_x(t-1)$，故 $D_k\le O(1)+\zeta_k^{-1}\sum_x\mu_x\Phi_x^1$。
-从根到位置逐层累加孩子平均势与父势之差，每项按 $\mu_v$ 加权。
-根处 $u_v\le1$，根势贡献至多为 $\zeta_k\ln2$。
+The inequality follows by integrating $\ln((1-z)(1+a))$.
+On the support of $F$, $F(x,t)/U(x,t)\le 2SZ_x(t)/\zeta_k\le100u_x(t-1)$, so $D_k\le O(1)+\zeta_k^{-1}\sum_x\mu_x\Phi_x^1$.
+Telescope this sum from roots to positions, weighting each increase from parent to child average by $\mu_v$.
+The roots contribute at most $\zeta_k\ln2$ since $u_v\le1$ there.
 
-计算内部节点 $v$ 处的势差时，三项都改用长度 $\tau_v$。
-对父节点或任一孩子 $i$，记 $u_i$ 在 $[l,r]$ 上的最小值和最大值为 $a,b$。
-两种对数权重都在 $[\ln(1+a),\ln(1+b)]$ 内，且 $SZ_i(t)\le u_i(t-1)$，故本块误差至多为
+In the difference at each internal $v$, use blocks of length $\tau_v$ for all three terms.
+For $i$ equal to $v$ or either child, let $a,b$ be the extrema of $u_i$ on $[l,r]$.
+Both log weights lie in $[\ln(1+a),\ln(1+b)]$ and $SZ_i(t)\le u_i(t-1)$, so the block error is at most
 \[
  (\tau_v/S)b\ln((1+b)/(1+a))\le (\tau_v/S)(1+\ln(1+b))(b-a).
 \]
-这里 $b\le J_0$，$s_i\ge\rho s_v$，且 $\tau_v>1$ 时 $\tau_v/s_v\le2^{-d_1}\le P^{-24}$。
-因 $u_i$ 的总变差至多为 $2\pi_i/\mu_i$，由~\eqref{eq15} 得加权误差 $O(P^{-23}\sum_i w_i)=o(1)$。
+Here $b\le J_0$, $s_i\ge\rho s_v$, and $\tau_v/s_v\le2^{-d_1}\le P^{-24}$ if $\tau_v>1$.
+Since $u_i$ has total variation at most $2\pi_i/\mu_i$, the weighted error is $O(P^{-23}\sum_i w_i)=o(1)$ by~\eqref{eq15}.
 
-设子项为 $d=2$ 个孩子或正常终端的 $d$ 个后缀，后缀用单位块。
-令 $x_i=1+(1-z)u_i(l)+zu_i(r)$，略去块下标。
-由 $Z_i,u_i$ 的平均关系，块上势差为 $d^{-1}\sum_i Z_i\ln(dx_i/\sum_jx_j)$ 对 $z$ 的积分。
-令概率向量 $q$ 使 $\Psi(x)=\max_q\sum_i x_i\ln(dq_i)$ 取到最大值，仅对孩子要求 $q_i\ge P^{-3}$。
-故后缀取 $q_i=x_i/\sum_jx_j$，两孩子则将占比截入 $[P^{-3},1-P^{-3}]$。
-各对数至多降低 $2P^{-3}$，共 $O(P)$ 层，每层加权读出质量至多 $\zeta_k$，总损失 $o(1)$。
-最优解连续，用两端最优解夹逼差商得 $\partial_i\Psi=\ln(dq_i)$。
+Consider the $d=2$ children or the $d$ suffixes of an ordinary terminal, using unit blocks for suffixes.
+Put $x_i=1+(1-z)u_i(l)+zu_i(r)$ and suppress $C$.
+Averaging $Z_i,u_i$ gives the block increase as the integral of $d^{-1}\sum_i Z_i\ln(dx_i/\sum_jx_j)$ over $z$.
+In $\Psi(x)=\max_q\sum_i x_i\ln(dq_i)$ take the maximum over probability vectors, requiring $q_i\ge P^{-3}$ only for children.
+Thus $q_i=x_i/\sum_jx_j$ for suffixes, with these proportions clipped to $[P^{-3},1-P^{-3}]$ for children.
+Clipping decreases each log by at most $2P^{-3}$, costing $o(1)$ over $O(P)$ depths of weighted read mass at most $\zeta_k$ each.
+The continuous optimizers at the endpoints bound difference quotients, giving $\partial_i\Psi=\ln(dq_i)$.
 
-置 $b=1/256$，$\sigma=2\beta=b^3$，$\alpha=1-b$。
-两孩子时取 $\lambda=\alpha s_v/S$，后缀时取 $1/S$。
-将 $Z_i$ 换成 $A_i=Z_i+\lambda x_i'$，其中 $x_i'=u_i(r)-u_i(l)=(S/s_i)(E_i-R_i)$。
-由链式法则，修正项积分后按块相消，得到
+Set $b=1/256$, $\sigma=2\beta=b^3$, $\alpha=1-b$.
+Take $\lambda=\alpha s_v/S$ for children and $1/S$ for suffixes.
+Replace $Z_i$ by $A_i=Z_i+\lambda x_i'$, where $x_i'=u_i(r)-u_i(l)=(S/s_i)(E_i-R_i)$.
+By the chain rule the integrated corrections telescope over blocks to
 \[
  \frac{\lambda}d\big[\Psi((1+u_i(T))_i)-\Psi(\mathbf1)\big]\ge0,
 \]
-因为 $\Psi(\mathbf1)=0$ 且均匀分布可行。
-故即使个别 $A_i$ 为负，替换后仍给出上界。
+since $\Psi(\mathbf1)=0$ and uniform $q$ is feasible.
+Thus the replacement gives an upper bound even for signed $A_i$.
 
-对后缀有 $R_i=Z_i$，$s_i=1$，故 $A_i=E_i$。
-由对数和不等式，势差至多为给定有限入口时刻后后缀相对均匀分布的散度乘入口质量。
-因 $Q_v$ 下后缀均匀，投影并按入口合并后由~\eqref{eq15} 总计 $o(1)$。
-截断处势为零。
+For suffixes $R_i=Z_i$, $s_i=1$ and hence $A_i=E_i$.
+By log-sum, the increase is bounded by the entry-mass-weighted divergence of the suffix from uniform given finite entry time.
+Under $Q_v$ the suffix is uniform, so projection and pooling by entry time cost $o(1)$ in total by~\eqref{eq15}.
+Truncations have zero potential.
 
-在内部节点令 $E=E_v$，用下式逼近 $A_i$。
+At an internal node set $E=E_v$ and approximate $A_i$ by
 \[
  M_i=Z_i+\lambda(S/s_i)(\widetilde E_i-Z_i),\qquad
  \widetilde E_0=E,\quad \widetilde E_1=(1-\sigma)E+\sigma Z_0.
 \]
-因 $0<\alpha<\alpha/\rho=\alpha(1+\sigma)<1$，$M_i$ 是凸组合。
-各节点任选二幂块长 $\tau\ge\tau_v^-$，每块记 $\delta_i=H^2(Z_i,R_i)+H^2(E_i,\widetilde E_i)$，对两孩子各块求和得 $\mathcal E_v$。
-先将 $E_1$ 与 $(1-\sigma)E+\sigma R_0$ 比较，再用 $Z_0$ 替换 $R_0$。
-因 $\tau_v^-\ge\tau_i^-$，由三角不等式、凸性、$\Delta_v$ 的界和~\eqref{eq17} 得 $\sum_v\mu_v\mathcal E_v=O(P^{-1/2})$。
+These are convex combinations since $0<\alpha<\alpha/\rho=\alpha(1+\sigma)<1$.
+For any dyadic length $\tau\ge\tau_v^-$ define $\delta_i=H^2(Z_i,R_i)+H^2(E_i,\widetilde E_i)$ per block and sum over blocks and children to get $\mathcal E_v$.
+Compare $E_1$ first with $(1-\sigma)E+\sigma R_0$, then replace $R_0$ by $Z_0$.
+Since $\tau_v^-\ge\tau_i^-$, the triangle inequality, convexity, the bound on $\Delta_v$ and~\eqref{eq17} give $\sum_v\mu_v\mathcal E_v=O(P^{-1/2})$ even with node-dependent lengths.
 
-对非负数令 $\Xi(x,y)=(x-y)^2/(x+y)$，约定 $0/0=0$，向量求和与分组同 $H^2$。
-由 Cauchy 不等式，$\Xi$ 联合凸且合并分组时不增。
-另有 $H^2\le\Xi\le2H^2$。
+For scalar masses set $\Xi(x,y)=(x-y)^2/(x+y)$ with $0/0=0$, summing over coordinates and grouping as for $H^2$.
+By Cauchy--Schwarz, $\Xi$ is jointly convex and contracts under grouping.
+Also $H^2\le\Xi\le2H^2$.
 
-在一个块中令 $\theta=2q_0-1$。
-对 $w=\pm\theta$，积分得 $\ln(1+w)\le w-w^2/4$，由截取范围得 $|\ln(1+w)|=O(|w|\ln P)$。
-由 $|x-y|\le H^2(x,y)+2\sqrt y H(x,y)$ 及 $M_i$ 两系数均为固定正常数，得 $|A_i-M_i|=O(\delta_i+\sqrt{M_i\delta_i})$。
-故由 Young 不等式，$|(A_i-M_i)\ln(2q_i)|\le M_i\theta^2/8+O(\delta_i\ln^2P)$。
-加权误差总计 $O(P^{-1/2}\ln^2P)=o(1)$。
-略去这些误差，配方得
+On one block put $\theta=2q_0-1$.
+For $w=\pm\theta$, integration gives $\ln(1+w)\le w-w^2/4$ and clipping gives $|\ln(1+w)|=O(|w|\ln P)$.
+Since $|x-y|\le H^2(x,y)+2\sqrt y H(x,y)$ and both coefficients in $M_i$ are fixed and positive,
+$|A_i-M_i|=O(\delta_i+\sqrt{M_i\delta_i})$.
+Thus $|(A_i-M_i)\ln(2q_i)|\le M_i\theta^2/8+O(\delta_i\ln^2P)$ by Young's inequality.
+The weighted errors total $O(P^{-1/2}\ln^2P)=o(1)$.
+Up to these errors, completing the square gives
 \[
  \frac12\sum_i A_i\ln(2q_i)
  \le \frac{(M_0-M_1)\theta}2-\frac{(M_0+M_1)\theta^2}{16}\le\Xi(M_0,M_1).
 \]
-写 $X=Z_0$，$Y=Z_1$，$Z=Z_v=(X+Y)/2$，$\Xi_v=\Xi(E,Z)$。
-将 $M_0-M_1=(b-\alpha\sigma)(X-Y)+2\alpha\sigma(E-Z)$ 平方，结合 $M_0+M_1=2(\alpha E+bZ)$ 得
+Write $X=Z_0$, $Y=Z_1$, $Z=Z_v=(X+Y)/2$ and $\Xi_v=\Xi(E,Z)$.
+Squaring $M_0-M_1=(b-\alpha\sigma)(X-Y)+2\alpha\sigma(E-Z)$ and using $M_0+M_1=2(\alpha E+bZ)$ gives
 \[
  \Xi(M_0,M_1)\le 2b\Xi(X,Y)+(4\sigma^2/b)\Xi_v.
 \]
 
-\paragraph{沿树求和。}
-右入口中的 $\sigma Z_0$ 项使 $\Xi_v$ 产生收缩。
-在相同块长下逐坐标计算，分母为零时按连续延拓取值。
+\paragraph{Summing over the tree.}
+The $\sigma Z_0$ term in the right entry yields a contraction for $\Xi_v$.
+At a common block length, coordinate-wise and by continuity at zero denominators,
 \[
  \frac{\Xi(E,X)+\Xi(E,Y)}2-\Xi(E,Z)
  =\frac{E^2(X-Y)^2}{(E+X)(E+Y)(E+Z)}\le\Xi(X,Y).
 \]
-将 $E-Z=(E-Y)+(Y-X)/2$ 平方得 $\Xi_v\le4\Xi(E,Y)+\Xi(X,Y)$。
-因 $\widetilde E_1=(1-\sigma)E+\sigma X$，由凸性得
+Squaring $E-Z=(E-Y)+(Y-X)/2$ gives $\Xi_v\le4\Xi(E,Y)+\Xi(X,Y)$.
+Since $\widetilde E_1=(1-\sigma)E+\sigma X$, convexity gives
 \[
  \begin{aligned}
  \frac{\Xi(E,X)+\Xi(\widetilde E_1,Y)}2
@@ -2099,77 +2096,77 @@ $\mathcal K\le2\sum_v\mu_v^{1/L}D_v^p=O(L^2\eta^2)(P+\mathcal W)$。
  &\le (1-\sigma/8)\Xi_v+(1+5\sigma/8)\Xi(X,Y).
  \end{aligned}
 \]
-因 $(x-y)/\sqrt{x+y}$ 关于 $\sqrt x$ 的 Lipschitz 常数至多为 $3$，换回 $E_i$ 时 $\sqrt{\Xi}$ 的变化至多为 $3H(E_i,\widetilde E_i)$。
-用 $(x+y)^2\le(1+\sigma/16)x^2+O_\sigma(y^2)$ 得
+Restoring $E_i$ changes $\sqrt{\Xi}$ by at most $3H(E_i,\widetilde E_i)$ since $(x-y)/\sqrt{x+y}$ is $3$-Lipschitz in $\sqrt x$.
+Using $(x+y)^2\le(1+\sigma/16)x^2+O_\sigma(y^2)$ gives
 \[
  (\Xi_0+\Xi_1)/2\le(1-\sigma/16)\Xi_v+2\Xi(X,Y)+O(\mathcal E_v).
 \]
 
-置 $\tau_v(j)=\max(1,2^{-j}\tau_v)$。
-对内部节点 $v$ 求和，在块长 $\tau_v(j)$ 下累加 $\mu_v\Xi_v$ 得 $B_j$，在块长 $\tau_v^-$ 下累加 $\mu_v\Xi(X,Y)$ 得 $W_*$。
-对 $0\le j<d_1$，在块长 $\tau_v(j+1)$ 下用上式。
-由 $s_i\ge\rho s_v$ 得 $a_i\ge a_v-1$，故 $\tau_i(j)\ge\tau_v(j+1)\ge\tau_v^-$。
-合并分组时 $\Xi$ 不增，故左端加权和控制 $B_j$ 中的所有非根项，右端兄弟项的加权和至多为 $2W_*$。
-根处入口和读出的加权质量为 $1,\zeta_k$，故 $B_j\le(1-\sigma/16)B_{j+1}+2W_*+O(1)$。
-由~\eqref{eq15} 和 $\sum_v\mu_v\|Z_v\|_1\le(d_*+1)\zeta_k$ 得 $B_{d_1}=O(P)$。
-因 $d_1/\log P\to\infty$，迭代得 $B_0\le32W_*/\sigma+O(1)$。
-代入块长 $\tau_v$ 的势差估计并用 $2b+128\sigma/b\le4b$ 得
+Put $\tau_v(j)=\max(1,2^{-j}\tau_v)$.
+Over internal nodes $v$, sum $\mu_v\Xi_v$ at block length $\tau_v(j)$ to obtain $B_j$ and $\mu_v\Xi(X,Y)$ at length $\tau_v^-$ to obtain $W_*$.
+For $0\le j<d_1$ apply the inequality at $\tau_v(j+1)$.
+Since $s_i\ge\rho s_v$, $a_i\ge a_v-1$ and $\tau_i(j)\ge\tau_v(j+1)\ge\tau_v^-$.
+Grouping bounds the nonroot terms of $B_j$ by the weighted left side and the sibling terms on the right by $2W_*$.
+The roots have weighted entry and read masses $1,\zeta_k$, so
+$B_j\le(1-\sigma/16)B_{j+1}+2W_*+O(1)$.
+By~\eqref{eq15} and $\sum_v\mu_v\|Z_v\|_1\le(d_*+1)\zeta_k$, $B_{d_1}=O(P)$.
+Since $d_1/\log P\to\infty$, iteration gives $B_0\le32W_*/\sigma+O(1)$.
+Substituting at $\tau_v$ and using $2b+128\sigma/b\le4b$ yields
 \begin{equation}\label{eq18}
  D_k\le O(1)+4bW_*/\zeta_k,\qquad
- W_*=\sum_{v\mbox{ 内部节点}}\mu_v \Xi_{\tau_v^-}(Z_0,Z_1).
+ W_*=\sum_{v\mbox{ internal}}\mu_v \Xi_{\tau_v^-}(Z_0,Z_1).
 \end{equation}
 
-\paragraph{时间信息。}
-对扩充表上的分布 $B$ 逐位揭示位置。
-在内部节点 $v$ 先揭示时刻所在的 $\tau_v^\pm$ 槽块，再计下一位置位相对公平位的条件散度。
-记期望总和为 $I_k^\pm(B)$，根前和终端后的位置位不计。
-因细块确定粗块，$G_k(B)=I_k^-(B)-I_k^+(B)$ 为给定前缀与粗块后下一位和细块的条件互信息按前缀概率加权之和。
+\paragraph{Information revealed by time.}
+For a law $B$ on the extended table reveal the position bits in order.
+At each internal prefix $v$ first reveal the time block of length $\tau_v^\pm$, then count the conditional divergence of the next bit from a fair bit.
+Write $I_k^\pm(B)$ for the expected sum, excluding bits before the root and after a terminal.
+Since fine blocks determine coarse ones, $G_k(B)=I_k^-(B)-I_k^+(B)$ sums the conditional mutual informations of next bit and fine block given prefix and coarse block, weighted by prefix probabilities.
 
-在 $F$ 下，块 $C$ 内两孩子质量为 $\mu_v(Z_0(C),Z_1(C))/(2\zeta_k)$。
-由 Pinsker 不等式和卡方界，$(x,y)/(x+y)$ 相对公平位的散度乘 $(x+y)/2$ 后介于 $\Xi(x,y)/4$ 与 $\Xi(x,y)/2$ 之间，双零项略去。
-故 $W_*/\zeta_k\le4I_k^-(F)$，由~\eqref{eq18} 得 $D_k\le O(1)+16bI_k^-(F)$。
+Under $F$ the child masses in $C$ are $\mu_v(Z_0(C),Z_1(C))/(2\zeta_k)$.
+By Pinsker and the chi-squared bound, the divergence of $(x,y)/(x+y)$ from a fair bit times $(x+y)/2$ lies between $\Xi(x,y)/4$ and $\Xi(x,y)/2$ (omit double zeros).
+Thus $W_*/\zeta_k\le4I_k^-(F)$ and~\eqref{eq18} gives $D_k\le O(1)+16bI_k^-(F)$.
 
-对粗块，将各向量按 $\tau_v^+$ 分组。
-因 $\widetilde E_1=(1-\sigma)\widetilde E_0+\sigma Z_0$，由凸性得 $H(Z_0,\widetilde E_1)\le H(Z_0,\widetilde E_0)$。
-故 $H(Z_0,Z_1)\le\sum_i H(Z_i,\widetilde E_i)$。
-在各项中以 $R_i,E_i$ 为中间向量，得 $\Xi(Z_0,Z_1)\le2H^2(Z_0,Z_1)=O(\mathcal E_v+\sum_iH^2(E_i,R_i))$。
-由~\eqref{eq17} 和散度上界即得 $I_k^+(F)=O(1)$。
+For coarse blocks group all vectors at $\tau_v^+$.
+Since $\widetilde E_1=(1-\sigma)\widetilde E_0+\sigma Z_0$, convexity gives $H(Z_0,\widetilde E_1)\le H(Z_0,\widetilde E_0)$.
+Hence $H(Z_0,Z_1)\le\sum_i H(Z_i,\widetilde E_i)$.
+Inserting $R_i,E_i$ gives $\Xi(Z_0,Z_1)\le 2H^2(Z_0,Z_1)=O(\mathcal E_v+\sum_iH^2(E_i,R_i))$.
+By~\eqref{eq17} and the upper divergence bound, $I_k^+(F)=O(1)$.
 
-两种时间块的长度沿路径均不增。
-在每种次序中，从高到低按需揭示 $t-1$ 的位，最后读完其余位。
-对计入的每个位置位，取 $U$ 下按该次序观察到该位取值的条件概率的两倍，记这些数的乘积为 $L_\pm$。
-置 $\mathcal L=\ln(L_-/L_+)$。
-由链式法则，
+Both time block lengths are nonincreasing along paths.
+For each order reveal the bits of $t-1$ from high to low as needed, finishing with all remaining bits.
+Let $L_\pm$ be the product, over the counted position bits, of twice the conditional probability under $U$ of the observed bit in that order.
+Set $\mathcal L=\ln(L_-/L_+)$.
+By the chain rule,
 \[
  \mathbb E_U \mathcal L=G_k(U),\qquad
  0\le I_k^\pm(F)-\mathbb E_F\ln L_\pm\le D_k,
 \]
-因为后一差值只计入了 $F$ 相对 $U$ 的部分条件散度。
+since the difference sums a subset of the conditional divergences from $U$.
 
-对前缀 $v$ 与 $t-1$ 的第 $j$ 位（最低位编号为零），$G_k(U)$ 中相应的项为 $U(v)$ 乘以给定 $v$ 和所有更高时间位后，下一位置位与第 $j$ 个时间位的条件互信息。
-只有这对是否计入取决于 $k$。
-若内部前缀 $v$ 含 $z$ 个零，则 $\log_2s_v=(L_0+k-z)\log_2(1/\rho)$。
-故 $\log_2\tau_v^-\le j<\log_2\tau_v^+$ 要求 $j-d_1<a_v\le j+2d_1$，这样的 $k$ 只有 $O(d_1)$ 个。
-所有配对各计一次的总和是位置与时刻的互信息，至多为 $U$ 相对整个矩形上均匀分布 $U_0$ 的散度 $\ln\kappa_0$，其中 $\kappa_0=J_0T/|\operatorname{supp}U|\le12P$。
-对至少 $P/4$ 个好取值求平均，得到一个好取值 $k$ 使 $G_k(U)=O(d_1\log P/P)$。
+For each prefix $v$ and bit $j$ of $t-1$ (numbered from zero at the low end), the corresponding term of $G_k(U)$ is $U(v)$ times the mutual information of the next position bit and bit $j$ given $v$ and all higher time bits.
+Only inclusion depends on $k$.
+At an internal prefix with $z$ zeros, $\log_2s_v=(L_0+k-z)\log_2(1/\rho)$.
+Hence $\log_2\tau_v^-\le j<\log_2\tau_v^+$ requires $j-d_1<a_v\le j+2d_1$, allowing $O(d_1)$ choices of $k$.
+Summing once over all pairs gives the mutual information of position and time, at most the divergence from the uniform rectangle law $U_0$, namely $\ln\kappa_0$ for $\kappa_0=J_0T/|\operatorname{supp}U|\le12P$.
+Averaging over the at least $P/4$ good choices therefore gives a good $k$ with $G_k(U)=O(d_1\log P/P)$.
 
-固定这个 $k$。
-在细块次序中，将 $U$ 下所计各位的条件分布换为粗块次序下的预测，后者仅用已经揭示的位。
-在 $U$ 的支撑上，每个配对的概率因此乘以 $e^{-\mathcal L}$，故 $\mathbb E_U e^{-\mathcal L}\le1$。
-同理，将粗块预测换为公平位得 $\mathbb E_U(1/L_+)\le1$。
-在 $U_0$ 中插入细块预测得 $\mathbb E_{U_0}L_-=1$，其中预测在支撑外任意延拓。
-于是 $\mathbb E_U L_-\le\kappa_0$，且 $U(\mathcal L>2)\le\mathbb E_U[\mathcal L-1+e^{-\mathcal L}]\le G_k(U)$。
-在 $\{\mathcal L>2\}$ 上用 H\"older 不等式得
+Fix this $k$. In the fine order, replace the conditional laws of the counted bits under $U$ by their coarse predictions, which use only bits already revealed.
+On the support of $U$ this multiplies the probability of each pair by $e^{-\mathcal L}$, so $\mathbb E_U e^{-\mathcal L}\le1$.
+Similarly replacing coarse predictions by fair bits gives $\mathbb E_U(1/L_+)\le1$.
+Inserting fine predictions into $U_0$ gives $\mathbb E_{U_0}L_-=1$ (extend predictions arbitrarily off support).
+Thus $\mathbb E_U L_-\le\kappa_0$ and $U(\mathcal L>2)\le\mathbb E_U[\mathcal L-1+e^{-\mathcal L}]\le G_k(U)$.
+Applying H\"older on $\{\mathcal L>2\}$ gives
 \[
  \mathbb E_U e^{\mathcal L/4}
  \le e^{1/2}+(\mathbb E_U L_-)^{1/4}(\mathbb E_U(1/L_+))^{1/4}\sqrt{G_k(U)}=O(1).
 \]
-在 $F$ 下对 $e^{\mathcal L/4}U/F$ 用 Jensen 不等式，得
-$G_k(F)\le D_k+\mathbb E_F\mathcal L\le5D_k+4\ln\mathbb E_U e^{\mathcal L/4}=5D_k+O(1)$。
-结合 $I_k^+(F)=O(1)$ 及细块估计，得 $D_k\le O(1)+80bD_k$，其中 $80b=5/16<1$。
+Jensen applied to $e^{\mathcal L/4}U/F$ under $F$ gives
+$G_k(F)\le D_k+\mathbb E_F \mathcal L\le5D_k+4\ln\mathbb E_U e^{\mathcal L/4}=5D_k+O(1)$.
+Thus $I_k^+(F)=O(1)$ and the fine bound imply $D_k\le O(1)+80bD_k$, where $80b=5/16<1$.
 \end{proof}
 
-由断言~\ref{clm03}，存在一个好取值 $k$ 使 $\ln(J_0S/|\mcA|)\le D_k=O(1)$，故 $|\mcA|=\Omega(J_0S)=\Omega(J_0s)$。
-取充分小的正有理常数 $c_{\rm p}\le1$ 即得引理~\ref{lem03}。\hfill$\square$
+By Claim~\ref{clm03}, some good $k$ satisfies $\ln(J_0S/|\mcA|)\le D_k=O(1)$, so $|\mcA|=\Omega(J_0S)=\Omega(J_0s)$.
+Choosing a sufficiently small positive rational $c_{\rm p}\le1$ proves Lemma~\ref{lem03}.\hfill$\square$
 
 \end{document}

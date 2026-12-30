@@ -2,7 +2,7 @@
 
 **Tight approximability bounds for job-shop and flow-shop scheduling and a 4/3 lower bound for open-shop scheduling**
 
-[English paper](manuscript/shop-en.pdf) · [中文稿](manuscript/shop.pdf) · [中文说明](README.zh-CN.md) · [LaTeX and bibliography](manuscript/) · [Lean statements](checks/Results.lean)
+[English paper](manuscript/shop.pdf) · [中文稿](manuscript/shop_zh.pdf) · [中文说明](README.zh-CN.md) · [LaTeX and bibliography](manuscript/) · [Lean statements](checks/Results.lean)
 
 ## Main results
 

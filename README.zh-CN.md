@@ -2,7 +2,7 @@
 
 **车间调度的近似界与 Lean 4 验证**
 
-[中文稿](manuscript/shop.pdf) · [英文稿](manuscript/shop-en.pdf) · [English](README.md) · [LaTeX 与文献库](manuscript/) · [Lean 定理声明](checks/Results.lean)
+[中文稿](manuscript/shop_zh.pdf) · [英文稿](manuscript/shop.pdf) · [English](README.md) · [LaTeX 与文献库](manuscript/) · [Lean 定理声明](checks/Results.lean)
 
 ## 主要结果
 
