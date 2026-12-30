@@ -28,8 +28,6 @@
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
 \raggedbottom
-\newcommand{\mcA}{\mathcal{A}}
-\newcommand{\mcH}{\mathcal{H}}
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{
   \par\pushQED{\qed}\normalfont
@@ -163,8 +161,8 @@ If $B = 0$, then the optimum is $0$, so we assume $B > 0$.
 For acyclic job-shops, put $p_{ij}=0$ if job $j$ does not visit machine $i$.
 Define both parameters on this matrix before deleting any zeros.
 Let $h$ count its distinct entries.
-An operation of job $j$ is \emph{long} if its processing time exceeds $\lambda_j=\min_i p_{ij}$.
-Write $r=\max_j|\{i:p_{ij}>\lambda_j\}|$ for the maximum number of long operations in a job.
+An operation of job $j$ is \emph{long} if its processing time exceeds $p_j^{\min}=\min_i p_{ij}$.
+Write $r=\max_j|\{i:p_{ij}>p_j^{\min}\}|$ for the maximum number of long operations in a job.
 Thus if a job skips a machine, all its positive operations count as long.
 
 \subsection{Our contributions}
@@ -333,7 +331,7 @@ They group jobs by processing time and schedule each group as a unit-time instan
 
 Even with equal processing times within each job, Feige and Scheideler~\cite{FS98} exhibited instances with skipped machines and ${\rm OPT} = \Omega(B\log B/\log\log B)$.
 This explains why we include zeros for skipped machines in the definition of $r$.
-If job $j$ skips a machine, then $\lambda_j = 0$ and all its positive operations count as long.
+If job $j$ skips a machine, then $p_j^{\min} = 0$ and all its positive operations count as long.
 
 Neither $h$ nor $r$ bounds the other.
 If every job visits all machines and has a distinct processing time that is constant along its route, then $h = n$ and $r = 0$.
@@ -342,10 +340,10 @@ A single job with one unit operation and $m - 1$ operations of length two has $h
 \paragraph{Skipping machines and mandatory visits.}
 The $5/4$ flow-shop lower bound of Williamson and coauthors~\cite{WHH97} uses only unit operations and zero-length visits (\href{https://pure.tue.nl/ws/files/2365605/427138.pdf\#page=14}{technical report, Theorem~8 and Corollary~9}).
 It also gives a $5/4$ bound for positive lengths.
-Scale ones to $L$ and replace zeros by ones.
-In a four-slot integral schedule, insert the new visits serially in job order at slot boundaries, giving makespan at most $4L+nm$.
-In the other case, deleting them leaves makespan at least $5L$.
-Taking $L$ a large enough multiple of $nm$ excludes any fixed ratio below $5/4$.
+Scale ones to $K$ and replace zeros by ones.
+In a four-slot integral schedule, insert the new visits serially in job order at slot boundaries, giving makespan at most $4K+nm$.
+In the other case, deleting them leaves makespan at least $5K$.
+Taking $K$ a large enough multiple of $nm$ excludes any fixed ratio below $5/4$.
 
 With unequal lengths, an operation can straddle a slot boundary and block an inserted visit.
 The reduction of Mastrolilli and Svensson~\cite[Section~3.2]{MS11} uses the freedom to skip some machines.
@@ -395,28 +393,28 @@ At each scale, one pass along each route determines both the blocks that move to
 
 \paragraph{Step 1. Round the processing times.}
 By Observation~\ref{obs01}, delete zero-length operations, retaining the route order in each job, and ignore empty jobs.
-Write $J_j,M_i$ for the remaining operations of job $j$ and machine $i$, respectively.
-Set $\Delta_m = B/m$ and let $D_m$ be the least power of two at least $m$.
-Give operation $o=(i,j)$ nominal length $\hat p_o$ and coefficient $c_o$ defined by
+Write $U_j,V_i$ for the remaining operations of job $j$ and machine $i$, respectively.
+Let $\widehat m$ be the least power of two at least $m$.
+Give operation $o=(i,j)$ nominal length $\hat p_o$ and coefficient $c(o)$ defined by
 \[
- \hat p_o = \min\{2^s : s \in\mathbb Z_{\ge 0},\ p_{ij} \le 2^s \Delta_m\},
- \qquad c_o = \frac {p_{ij}}{\Delta_m \hat p_o}.
+ \hat p_o = \min\{2^s : s \in\mathbb Z_{\ge 0},\ m p_{ij} \le 2^s B\},
+ \qquad c(o) = \frac{m p_{ij}}{B\hat p_o}.
 \]
-We use $\hat p_o$ to form batches and retain the actual processing time $\Delta_m\hat p_o c_o$ for scheduling.
+We use $\hat p_o$ to form batches and retain the actual processing time $B\hat p_o c(o)/m$ for scheduling.
 
 \paragraph{Step 2. Form blocks and set initial positions.}
-For each round $H=D_m,D_m/2,\ldots,1$, scan each job in route order.
-An operation $o$ with $\hat p_o\le H$ has weight $(d_o+1)w_{d_o}^2$, where $d_o=\log(H/\hat p_o)$ and $w_d=(3/5)^d$.
+For each round $H=\widehat m,\widehat m/2,\ldots,1$, scan each job in route order.
+An operation $o$ with $\hat p_o\le H$ has weight $(d(o)+1)(9/25)^{d(o)}$, where $d(o)=\log(H/\hat p_o)$.
 Other operations have weight zero.
-Let $k_H(o)$ be the integer part of the cumulative weight in the job up to and including $o$.
-Operations in the same job with the same $k_H(o)$ form a block $U$ for round $H$.
-The initial position of $o$ is $3\sum_H H k_H(o)$.
+Let $k(H,o)$ be the integer part of the cumulative weight in the job up to and including $o$.
+Operations in the same job with the same $k(H,o)$ form a block $K$ for round $H$.
+The initial position of $o$ is $3\sum_H H k(H,o)$.
 
 \paragraph{Step 3. Shift blocks and assign labels.}
 Process the rounds in decreasing order of $H$.
-In round $H$ form a matrix with one column per block $U$ of the current partition.
-For each $o\in U$ on machine $i$ with $\hat p_o\le H$, consider the dyadic intervals $I=[bL,(b+1)L)$ containing its current position, one for each $L=\hat p_o,2\hat p_o,\ldots,H$ with $b$ integral.
-Enter $w_{d_o}c_o$ in column $U$ of each row $(i,\hat p_o,I)$.
+In round $H$ form a matrix with one column per block $K$ of the current partition.
+For each $o\in K$ on machine $i$ with $\hat p_o\le H$, consider the dyadic intervals $I=[b\ell,(b+1)\ell)$ containing its current position, one for each $\ell=\hat p_o,2\hat p_o,\ldots,H$ with $b$ integral.
+Enter $(3/5)^{d(o)}c(o)$ in column $K$ of each row $(i,\hat p_o,I)$.
 Keep only rows encountered and fill unused entries with zeros.
 If the matrix has rows, divide it by two and use Li's deterministic vector balancing algorithm~\cite[Theorem~1.1]{Li26} to assign a sign in $\{-1,1\}$ to each column.
 Shift each positive block to the right by $H$ and leave each negative block in place.
@@ -431,32 +429,32 @@ Within a batch, machines work in parallel, each processing its operations consec
 Restore zero-length operations by Observation~\ref{obs01}.
 
 \paragraph{Running time.}
-Put $N_{\rm op}=nm$, an upper bound on the number of operations since each job visits each machine at most once.
-Doubling finds $1\le\hat p_o\le D_m<2m$ since $p_{ij}\le B$.
-The weights $(d+1)(9/25)^d$ decrease from $1$, so each addition increases $k_H$ by at most one and a comparison suffices to update it.
-Since $k_H(o)\le m$ and $\sum_H H<2D_m$, all positions remain $O(mD_m)$.
+Each job visits each machine at most once, so there are at most $nm$ operations.
+Doubling finds $1\le\hat p_o\le \widehat m<2m$ since $p_{ij}\le B$.
+The weights $(d+1)(9/25)^d$ decrease from $1$, so each addition increases $k(H,o)$ by at most one and a comparison suffices to update it.
+Since $k(H,o)\le m$ and $\sum_H H<2\widehat m$, all positions remain $O(m\widehat m)$.
 By doubling to bracket the position and then bisecting, we find a dyadic interval or a label in $O(\log m)$ comparisons and arithmetic operations.
 
-Each round has at most $N_{\rm op}$ columns.
-Each operation contributes at most one entry per dyadic length, giving $O(N_{\rm op}\log(2N_{\rm op}))$ rows.
-Comparing all pairs of row triples over the $O(\log m)$ rounds takes $O(N_{\rm op}^2\log^3(2N_{\rm op}))$ operations.
-Including the partitions, matrix construction and batch ordering, the work outside vector balancing takes $O(N_{\rm op}^3)$ operations.
+Each round has at most $nm$ columns.
+Each operation contributes at most one entry per dyadic length, giving $O(nm\log(2nm))$ rows.
+Comparing all pairs of row triples over the $O(\log m)$ rounds takes $O((nm)^2\log^3(2nm))$ operations.
+Including the partitions, matrix construction and batch ordering, the work outside vector balancing takes $O((nm)^3)$ operations.
 For any fixed attainable matrix multiplication exponent $\omega_{\rm MM}>2$, Li's algorithm~\cite[Theorem~1.1]{Li26} uses
-$O(N_{\rm op}^2\log(2N_{\rm op})+N_{\rm op}^{\omega_{\rm MM}+2}\log^3(2N_{\rm op}))$
+$O((nm)^2\log(2nm)+(nm)^{\omega_{\rm MM}+2}\log^3(2nm))$
 arithmetic operations and comparisons per round.
-Choosing $\omega_{\rm MM}<2.372$ as in Li~\cite[Section~2]{Li26} absorbs the logarithmic factors, including the round count, into $O(N_{\rm op}^{4.372})$.
+Choosing $\omega_{\rm MM}<2.372$ as in Li~\cite[Section~2]{Li26} absorbs the logarithmic factors, including the round count, into $O((nm)^{4.372})$.
 The matrix dimensions are polynomial in the input length, since only listed operations contribute rows or columns and there are $O(\log m)$ scales.
-Since $d_o=O(\log m)$, each $w_{d_o}c_o$ has polynomial encoding length.
+Since $d(o)=O(\log m)$, each $(3/5)^{d(o)}c(o)$ has polynomial encoding length.
 Only the signs carry over to the shifts, so Li's polynomial-time implementation for rational inputs gives polynomial bit complexity throughout.
 
 \subsection{Analysis}
 
-For $\hat p_o>1$, minimality gives $\hat p_o<2p_{ij}/\Delta_m$.
-Thus $\hat p_o\le 2p_{ij}/\Delta_m+1$ in all cases.
+For $\hat p_o>1$, minimality gives $\hat p_o<2m p_{ij}/B$.
+Thus $\hat p_o\le 2m p_{ij}/B+1$ in all cases.
 Each job has at most $m$ operations, and the load of each job and machine is at most $B$, so
 \[
- 0<c_o\le 1,\qquad \sum_{o\in J_j}\hat p_o\le 3m,\qquad
- \sum_{o\in M_i}\hat p_o c_o\le m.
+ 0<c(o)\le 1,\qquad \sum_{o\in U_j}\hat p_o\le 3m,\qquad
+ \sum_{o\in V_i}\hat p_o c(o)\le m.
 \]
 
 \begin{lemma}\label{lem01}
@@ -467,12 +465,12 @@ Each nominal length $\hat p$ gives $O(m/\hat p)$ batches, and in each batch the 
 \begin{proof}
 For each operation of job $j$, the initial position is at most
 \[
- 3\sum_{o\in J_j}\hat p_o\sum_{d\ge0}(d+1)(18/25)^d=O(m),
+ 3\sum_{o\in U_j}\hat p_o\sum_{d\ge0}(d+1)(18/25)^d=O(m),
 \]
-since a weight at scale $H=2^d\hat p_o$ contributes at most $3H(d+1)w_d^2$.
-All shifts together add less than $2D_m$.
+since a weight at scale $H=2^d\hat p_o$ contributes at most $3H(d+1)(9/25)^d$.
+All shifts together add less than $2\widehat m$.
 
-In each round the contribution $3H k_H(o)$ plus the shift is nondecreasing along the job.
+In each round the contribution $3H k(H,o)$ plus the shift is nondecreasing along the job.
 Indeed, equal indices give equal shifts, and a rise in the index adds at least $3H$ against a possible loss of $H$.
 At $H=\hat p_o$ the weight of $o$ is one, so its index rises by one from its predecessor, if any.
 Thus their final positions differ by at least $2\hat p_o$.
@@ -485,41 +483,41 @@ In a block the first weight is at most one and the remaining weights sum to less
 The operations use distinct machines and hence disjoint rows.
 Before division by two the squared column norm is therefore
 \[
- \sum_{o\in U:\,\hat p_o\le H}(d_o+1)w_{d_o}^2 c_o^2<2 .
+ \sum_{o\in K:\,\hat p_o\le H}(d(o)+1)(9/25)^{d(o)} c(o)^2<2 .
 \]
 Li's theorem thus bounds the absolute signed sum in each original row by a constant.
 
 Fix a batch $(z,\hat p)$.
-Give each operation of nominal length $\hat p$ on machine $i$ mass $c_o$.
-For $H=2D_m,D_m,\ldots,\hat p$, let $\Phi_H$ be $\hat p/H$ times the mass in
+Give each operation of nominal length $\hat p$ on machine $i$ mass $c(o)$.
+For $H=2\widehat m,\widehat m,\ldots,\hat p$, let $\phi(H)$ be $\hat p/H$ times the mass in
 \[
- I_H=[z+\hat p-H,z+\hat p)
+ I(H)=[z+\hat p-H,z+\hat p)
 \]
-after round $H$, using the initial positions for $2D_m$.
-By the machine load bound, $\Phi_{2D_m}\le m/(2D_m)\le 1/2$.
-At the other end, $\Phi_{\hat p}$ is exactly the batch mass on $i$.
+after round $H$, using the initial positions for $2\widehat m$.
+By the machine load bound, $\phi(2\widehat m)\le m/(2\widehat m)\le 1/2$.
+At the other end, $\phi(\hat p)$ is exactly the batch mass on $i$.
 
-In round $H$, the mass with positive sign in $I_H-H$ moves into $I_H$ and the mass with negative sign in $I_H$ stays there.
-These two halves of $I_{2H}$ account for all the mass in $I_H$ after the shift.
+In round $H$, the mass with positive sign in $I(H)-H$ moves into $I(H)$ and the mass with negative sign in $I(H)$ stays there.
+These two halves of $I(2H)$ account for all the mass in $I(H)$ after the shift.
 Put $d=\log(H/\hat p)$.
 Each half has endpoints divisible by $\hat p$, so its maximal dyadic subintervals have lengths from $\hat p$ to $H$.
 There are at most two per length, hence at most $2(d+1)$ in all.
 Indeed, each parent crosses an endpoint and has at most one maximal child.
 
-On each piece the difference of positive and negative masses is the signed row sum divided by $w_d$, or zero if the row is absent.
-Thus the difference is $O(1/w_d)$.
-Each half contributes at most half its mass plus $O((d+1)/w_d)$ to $I_H$.
-Multiplying by $\hat p/H$ and using $\hat p/(Hw_d)=(5/6)^d$ gives
+On each piece the difference of positive and negative masses is the signed row sum multiplied by $(5/3)^d$, or zero if the row is absent.
+Thus the difference is $O((5/3)^d)$.
+Each half contributes at most half its mass plus $O((d+1)(5/3)^d)$ to $I(H)$.
+Multiplying by $\hat p/H$ and using $(\hat p/H)(5/3)^d=(5/6)^d$ gives
 \[
- \Phi_H \le \Phi_{2H} + O\bigl((d + 1)(5/6)^d\bigr).
+ \phi(H) \le \phi(2H) + O\bigl((d + 1)(5/6)^d\bigr).
 \]
-Summing over the rounds gives $\Phi_{\hat p}=O(1)$ since $\sum_{d\ge 0}(d+1)(5/6)^d$ converges.
+Summing over the rounds gives $\phi(\hat p)=O(1)$ since $\sum_{d\ge 0}(d+1)(5/6)^d$ converges.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm01}]
 By Lemma~\ref{lem01}, each job occurs at most once per batch and follows its prescribed route across batches.
 Thus the machines can work independently within a batch, and integer processing times give integral starts, including those restored.
-Multiplying the coefficient bound by $\Delta_m\hat p$ gives duration $O(\Delta_m\hat p)$ per batch.
+Multiplying the coefficient bound by $B\hat p/m$ gives duration $O(B\hat p/m)$ per batch.
 The $O(m/\hat p)$ batches of any one length take $O(B)$ time in total.
 There are at most $1+\lceil\log m\rceil$ lengths, so $C_{\max}=O(B\log m)$.
 \end{proof}
@@ -549,15 +547,15 @@ Notation & Meaning & Section \\
 \midrule
 $N,P$ & Formula length and the least prime $\ge\lceil\log_2 N\rceil$ & \ref{sec22} \\
 $G,\,e=(x,y)$ & Repeated projection game and an edge from left to right & \ref{sec09} \\
-$W_e,\,A_{e,u}$ & Row space and accepted vectors for the test $(e,u)$ & \ref{sec09} \\
+$H(e,u),\,A(e,u)$ & Row space and accepted vectors for the test $(e,u)$ & \ref{sec09} \\
 \midrule
 $(\nu,x),\,(\nu,x,\ell,z)$ & Line in layer $\nu$ and subline at inner position $\ell$ & \ref{sec10} \\
 $J_0,\,\Omega$ & Number of positions per subline and set of path seeds & \ref{sec09} \\
 $s_a=4^a$ & Number of main operations on a level-$a$ path & \ref{sec10} \\
 $V,\,q_a=V/s_a$ & Excess per selected subline and per main operation & \ref{sec10} \\
 \midrule
-$J_{\rm win},\,\Gamma$ & Number of small windows per layer and length of each & \ref{sec11} \\
-$\Delta=J_{\rm win}\Gamma$ & Length of the outer window of one layer & \ref{sec11} \\
+$w_{\max},\,\Gamma$ & Number of small windows per layer and length of each & \ref{sec11} \\
+$\Delta=w_{\max}\Gamma$ & Length of the outer window of one layer & \ref{sec11} \\
 $g_{\ell\,w}(z,a)$ & Fraction of seeds passing on $(\ell,z)$ at level $a$ in window $w$ & \ref{sec11} \\
 $\mu_{\nu,x}(d)$ & Weight of vector $d$ on line $(\nu,x)$ & \ref{sec11} \\
 \bottomrule
@@ -574,9 +572,9 @@ We discard isolated vertices and count edges with multiplicity.
 
 \begin{lemma}\label{lem02}
 There is a fixed integer $\zeta\ge1$ with the following property.
-Put $T_*=2\lceil P^{1/\zeta}\rceil$ and $L=P^{1/16}$.
+Put $T_*=2\lceil P^{1/\zeta}\rceil$.
 There is a deterministic polynomial-time reduction from {\sc SAT} to a projection game of value one for satisfiable formulas and at most $T_*^{-2}$ otherwise.
-The maximum degree on either side, the bit length of each label and the description length of each left verification circuit are at most $L$.
+The maximum degree on either side, the bit length of each label and the description length of each left verification circuit are at most $P^{1/16}$.
 A left label is a tuple of right labels, one per incident edge.
 If the local circuit accepts the tuple, each edge projects to its coordinate.
 Otherwise none of the incident edges is satisfied.
@@ -587,7 +585,7 @@ Otherwise none of the incident edges is satisfied.
 For even $d\ge6$, Cohen's algorithm~\cite[Lemma~2.4 and Section~3]{Coh16} constructs a bipartite Ramanujan multigraph as $d/2$ perfect matchings between copies of any nonempty finite set, in deterministic time polynomial in $d$ and the set size.
 Use the matching permutations and their inverses (obtained by a scan) as $d$ \emph{ports}.
 Every fixed port sequence thus preserves uniformity.
-Identifying the copies gives adjacency matrix $B_{\rm bip}+B_{\rm bip}^{\mathsf T}$ for bi-adjacency matrix $B_{\rm bip}$, retaining multiplicities and counting loops twice.
+Identifying the copies gives adjacency matrix $\mathbf A+\mathbf A^{\mathsf T}$ for bi-adjacency matrix $\mathbf A$, retaining multiplicities and counting loops twice.
 By~\cite[Definition~4.1 and the proof of Proposition~4.2]{FHY26}, the symmetric transition matrix has norm at most $2\sqrt{2/d}$ on mean-zero functions under uniform measure.
 For walks use $d=2^{13}$, hence norm at most $1/32$ and 13 bits per step.
 
@@ -595,14 +593,14 @@ For walks use $d=2^{13}$, hence norm at most $1/32$ and 13 bits per step.
 
 \begin{proof}[Proof of Lemma~\ref{lem02}]
 Starting at $T_*$, take eighth powers until reaching at least $N$, then process these scales in reverse.
-At scale $T$ bound the right degree and alphabet size by $T^{24}$ and the left degree and circuit description length by $M=T^b$ for a sufficiently large integer $b>288$.
+At scale $T$ bound the right degree and alphabet size by $T^{24}$ and the left degree and circuit description length by $T^b$ for a sufficiently large integer $b>288$.
 Maintain perfect completeness and value at most $T^{-2}$ in the negative case.
 Initially a single left vertex checks the formula with a right vertex per variable (add a dummy if needed).
 
 To reach scale $T^{1/8}$ use the composition of Dinur and Harsha~\cite{DH13} as in~\cite[Section~10.2]{FHY26}.
-Apply the robust decoder of~\cite[Lemma~10.5]{FHY26} to each left circuit with $\nu=1/32$ and error $1/T$, choosing $b\alpha_\nu\ge1$ and $b\gamma_\nu\ge24$.
-The common query count and local circuit lengths are at most $M^{1/32}$.
-Proof lengths, alphabet sizes and the common number of seeds are polynomial in $M$.
+Apply the robust decoder of~\cite[Lemma~10.5]{FHY26} to each left circuit with exponent $1/32$ and error $1/T$, choosing $b\alpha_{1/32}\ge1$ and $b\gamma_{1/32}\ge24$.
+The common query count and local circuit lengths are at most $T^{b/32}$.
+Proof lengths, alphabet sizes and the common number of seeds are polynomial in $T^b$.
 
 Give each old left vertex a separate proof with a new right vertex for each queried position.
 For each old right vertex and seed, a new left vertex checks that all incident decoders output the same nonrejecting symbol, with one edge per query occurrence.
@@ -618,22 +616,22 @@ Thus the composed value in the negative case is at most $1/T+2T\cdot T^{-2}=3/T$
 At each new right vertex index its incident edges by $i$ and use the graph of Section~\ref{sec04} on these indices with $8T$ ports.
 For a prime $Q\in[T^2,2T^2]$ encode a proof symbol by its base-$Q$ digits as polynomial coefficients over $\mathbb F_Q$.
 Distinct polynomials agree on at most a $1/T$ fraction of the field since the degree is $O_b(1)$.
-Replace incidence $i$ by one edge per port to $j$ and $h\in\mathbb F_Q$, projecting to the evaluation at $h$ on right copy $(j,h)$.
+Replace incidence $i$ by one edge per port to $j$ and $\iota\in\mathbb F_Q$, projecting to the evaluation at $\iota$ on right copy $(j,\iota)$.
 
-For fixed left labels let $p$ be the frequencies of valid projections at this vertex and $p_j$ the frequencies among neighbors of $j$, counting invalid labels only in denominators.
+For fixed left labels let $\mathbf p$ be the frequencies of valid projections at this vertex and $\mathbf p^{(j)}$ the frequencies among neighbors of $j$, counting invalid labels only in denominators.
 At each copy the fraction of projections agreeing with its label is at most the square root of the collision probability.
-Equal valid symbols contribute $\|p_j\|_2^2$ to this probability, and distinct symbols contribute at most $1/T$ on average over $h$.
-Averaging over $j,h$ and applying the squared norm bound $1/T$ to centered symbol indicators gives
+Equal valid symbols contribute $\|\mathbf p^{(j)}\|_2^2$ to this probability, and distinct symbols contribute at most $1/T$ on average over $\iota$.
+Averaging over $j,\iota$ and applying the squared norm bound $1/T$ to centered symbol indicators gives
 \[
- \Pr[\text{agreement}]\le\sqrt{\mathbb E_j\|p_j\|_2^2+1/T}
- \le\sqrt{\|p\|_2^2+2/T}\le\sqrt{\max_z p(z)+2/T}.
+ \Pr[\text{agreement}]\le\sqrt{\mathbb E_j\|\mathbf p^{(j)}\|_2^2+1/T}
+ \le\sqrt{\|\mathbf p\|_2^2+2/T}\le\sqrt{\max_z \mathbf p(z)+2/T}.
 \]
 Averaging over right vertices with weights proportional to their degrees gives value at most $\sqrt{5/T}\le T^{-1/4}$ in the negative case.
 Completeness is preserved.
 
 The new right degree $8T$ and alphabet size $Q$ are at most $T^3$.
 On the left, interpolate each word from its first $O_b(1)$ evaluations, check range and all copies by re-encoding, and run the composed test.
-Including wiring and field arithmetic, degree and description length are bounded by $T^{24+3+o(1)}M^{1/32}\le T^{b/8}$ for large fixed $b$.
+Including wiring and field arithmetic, degree and description length are bounded by $T^{27+b/32+o(1)}\le T^{b/8}$ for large fixed $b$.
 The finite-field construction in~\cite[Section~6.1.2]{DH13} and~\cite[Section~10.3]{FHY26} lets us enumerate seeds, queries and circuits in $T^{O(1)}$ work per old edge, apart from global indexing.
 The largest scale is at most $N^8$ and log scales decrease geometrically, giving total time $N^{O(1)}$.
 At $T_*$ all required sizes including tuple lengths are $O(T_*^b\log T_*)\le P^{1/16}$ for fixed $\zeta>16(b+1)$.
@@ -661,8 +659,8 @@ There is an absolute rational constant $0<c_{\rm p}\le 1$ such that, for every s
 All levels share $J_0=2^{O(P)}$ positions and a seed set $\Omega$ consisting of all bit strings of a fixed length $O(P)$.
 For each $s=4^a$ with $a\in[P]$, every seed $\omega\in\Omega$ specifies a strictly increasing path of length $s$ in $[J_0]$.
 
-For any such $s$ and any slot table $\mcA\subseteq[J_0]\times[sP]$, call a path readable if its successive positions can be assigned strictly increasing slots with every position-slot pair in $\mcA$.
-If at least $7/8$ of the seeds specify readable paths, then $|\mcA|\ge c_{\rm p}J_0s$.
+For any such $s$ and any slot table $W\subseteq[J_0]\times[sP]$, call a path readable if its successive positions can be assigned strictly increasing slots with every position-slot pair in $W$.
+If at least $7/8$ of the seeds specify readable paths, then $|W|\ge c_{\rm p}J_0s$.
 \end{lemma}
 
 \noindent\emph{Proof idea.}
@@ -688,32 +686,32 @@ The transition operator for a uniform random port maps a mean-zero function $f$ 
 We now encode $G$ by linear tests over $\mathbb F_P$.
 Let $\Sigma$ be the right alphabet of the base game.
 At each base left vertex, use bounded fan-in gates and fixed-length binary encodings of right labels $0,\ldots,|\Sigma|-1$.
-Rejecting out-of-range codes costs $O(L^2)$ gates for at most $L$ coordinates of at most $L$ bits each.
-Thus the local transcript (input, gate values, validity bit and all projection outputs) has $O(L^2)$ bits.
+Rejecting out-of-range codes costs $O(P^{1/8})$ gates for at most $P^{1/16}$ coordinates of at most $P^{1/16}$ bits each.
+Thus the local transcript (input, gate values, validity bit and all projection outputs) has $O(P^{1/8})$ bits.
 Equations of degree at most two specify valid computations exactly.
 Impose $z^2=z$ on bits, $z=uv$ on AND gates, $z=1-u$ on NOT gates, equality on copies, prescribed constants and validity bit one.
 
-At a repeated left vertex $x$, put the $4\zeta$ local transcripts in a column $X$ with leading entry $1$.
-In each coordinate, introduce a block $B_f$ with $|X|$ rows for every incident base edge $f$, suppressing the coordinate index.
+At a repeated left vertex $x$, put the $4\zeta$ local transcripts in a column $\mathbf v$ with leading entry $1$.
+In each coordinate, introduce a block $\mathbf B_f$ with $|\mathbf v|$ rows for every incident base edge $f$, suppressing the coordinate index.
 Its columns are for the projection on $f$, then the left transcripts of all edges entering its right endpoint, in fixed order with separate slots for parallel edges.
 Pad lengths uniformly.
-In row zero set the projection bits and the transcript in the slot of $f$ equal to the corresponding entries of $X$.
-In the equations for this transcript replace each product $X_i X_j$ by the entry in row $i$ of the column for $X_j$ in that slot.
+In row zero set the projection bits and the transcript in the slot of $f$ equal to the corresponding entries of $\mathbf v$.
+Writing $\mathbf v[i]$ for entry $i$ of $\mathbf v$, replace each product $\mathbf v[i] \mathbf v[j]$ in the transcript equations by the entry in row $i$ of the column for $\mathbf v[j]$ in that slot.
 Impose these linear equations for each $f$, leaving its other transcript slots unconstrained.
 
 For a repeated edge $e=(f_1,\ldots,f_{4\zeta})$ and challenge $u\in\mathbb F_P^t$, also require
 \begin{equation}\label{eq04}
- M_e u = -b,\qquad M_e = [X\mid B_{f_1}\mid\cdots\mid B_{f_{4\zeta}}].
+ \mathbf M_e u = -\mathbf b,\qquad \mathbf M_e = [\mathbf v\mid \mathbf B_{f_1}\mid\cdots\mid \mathbf B_{f_{4\zeta}}].
 \end{equation}
-Here $t=O(\zeta L^3)$ is the number of columns, and $b$ has $|X|=O(\zeta L^2)$ entries.
-List the free entries of $X,b$ and all $O(\zeta L)$ blocks in a vector $d$ padded to common length $\kappa=O(\zeta^2L^6)$.
-Let $W_e$ be the row space of~\eqref{eq04} and the linearized local equations in homogeneous coordinates $(d,1)$, suppressing $u$.
-Write $A_{e,u}=\{d:(d,1)\perp W_e\}$.
+Here $t=O(\zeta P^{3/16})$ is the number of columns, and $\mathbf b$ has $|\mathbf v|=O(\zeta P^{1/8})$ entries.
+List the free entries of $\mathbf v,\mathbf b$ and all $O(\zeta P^{1/16})$ blocks in a vector $d$ padded to common length $\kappa=O(\zeta^2P^{3/8})$.
+Let $H(e,u)$ be the row space of~\eqref{eq04} and the linearized local equations in homogeneous coordinates $(d,1)$.
+Write $A(e,u)=\{d:(d,1)\perp H(e,u)\}$.
 
-Under a satisfying base labeling let $Y_y$ list a leading $1$ and the true bits in column order, with zero padding.
+Under a satisfying base labeling let $\mathbf w_y$ list a leading $1$ and the true bits in column order, with zero padding.
 The projection bits agree on all edges entering $y$, and each transcript list is fixed at its right endpoint.
-For each $x$, fill all its blocks once, multiplying the true column $X_x$ by the corresponding row of bits for each block.
-This satisfies all local equations and gives $M_e=X_xY_y^\top$ simultaneously for every $e=(x,y)$.
+For each $x$, fill all its blocks once, multiplying the true column $\mathbf v_x$ by the corresponding row of bits for each block.
+This satisfies all local equations and gives $\mathbf M_e=\mathbf v_x\mathbf w_y^\top$ simultaneously for every $e=(x,y)$.
 
 We bound the mean accepted weight simultaneously in all layers.
 
@@ -723,40 +721,40 @@ For $\nu\in[P]$ and a left vertex $x$ of $G$, call the pair $(\nu,x)$ a line.
 Assign each line a nonnegative measure $\mu_{\nu,x}$ of mass at most one on the vectors $d$.
 There is a single choice of $y,u$ such that in every layer $\nu$,
 \[
- \mathbb E_{e=(x,y)} \mu_{\nu,x}(A_{e,u}) \le \frac 3P,
+ \mathbb E_{e=(x,y)} \mu_{\nu,x}(A(e,u)) \le \frac 3P,
 \]
 where the expectation is over a uniform incoming edge of $y$, counted with multiplicity.
 \end{lemma}
 \begin{proof}
 Discard vectors violating the linearized local equations without changing accepted mass.
-Call $d$ decodable if $X$ gives valid transcripts.
-Then row zero of $M_e$ contains the true projection along $e$.
-Otherwise every incident $M_e$ has rank at least $2$.
-Indeed, at rank $1$ each column equals $X$ times its first entry, so the substituted products in the selected blocks are exact and every coordinate is valid.
+Call $d$ decodable if $\mathbf v$ gives valid transcripts.
+Then row zero of $\mathbf M_e$ contains the true projection along $e$.
+Otherwise every incident $\mathbf M_e$ has rank at least $2$.
+Indeed, at rank $1$ each column equals $\mathbf v$ times its first entry, so the substituted products in the selected blocks are exact and every coordinate is valid.
 
 Draw $y$ from the right marginal of a uniform edge and $u$ independently and uniformly.
 In layer $\nu$, given $y,u$, sample a uniform incoming edge $e=(x,y)$ and then $d$ with probability $\mu_{\nu,x}(d)$, counting missing mass as failure.
-Let $Z_\nu$ be the probability of decoding and satisfying the first row of~\eqref{eq04}, and $Z'_\nu$ that of being undecodable and satisfying all rows.
-The first row has leading coefficient one, so $\mathbb E[Z_\nu\mid y]\le1/P$.
-Undecodable samples impose at least two independent equations on $u$, so $\mathbb E Z'_\nu\le P^{-2}$.
+Let $Z(\nu)$ be the probability of decoding and satisfying the first row of~\eqref{eq04}, and $Z'(\nu)$ that of being undecodable and satisfying all rows.
+The first row has leading coefficient one, so $\mathbb E[Z(\nu)\mid y]\le1/P$.
+Undecodable samples impose at least two independent equations on $u$, so $\mathbb E Z'(\nu)\le P^{-2}$.
 
 Given $y$, take two independent edge--vector samples sharing $u$.
-By bilinearity, $\operatorname{Var}(Z_\nu\mid y)$ is the average covariance over $u$ of the corresponding indicators.
+By bilinearity, $\operatorname{Var}(Z(\nu)\mid y)$ is the average covariance over $u$ of the corresponding indicators.
 Distinct first rows from decodable vectors start with $1$ and are linearly independent, giving covariance zero.
 Identical first rows contribute at most $1/P$ and imply equal projections.
-Writing $p_\sigma$ for the conditional probability of decoding with projection $\sigma$ gives
-$\operatorname{Var}(Z_\nu\mid y)\le\sum_\sigma p_\sigma^2/P\le\max_\sigma p_\sigma/P$.
+Writing $\Pr[\sigma\mid y]$ for the conditional probability of decoding with projection $\sigma$ gives
+$\operatorname{Var}(Z(\nu)\mid y)\le\sum_\sigma \Pr[\sigma\mid y]^2/P\le\max_\sigma \Pr[\sigma\mid y]/P$.
 The maximum averages to at most $\operatorname{val}(G)$ over $y$.
 Indeed, assigning each $y$ a maximizing label and independently sampling a decoded label at each $x$ (arbitrary on failure) satisfies at least this average fraction in expectation.
 
-Thus $\mathbb E_y\operatorname{Var}(Z_\nu\mid y)\le\operatorname{val}(G)/P$.
-Set $\delta_\nu=P(Z_\nu-\mathbb E[Z_\nu\mid y])$. Then $\mathbb E\sum_\nu(2PZ^\prime_\nu+\delta_\nu^2)\le 2+P^2\operatorname{val}(G)\le3$.
+Thus $\mathbb E_y\operatorname{Var}(Z(\nu)\mid y)\le\operatorname{val}(G)/P$.
+Set $\delta_\nu=P(Z(\nu)-\mathbb E[Z(\nu)\mid y])$. Then $\mathbb E\sum_\nu(2PZ'(\nu)+\delta_\nu^2)\le 2+P^2\operatorname{val}(G)\le3$.
 Fix $y,u$ for which the sum is at most $3$.
 Each summand is nonnegative, so in every layer
 \[
- 2P(Z_\nu+Z^\prime_\nu)\le 2+2\delta_\nu+2PZ^\prime_\nu\le 3+\delta_\nu^2+2PZ^\prime_\nu\le6.
+ 2P(Z(\nu)+Z'(\nu))\le 2+2\delta_\nu+2PZ'(\nu)\le 3+\delta_\nu^2+2PZ'(\nu)\le6.
 \]
-The mean accepted mass at $y$ is at most $Z_\nu+Z'_\nu\le3/P$.
+The mean accepted mass at $y$ is at most $Z(\nu)+Z'(\nu)\le3/P$.
 \end{proof}
 
 \subsection{The flow-shop construction and the schedule for satisfiable formulas}\label{sec10}
@@ -765,19 +763,18 @@ Order sublines $(\nu,x,\ell,z)$ lexicographically, fixing orders on left vertice
 Each subline has $J_0$ positions.
 We use the walks of Section~\ref{sec09} to select one line $(\nu,x)$ per layer and one subline per $\ell\in[P]$ on that line.
 
-An inner seed consists of $\mathbf t_0\in\mathbb F_P^{\kappa+1}$ and a walk with letters $(\mathbf t_\ell,\omega_\ell)\in\mathbb F_P^{\kappa+1}\times\Omega$.
+An inner seed consists of $\mathbf t_0\in\mathbb F_P^{\kappa+1}$ and a walk with letters $(\mathbf t_\ell,\omega(\ell))\in\mathbb F_P^{\kappa+1}\times\Omega$.
 Let $\Theta$ list these seeds, counting all starts and port sequences.
 For each right vertex $y$ and $u\in\mathbb F_P^t$, create one job per outer walk on the alphabet of incoming edges of $y$ paired with seeds in $\Theta$, again counting multiplicities.
 Its $\nu$th letter specifies both the edge $e=(x_\nu,y)$ selecting line $(\nu,x_\nu)$ and the inner seed for that line.
 
-For each test $(e,u)$, compute a linear surjection $R_e:\mathbb F_P^{\kappa+1}\to W_e$ by taking the first coordinates as coefficients in a basis obtained by elimination.
-As in $W_e$, we suppress $u$.
+For each test $(e,u)$, compute a linear surjection $\mathbf R_{e,u}:\mathbb F_P^{\kappa+1}\to H(e,u)$ by taking the first coordinates as coefficients in a basis obtained by elimination.
 On the selected line set
 \begin{equation}\label{eq05}
- (z_\ell,a_\ell)=\mathbf t_0+R_e\mathbf t_\ell .
+ (z_\ell,a_\ell)=\mathbf t_0+\mathbf R_{e,u}\mathbf t_\ell .
 \end{equation}
 
-The job uses seed $\omega_\ell$ at level $a_\ell$ on subline $(\nu,x_\nu,\ell,z_\ell)$, representing levels in $[P]$ with $P$ for zero.
+The job uses seed $\omega(\ell)$ at level $a_\ell$ on subline $(\nu,x_\nu,\ell,z_\ell)$, representing levels in $[P]$ with $P$ for zero.
 Specifying the starting letter and $13(P-1)$ port bits per walk, with $t=O(P^{3/16})$ and $\kappa=O(P^{3/8})$, gives
 \[
  |\Theta|\le P^{2(\kappa+1)}|\Omega|2^{O(P)},\qquad
@@ -802,13 +799,13 @@ Thus
 \]
 Generating all walks and paths, ordering the machines and writing the matrix take $2^{O(P)}=N^{O(1)}$ time.
 
-If $\varphi$ is satisfiable, use the matrices $M_e=X_xY_y^\top$ from Section~\ref{sec09}.
+If $\varphi$ is satisfiable, use the matrices $\mathbf M_e=\mathbf v_x\mathbf w_y^\top$ from Section~\ref{sec09}.
 Use $2P-1$ outer rounds of $2P-1$ inner rounds each.
 Write $[\cdot]_P$ for the representative in $\{0,\ldots,P-1\}$.
 
-A job with parameters $y,u$ uses outer round $\nu+[\xi]_P$ in layer $\nu$, where $\xi=-u^\top Y_y$ is fixed across layers.
-The line $(\nu,x)$ and outer round thus fix $\xi$ and hence $d$, taking $b=\xi X_x$ and zero padding.
-For each job there, the local equations hold and $M_e u=X_x(Y_y^\top u)=-b$, so $(d,1)\perp W_e$.
+A job with parameters $y,u$ uses outer round $\nu+[\xi]_P$ in layer $\nu$, where $\xi=-u^\top \mathbf w_y$ is fixed across layers.
+The line $(\nu,x)$ and outer round thus fix $\xi$ and hence $d$, taking $\mathbf b=\xi \mathbf v_x$ and zero padding.
+For each job there, the local equations hold and $\mathbf M_e u=\mathbf v_x(\mathbf w_y^\top u)=-\mathbf b$, so $(d,1)\perp H(e,u)$.
 
 Use inner round $\ell+[\langle\mathbf t_0,(d,1)\rangle]_P$ for position $\ell$.
 The offset is fixed within the layer, so both round orders respect the job's route.
@@ -837,11 +834,11 @@ Since $m\ge n\ge4^P\ge16$, we have $5(m+n)\le q_P=nm+1$, so the makespan is at m
 Suppose $\varphi$ is unsatisfiable.
 Fix any schedule and give layer $\nu$ the deadline $\nu\Delta$, where
 \[
- J_{\rm win} = \lfloor P/2^{18}\rfloor,\qquad
+ w_{\max} = \lfloor P/2^{18}\rfloor,\qquad
  \Gamma = c_{\rm p}PV/48,\qquad
- \Delta = J_{\rm win}\Gamma .
+ \Delta = w_{\max}\Gamma .
 \]
-Divide layer $\nu$'s outer window $[(\nu-1)\Delta,\nu\Delta)$ into $J_{\rm win}$ small windows of length $\Gamma$.
+Divide layer $\nu$'s outer window $[(\nu-1)\Delta,\nu\Delta)$ into $w_{\max}$ small windows of length $\Gamma$.
 A job traverses a nonempty line or subline within a window if its first visit starts at or after the left endpoint and its last finishes at or before the right endpoint.
 For a given subline, level and small window, a seed passes if some job using that seed at that level on the subline traverses the subline within the window.
 For each line define $g_{\ell w}(z,a)$ as the fraction of seeds passing at level $a$ on subline $(\ell,z)$ in window $w$, taking zero on unused sublines.
@@ -872,12 +869,12 @@ Thus at most $P/18$ levels pass at rate $7/8$ or more, giving mean at most $7/8+
 
 We now bound the probability that the test selects a passing request, even if each position uses its most favorable window.
 Use the uniform inner product on real functions of $(z,a)\in\mathbb F_P^{\kappa+1}$.
-The vector $z$ and the forms $L_d(z,a) = a + \langle d,z\rangle$, $d\in\mathbb F_P^\kappa$, are pairwise independent.
-Indeed, each $L_d$ is uniform conditional on $z$, and any two distinct forms are linearly independent.
-Thus the functions of $z$ and the mean-zero functions of each $L_d$ form mutually orthogonal subspaces.
+The vector $z$ and the forms $\chi_d(z,a) = a + \langle d,z\rangle$, $d\in\mathbb F_P^\kappa$, are pairwise independent.
+Indeed, each $\chi_d$ is uniform conditional on $z$, and any two distinct forms are linearly independent.
+Thus the functions of $z$ and the mean-zero functions of each $\chi_d$ form mutually orthogonal subspaces.
 Their dimensions sum to $P^\kappa + P^\kappa(P - 1) = P^{\kappa+1}$, so they span the whole space.
 
-On each line $(\nu,x)$, let $g_{\ell w,d}$ denote the component of $g_{\ell w}$ in the mean-zero subspace for $L_d$.
+On each line $(\nu,x)$, let $g_{\ell w,d}$ denote the component of $g_{\ell w}$ in the mean-zero subspace for $\chi_d$.
 The projection onto functions of $z$ is the average over $a$.
 We use the decomposition and weights
 \[
@@ -885,23 +882,23 @@ We use the decomposition and weights
  \qquad
  \mu_{\nu,x}(d) = \sum_{\ell,w}\|g_{\ell w,d}\|_2^2 .
 \]
-By orthogonality and $0 \le g_{\ell w} \le 1$, the total mass is at most $PJ_{\rm win}$.
-Apply Lemma~\ref{lem04} to $\mu_{\nu,x}/(PJ_{\rm win})$ and fix the resulting common $y,u$.
-In each layer the mean accepted mass over incoming edges is at most $3J_{\rm win}$.
+By orthogonality and $0 \le g_{\ell w} \le 1$, the total mass is at most $Pw_{\max}$.
+Apply Lemma~\ref{lem04} to $\mu_{\nu,x}/(Pw_{\max})$ and fix the resulting common $y,u$.
+In each layer the mean accepted mass over incoming edges is at most $3w_{\max}$.
 
-For fixed $e=(x,y)$ and $\mathbf t_0$, the fraction of inner letters passing at $\ell$ in window $w$ is the average $\bar g^e_{\ell w}(\mathbf t_0)$ of $g_{\ell w}$ on $\mathbf t_0+W_e$ by~\eqref{eq05}.
-If $d\in A_{e,u}$, then $L_d$ is constant on this coset since $(d,1)\perp W_e$.
-Otherwise $L_d$ is uniform there and the corresponding component averages to zero.
+For fixed $e=(x,y)$ and $\mathbf t_0$, the fraction of inner letters passing at $\ell$ in window $w$ is the average $\bar g^e_{\ell w}(\mathbf t_0)$ of $g_{\ell w}$ on $\mathbf t_0+H(e,u)$ by~\eqref{eq05}.
+If $d\in A(e,u)$, then $\chi_d$ is constant on this coset since $(d,1)\perp H(e,u)$.
+Otherwise $\chi_d$ is uniform there and the corresponding component averages to zero.
 Lemma~\ref{lem05} therefore gives
 \[
- \bar g^e_{\ell w}(\mathbf t_0) \le \frac89 + \sum_{d\in A_{e,u}} g_{\ell w,d}(\mathbf t_0).
+ \bar g^e_{\ell w}(\mathbf t_0) \le \frac89 + \sum_{d\in A(e,u)} g_{\ell w,d}(\mathbf t_0).
 \]
 The maximum over $w$ of the sums on the right is at most their Euclidean norm.
 Averaging over $e,\mathbf t_0,\ell$ and applying Cauchy--Schwarz and orthogonality in $\mathbf t_0$ gives
 \begin{equation}\label{eq06}
  \mathbb E_{e,\mathbf t_0}\frac1P\sum_\ell\max_w\bar g^e_{\ell w}(\mathbf t_0)
- \le\frac89+\sqrt{\mathbb E_e\mu_{\nu,x}(A_{e,u})/P}
- \le\frac89+\sqrt{3J_{\rm win}/P}.
+ \le\frac89+\sqrt{\mathbb E_e\mu_{\nu,x}(A(e,u))/P}
+ \le\frac89+\sqrt{3w_{\max}/P}.
 \end{equation}
 
 For fixed $e,\mathbf t_0$, start a counter at $w=1$.
@@ -909,29 +906,29 @@ At step $\ell$ test the inner letter for passage in window $w$.
 Increase $w$ by one on failure, counting every test beyond the last window as a failure.
 For a timely traversal, the counter before each test is at most the starting window of that subline.
 A lagging counter advances by at most one. At equality a failure forces completion past the right endpoint of the current window.
-This proves the assertion inductively, and $J_{\rm win}$ failures would force completion past the outer deadline.
+This proves the assertion inductively, and $w_{\max}$ failures would force completion past the outer deadline.
 
 Over a uniform inner walk the current test passes with probability at most $\max_w\bar g^e_{\ell w}(\mathbf t_0)+1/40$.
-To see this, let $f_w$ be the joint density of the current letter and counter value $w$ with respect to uniform letters and counting measure.
-Write $D=\sum_w\|f_w-\mathbb Ef_w\|_2$, initially zero.
-The test splits each $f_w$ into two disjoint parts, of combined norms at most $\sqrt2\|f_w\|_2$.
+To see this, let $\varrho_w$ be the joint density of the current letter and counter value $w$ with respect to uniform letters and counting measure.
+Write $D=\sum_w\|\varrho_w-\mathbb E\varrho_w\|_2$, initially zero.
+The test splits each $\varrho_w$ into two disjoint parts, of combined norms at most $\sqrt2\|\varrho_w\|_2$.
 Moving each part to its new counter value and applying one walk step gives
 \[
- D_{\rm next}\le(\sqrt2/32)\sum_w\|f_w\|_2
+ D_{\rm next}\le(\sqrt2/32)\sum_w\|\varrho_w\|_2
  \le(\sqrt2/32)(1+D)\le1/20
 \]
 by induction and Section~\ref{sec04}.
-Each centered density has integral zero, so replacing every $f_w$ by its mean changes the pass probability by at most $D/2\le1/40$.
+Each centered density has integral zero, so replacing every $\varrho_w$ by its mean changes the pass probability by at most $D/2\le1/40$.
 
 A uniform outer letter supplies uniform $e,\mathbf t_0$ and an independent uniform inner walk.
-By~\eqref{eq06}, the probability of at least $J_{\rm win}$ failures is at least
+By~\eqref{eq06}, the probability of at least $w_{\max}$ failures is at least
 \[
- \frac{\mathbb E[\mbox{number of failures}]-J_{\rm win}}{P}
- \ge\frac19-\sqrt{3J_{\rm win}/P}-\frac1{40}-\frac{J_{\rm win}}P>\frac1{16}.
+ \frac{\mathbb E[\mbox{number of failures}]-w_{\max}}{P}
+ \ge\frac19-\sqrt{3w_{\max}/P}-\frac1{40}-\frac{w_{\max}}P>\frac1{16}.
 \]
 Some outer walk hits these sets in every layer.
-Indeed, from a reachable set of density $\alpha\ge1/32$, the set unreachable in one step has density $\beta$ with $\alpha\beta\le\sqrt{\alpha\beta}/32$ by the norm bound on centered indicators.
-Thus $\beta\le1/32$, leaving at least $1/32$ of the alphabet reachable in the next prescribed set, starting with the entire first set.
+Indeed, from a reachable set of density $\vartheta\ge1/32$, the set unreachable in one step has density $\vartheta'$ with $\vartheta\vartheta'\le\sqrt{\vartheta\vartheta'}/32$ by the norm bound on centered indicators.
+Thus $\vartheta'\le1/32$, leaving at least $1/32$ of the alphabet reachable in the next prescribed set, starting with the entire first set.
 The corresponding job is already in the instance.
 This job starts the first selected line no earlier than zero.
 Inductively, starting its selected line in layer $\nu$ no earlier than $(\nu-1)\Delta$ forces completion after $\nu\Delta$ and delays entry into the next layer.
@@ -946,7 +943,7 @@ By Sections~\ref{sec10} and~\ref{sec11}, satisfiable formulas give ${\rm OPT}\le
 Since $c_{\rm p}$ is a fixed rational, the threshold $P\Delta$ is rational and computable in polynomial time.
 The gap satisfies
 \[
- \frac{P\Delta}{5P^2V}=\frac{c_{\rm p}J_{\rm win}}{240}=\Omega(P)=\Omega(\log m).
+ \frac{P\Delta}{5P^2V}=\frac{c_{\rm p}w_{\max}}{240}=\Omega(P)=\Omega(\log m).
 \]
 Choose $c_0>0$ so this ratio exceeds $c_0\log m$ for large $P$.
 Suppose a deterministic polynomial-time algorithm guarantees a factor of $c_0\log m$ on the family for all sufficiently large $m$.
@@ -959,22 +956,22 @@ The returned makespan is at most $5c_0P^2V\log m<P\Delta$ for satisfiable formul
 \subsection{Upper bounds for acyclic job-shops}
 
 \paragraph{Modified rounding.}
-Let $L_r$ be the largest power of two at most $m/(r+1)$.
-In Step~1 of Section~\ref{sec02}, keep $\hat p_o=1$ for $p_{ij}\le\Delta_m$.
-For $p_{ij}>\Delta_m$, raise $\hat p_o$ to $L_r$ if it is smaller.
-Use $c_o=p_{ij}/(\Delta_m\hat p_o)$ with these new lengths and run Steps~2--4 unchanged.
+Let $\hat p_*$ be the largest power of two at most $m/(r+1)$.
+In Step~1 of Section~\ref{sec02}, keep $\hat p_o=1$ for $p_{ij}\le B/m$.
+For $p_{ij}>B/m$, raise $\hat p_o$ to $\hat p_*$ if it is smaller.
+Use $c(o)=m p_{ij}/(B\hat p_o)$ with these new lengths and run Steps~2--4 unchanged.
 
 \begin{proof}[Proof of Corollary~\ref{cor01}]
-Since $m\lambda_j\le B$, every operation with $p_{ij}>\Delta_m$ is long.
-Thus at most $r$ operations per job change nominal length, and the total increase is at most $rL_r\le m$.
+Since $m p_j^{\min}\le B$, every operation with $p_{ij}>B/m$ is long.
+Thus at most $r$ operations per job change nominal length, and the total increase is at most $r\hat p_*\le m$.
 The nominal length of each job is now at most $4m$.
-We still have $0<c_o\le1$, and each product $\hat p_o c_o$ is unchanged.
+We still have $0<c(o)\le1$, and each product $\hat p_o c(o)$ is unchanged.
 The proof of Lemma~\ref{lem01} only requires the job bound to be $O(m)$, so we again obtain an integral schedule costing $O(B)$ per nominal length.
 
 Equal processing times receive equal nominal lengths, giving at most $h$ lengths.
-All lengths other than $1$ are powers of two in $[L_r,D_m]$, and $D_m/L_r<4(r+1)$.
+All lengths other than $1$ are powers of two in $[\hat p_*,\widehat m]$, and $\widehat m/\hat p_*<4(r+1)$.
 Thus the same schedule uses $O(\log(r+2))$ lengths.
-We compute $r$ by scanning the listed routes, taking $\lambda_j=0$ whenever a route omits a machine, and find $L_r$ by doubling.
+We compute $r$ by scanning the listed routes, taking $p_j^{\min}=0$ whenever a route omits a machine, and find $\hat p_*$ by doubling.
 This preserves the running time bound.
 \end{proof}
 
@@ -1005,7 +1002,7 @@ Indeed, given a CNF formula of length $L$ (the total number of variables, clause
 The Tseitin encoding uses one fresh variable and three clauses of width at most three per gate, giving an equisatisfiable instance with $N=O(L)$.
 Such an algorithm, with $\tau$ decreased if necessary to ensure $0<\tau<1$, would solve {\sc CNF-SAT} in time $2^{O(L^{1-\tau})}=O(2^{L^{1-\tau/2}})$, contradicting SH.
 
-The quasilinear PCP theorem~\cite[Theorem~6]{DM18} gives a bounded-occurrence $3$-CNF formula with $M = O(N\log^c N)$ clauses.
+The quasilinear PCP theorem~\cite[Theorem~6]{DM18} gives a bounded-occurrence $3$-CNF formula with $M = O(N\log^{O(1)}N)$ clauses.
 In the satisfiable case all clauses can be satisfied, and in the unsatisfiable case every assignment violates at least $\gamma M$ clauses for a constant $\gamma > 0$.
 Delete tautologies, repeated literals and unused variables, taking $M$ to be the remaining clause count.
 Handle empty clauses and bounded $M$ directly.
@@ -1013,14 +1010,14 @@ Each remaining clause has one to three distinct variables.
 
 \subsection{Local answers and agreeing pairs}\label{sec26}
 
-Over $\mathbb F_2$, write each variable $v$ as $X_{v,0} + X_{v,1}$.
-For a clause $e$, let $v_j + c_j$ indicate that its $j$th literal is false.
-Expand the product below into $s \le 27$ terms, keeping zero terms, and introduce bits $P_{e,t}$ with indices modulo $s$.
+Over $\mathbb F_2$, write each variable $v$ as $x_{v,0} + x_{v,1}$.
+For a clause $e$, let $\operatorname{pos}(j)$ indicate that its $j$th literal is positive, so $v_j + \operatorname{pos}(j)$ indicates that it is false.
+Expand the product below into $s \le 27$ terms, keeping zero terms, and introduce bits $y_{e,t}$ with indices modulo $s$.
 \begin{equation}\label{eq07}
- \prod_j (X_{v_j,0} + X_{v_j,1} + c_j) = \sum_{t=0}^{s-1} f_t,
- \qquad P_{e,t+1} = P_{e,t} + f_t .
+ \prod_j (x_{v_j,0} + x_{v_j,1} + \operatorname{pos}(j)) = \sum_{t=0}^{s-1} f_t,
+ \qquad y_{e,t+1} = y_{e,t} + f_t .
 \end{equation}
-Starting with either value of $P_{e,0}$, the recurrence closes exactly when $e$ is satisfied.
+Starting with either value of $y_{e,0}$, the recurrence closes exactly when $e$ is satisfied.
 Thus in the unsatisfiable case any bit assignment violates at least $\gamma M$ recurrences.
 Each recurrence reads at most five bits, including at most one share per variable, and each bit occurs in constantly many recurrences.
 
@@ -1041,8 +1038,8 @@ A \emph{candidate} for a job specifies all these local choices for all its meeti
 \paragraph{Assigning the lists.}
 For each recurrence form a row consisting of its list followed by the lists of its bits in a fixed global order.
 There are $g^d$ possible lists.
-For each prescribed prefix of $a$ lists, $1 \le a \le 6$, we require at most $C^a M/g^{ad}$ rows with that prefix, for a sufficiently large constant $C$ independent of $d$.
-For any fixed row length, the number of rows satisfying any condition on the lists is then at most $C^6 M$ times its probability under independent uniform lists.
+For each prescribed prefix of $a$ lists, $1 \le a \le 6$, we require at most $\Lambda^a M/g^{ad}$ rows with that prefix, for a sufficiently large constant $\Lambda$ independent of $d$.
+For any fixed row length, the number of rows satisfying any condition on the lists is then at most $\Lambda^6 M$ times its probability under independent uniform lists.
 A list contains a given job with probability at most $d/g$.
 Thus each job holds $O(M/g)$ recurrences or bits, and each meeting has $O(M/g^2)$ comparisons, since each requires two specified jobs on two lists.
 The $g$ meetings of a job add at most $O(M/g)$ bits to answer for other groups.
@@ -1050,7 +1047,7 @@ The $g$ meetings of a job add at most $O(M/g)$ bits to answer for other groups.
 Assign the recurrence lists first, then the bit lists in global order.
 At each step only constantly many rows extend their prefixes.
 For each such row forbid extensions whose count has reached half its bound.
-By the preceding prefix bound, this forbids at most $2g^d/C$ lists per row, or $O(g^d/C)$ for the first list since there are $O(M)$ rows.
+By the preceding prefix bound, this forbids at most $2g^d/\Lambda$ lists per row, or $O(g^d/\Lambda)$ for the first list since there are $O(M)$ rows.
 One step adds only constantly many rows to any count, whereas $M/g^{6d} \ge \sqrt M$.
 
 We also require that distinct recurrences assigned to a job share no variable or clause, and likewise for distinct individual bits it answers, including those for other groups.
@@ -1058,7 +1055,7 @@ Only constantly many objects conflict with the object being assigned.
 For an additional participant, fixing its index and the index of the job holding the recurrence determines the job in group $j$ uniquely.
 Thus each conflict excludes only $O_{m,d}(1)$ indices, hence $O_{m,d}(g^{d-1})$ lists.
 Repeated requests for the same bit pose no conflict.
-Choose $C$ large enough first, then fix $d$.
+Choose $\Lambda$ large enough first, then fix $d$.
 For large $M$ we can always find a list by enumeration.
 
 \begin{lemma}\label{lem06}
@@ -1068,24 +1065,24 @@ If the formula is unsatisfiable, then for any choice of one candidate per job, f
 Otherwise take two such groups $i < j$, with group $i$ on the left and group $j$ on the right, and consider their copy of~\eqref{eq07}.
 Join two jobs if they agree at their meeting.
 At least $\theta g/2$ left jobs have degree at least $\theta g/2$.
-Choose one of them uniformly and let $Y$ be its neighborhood.
-For each bit take the value given by the first job on its list in $Y$, or an arbitrary value if there is none.
+Choose one such job $u$ uniformly and let $N(u)$ be its neighborhood.
+For each bit take the value given by the first job on its list in $N(u)$, or an arbitrary value if there is none.
 A row succeeds if every bit finds such a job and the recurrence list contains a common neighbor of the selected jobs.
 Their values then agree with that neighbor's satisfying tuple.
 
 With the graph fixed, count failures first for independent uniform lists.
-Given $Y$, the probability of missing some bit is at most $5(1-\theta/2)^d$.
-For fixed $Y$, conditional on all $\ell \le 5$ bit lists hitting $Y$, the selected indices are independent and uniform in $Y$, with repetitions allowed.
+Given $N(u)$, the probability of missing some bit is at most $5(1-\theta/2)^d$.
+For fixed $N(u)$, conditional on all $\ell \le 5$ bit lists hitting $N(u)$, the selected indices are independent and uniform in $N(u)$, with repetitions allowed.
 For a fixed ordered tuple of $\ell$ right jobs, let $z$ be the fraction of left jobs adjacent to all of them.
-The tuple lies in $Y$ with probability at most $2z/\theta$, and the independent recurrence list misses their common neighbors with probability $(1-z)^d$.
+The tuple lies in $N(u)$ with probability at most $2z/\theta$, and the independent recurrence list misses their common neighbors with probability $(1-z)^d$.
 Hence the probability of finding all jobs but missing a common neighbor is at most
 \[
  \sum_{\rm tuples} \frac {2z}\theta \left(\frac 2{\theta g}\right)^\ell (1-z)^d
  \le \frac {(2/\theta)^6}{d+1},
 \]
 since there are $g^\ell$ tuples and $z(1-z)^d \le 1/(d+1)$.
-Choose $d$ so that the two failure bounds sum to less than $\gamma/(5C^6)$.
-For each fixed $Y$ failure depends only on the row of lists and the fixed graph.
+Choose $d$ so that the two failure bounds sum to less than $\gamma/(5\Lambda^6)$.
+For each fixed $N(u)$ failure depends only on the row of lists and the fixed graph.
 Apply the row count bound for each $\ell = 1,\ldots,5$ and average over the chosen left job.
 The expected number of failed rows in the actual assignment is less than $\gamma M$, a contradiction.
 \end{proof}
@@ -1094,22 +1091,22 @@ The expected number of failed rows in the actual assignment is less than $\gamma
 
 Assign digit positions to variables and clauses, with all variable positions first and distinct positions for objects used by the same job.
 Each object occurs in constantly many jobs and each job uses $O(M/g)$ objects.
-Greedy coloring of the two conflict graphs separately therefore uses $p = O(M/g)$ positions in total.
-Put $B_0 = \lceil 2p/\eta\rceil$.
-Each job takes the $D = B_0^p$ vectors $y \in \{0,\ldots,B_0-1\}^p$ in lexicographic order, counting repeated candidates.
+Greedy coloring of the two conflict graphs separately therefore uses $\kappa = O(M/g)$ positions in total.
+Put $Q = \lceil 2\kappa/\eta\rceil$.
+Each job takes the $D = Q^\kappa$ vectors $\mathbf y \in \{0,\ldots,Q-1\}^\kappa$ in lexicographic order, counting repeated candidates.
 For an individual bit use the parity of its variable or clause digit.
-For a recurrence read the shares in $f_t$ and the bit $P_{e,t}$ in the same way, then compute $P_{e,t+1}$ by~\eqref{eq07}.
+For a recurrence read the shares in $f_t$ and the bit $y_{e,t}$ in the same way, then compute $y_{e,t+1}$ by~\eqref{eq07}.
 
 \paragraph{Synchronizing candidates.}
-Given a satisfying assignment $(z_v)$, let all jobs enumerate $x \in \{0,\ldots,B_0\}^p$ in lexicographic order.
+Given a satisfying assignment $\sigma$, let all jobs enumerate $\mathbf z \in \{0,\ldots,Q\}^\kappa$ in lexicographic order.
 Each job subtracts from each digit a bit depending only on earlier global digits, skipping the round if any local digit is out of range.
-Every $y$ has a unique preimage by successive inversion, and the first differing digit preserves order.
-This gives at most $D\exp(p/B_0) \le (1+\eta)D$ rounds.
+Every $\mathbf y$ has a unique preimage by successive inversion, and the first differing digit preserves order.
+This gives at most $D\exp(\kappa/Q) \le (1+\eta)D$ rounds.
 
-Globally set $X_{v,0}$ to the parity of the variable digit and $X_{v,1} = X_{v,0} + z_v$.
-A job reading the second share subtracts $z_v$ from that digit.
-Set $P_{e,0}$ to the parity of the clause digit and use~\eqref{eq07} to obtain the other bits.
-A job reading $P_{e,t}$ directly subtracts the bit $\sum_{j<t} f_j$ computed from the earlier global variable digits.
+Globally set $x_{v,0}$ to the parity of the variable digit and $x_{v,1} = x_{v,0} + \sigma(v)$.
+A job reading the second share subtracts $\sigma(v)$ from that digit.
+Set $y_{e,0}$ to the parity of the clause digit and use~\eqref{eq07} to obtain the other bits.
+A job reading $y_{e,t}$ directly subtracts the bit $\sum_{j<t} f_j$ computed from the earlier global variable digits.
 Leave all other digits unchanged.
 Each job directly reads at most one share per variable and one starting bit per clause.
 Thus all participants present in a round agree at each meeting.
@@ -1164,15 +1161,15 @@ Summing over all job pairs bounds the overlap from distinct tags by $3(mg-1)mT/R
 Equal tags require the same pass and meeting, hence distinct groups.
 Cut time at the $mgD$ candidate starts.
 Each cut splits at most one pass per job, so each job has at most $DA + mgD = 2DA$ pieces of passes.
-Fix an interval and a pass number, and let $s$ count the jobs whose span for this pass intersects the interval.
+Fix an interval and a pass number, and let $U$ be the set of jobs whose span for this pass intersects the interval.
 Each of these jobs uses a single candidate in the interval.
 Extend their choices arbitrarily to the remaining jobs.
-At most $s^2$ job pairs can contribute equal-tag overlap.
+At most $|U|^2$ job pairs can contribute equal-tag overlap.
 By Lemma~\ref{lem06}, at most $\theta g^2$ pairs agree across any two groups, giving a second bound of $m^2\theta g^2 = (\eta g)^2$.
 Two jobs from distinct groups meet only once per pass, so each pair contributes at most $V$.
 The equal-tag overlap in this interval and pass is therefore at most
 \[
- V\min\{s^2,(\eta g)^2\} \le V\eta gs.
+ V\min\{|U|^2,(\eta g)^2\} \le V\eta g|U|.
 \]
 Summing over intervals and passes counts each job at most $2DA$ times, giving at most $2DA\cdot mg\cdot V\eta g = 2\eta mT$.
 If $j$ primary operations run at a given time, then $j \le 1 + \binom j2$.
@@ -1181,7 +1178,7 @@ Integration gives a makespan of at least $(1-3\eta)mT$.
 The ratio $m(1-3\eta)/(1+2\eta)$ exceeds $m-\varepsilon$.
 Even in unary the input length is $O_m(T)$ since the total work is at most $(m+\eta)T$.
 We test at most $K^2 q!$ pairs of permutations, using at most $2^q q^2$ order comparisons per pair.
-Since $k \le q$ and $p,q = O(M/g)$, both $T$ and $K^2 q!\,2^q q^2$ are at most $2^{O((M/g)\log M)}$.
+Since $k \le q$ and $\kappa,q = O(M/g)$, both $T$ and $K^2 q!\,2^q q^2$ are at most $2^{O((M/g)\log M)}$.
 Enumerating the lists, permutations and candidates and writing all operations takes
 \[
  {\rm poly}(N) + 2^{O((M/g)\log M)} = 2^{O(N^{1-\tau})}
@@ -1193,10 +1190,10 @@ A polynomial-time $(m-\varepsilon)$-approximation would decide {\sc 3SAT} within
 \section{A \texorpdfstring{$4/3$}{4/3} lower bound for open-shops}\label{sec13}
 
 We reduce from $3$-SAT, using the not-all-equal condition as in Williamson and coauthors~\cite{WHH97}.
-For each clause $a\vee b\vee c$ require both truth values in each of the triples $(a,b,t)$ and $(\neg t,c,f)$, where $t$ is private to the clause and $f$ is common to all clauses.
-Complementing all variables preserves the condition, so take $f$ false.
-If $c$ is false, the second triple forces $t$ false and the first requires $a\vee b$.
-If $c$ is true, we can choose $t$ opposite to $a$.
+For each clause $\alpha\vee \beta\vee \gamma$ require both truth values in each of the triples $(\alpha,\beta,y)$ and $(\neg y,\gamma,z)$, where $y$ is private to the clause and $z$ is common to all clauses.
+Complementing all variables preserves the condition, so take $z$ false.
+If $\gamma$ is false, the second triple forces $y$ false and the first requires $\alpha\vee \beta$.
+If $\gamma$ is true, we can choose $y$ opposite to $\alpha$.
 Thus it suffices to enforce these triples, called clauses below.
 Assume at least one clause and no unused variables.
 
@@ -1231,7 +1228,7 @@ The path edge at an early leaf blocks one of $0,3$, and at a late leaf one of $3
 \end{proof}
 
 \begin{lemma}\label{lem08}
-For a variable $x$ with $k_x$ occurrences we can construct two sets $S_x,S_{\neg x}$ of $2k_x$ leaves each on side $J$ using $O(k_x)$ vertices.
+For a variable $x$ with $k_x$ occurrences we can construct two sets $L(x),L(\neg x)$ of $2k_x$ leaves each on side $J$ using $O(k_x)$ vertices.
 In seven slots one set is entirely early and the other entirely late.
 Either choice is possible in six slots, leaving slots $3,5$ free at each early leaf in the sets and slots $0,2$ at each late one.
 \end{lemma}
@@ -1243,7 +1240,7 @@ Thus the two end leaves lie on $J$ and have opposite types.
 Number the links from $1$.
 The $4k_x$ even links have the type of the first entry and the $4k_x$ odd links that of the last exit.
 
-Build $S_x$ from the first entry using even links and $S_{\neg x}$ from the last exit using odd links.
+Build $L(x)$ from the first entry using even links and $L(\neg x)$ from the last exit using odd links.
 From each end repeat the following step $2k_x$ times.
 Place the current leaf in the set for that end.
 Take two unused links of the designated parity and join their $J$-endpoints and the current leaf by unit edges to the $M$-end of a fresh three-edge path.
@@ -1258,8 +1255,8 @@ Each link loses just one extreme slot at one end, leaving two consecutive slots.
 Time reversal exchanges the two sets' types.
 \end{proof}
 
-Set $x$ true if $S_x$ is early.
-For each occurrence of a literal $\lambda$ take a fresh $u\in S_\lambda$ and two fresh $v,w\in S_{\neg\lambda}$, identifying $\neg\neg x$ with $x$.
+Set $x$ true if $L(x)$ is early.
+For each occurrence of a literal $\alpha$ take a fresh $u\in L(\alpha)$ and two fresh $v,w\in L(\neg\alpha)$, identifying $\neg\neg x$ with $x$.
 Each occurrence uses at most two leaves from either set.
 Create three stars with entries $a_i$ and exits $b_i$ as in Figure~\ref{fig01}.
 Join $b_0$ to $a_1$ by a unit edge and $b_1$ to $a_2$ by a length-$2$ edge.
@@ -1303,7 +1300,7 @@ Numbers give start times in a six-slot schedule.}\label{fig01}
 \end{figure}
 
 \begin{lemma}\label{lem09}
-In seven slots $a_0$ is early exactly when $\lambda$ is true.
+In seven slots $a_0$ is early exactly when $\alpha$ is true.
 In six slots we can leave $[4,6)$ free at $a_0$ for a true literal and $[0,2)$ for a false one.
 \end{lemma}
 \begin{proof}
@@ -1314,10 +1311,10 @@ Now $v$ and $w$ must each use slot $0$ on a mixed edge, reaching different exits
 Both exits' star edges must then occupy $[1,4)$, forcing both entries' star edges into $[4,7)$.
 But $u$ must use slot $6$ at one of these entries, a contradiction.
 
-If $\lambda$ is true, schedule the two matchings from $v,w$ in slots $0,2$ and the edges $ua_0,ua_2$ in slots $3,5$, respectively.
+If $\alpha$ is true, schedule the two matchings from $v,w$ in slots $0,2$ and the edges $ua_0,ua_2$ in slots $3,5$, respectively.
 Start $b_0a_1$ at $1$ and $b_1a_2$ at $3$.
 The star edges at $a_0,b_1,a_2$ start at $0$, the others at $3$.
-If $\lambda$ is false, reflect this schedule about time $3$.
+If $\alpha$ is false, reflect this schedule about time $3$.
 These schedules use only the free slots guaranteed by Lemma~\ref{lem08} at the three shared leaves.
 \end{proof}
 
@@ -1590,9 +1587,9 @@ Tae-Sun Yu and Michael Pinedo.
 
 \section{Proof of Lemma~\texorpdfstring{\ref*{lem03}}{\getrefnumber{lem03}} (Increasing Paths)}\label{sec14}
 
-Fix a level and a table $\mcA$ that reads the paths of at least $7/8$ of the seeds.
+Fix a level and a table $W$ that reads the paths of at least $7/8$ of the seeds.
 The generator reuses bits across subtrees (Appendix~\ref{sec15}).
-We transfer readability to a reference traversal with $\Omega(s)$ expected finite reads (Appendix~\ref{sec17}), forcing $\Omega(J_0s)$ pairs in $\mcA$ (Appendix~\ref{sec19}).
+We transfer readability to a reference traversal with $\Omega(s)$ expected finite reads (Appendix~\ref{sec17}), forcing $\Omega(J_0s)$ pairs in $W$ (Appendix~\ref{sec19}).
 Table~\ref{tab03} lists the notation.
 
 \begin{table}[!htbp]
@@ -1606,20 +1603,20 @@ Notation & Meaning & Section \\
 \midrule
 $s,\,S,\,s_v$ & Path length, root budget and budget at node $v$ & \ref{sec15} \\
 $k$ & Target zero count for the root prefix (empty for $k=0$) & \ref{sec15} \\
-$\mcA,\,T$ & Slot table and number of slots after padding & \ref{sec15} \\
-$\mathsf R_v,\,n$ & Subtree count in the reference law and input bound for a block & \ref{sec15} \\
+$W,\,T$ & Slot table and number of slots after padding & \ref{sec15} \\
+$\mathsf N_v,\,b$ & Subtree count in the reference law and input bound for a block & \ref{sec15} \\
 $\mu_v=2^{-|v|}$ & Probability that a uniform position has prefix $v$ & \ref{sec15} \\
 \midrule
-$Q_v,\,P_v$ & Subtree laws before and after the local tilt at $v$ & \ref{sec17} \\
+$\mathsf Q_v,\,\mathsf P_v$ & Subtree laws before and after the local tilt at $v$ & \ref{sec17} \\
 $\pi_v^0,\,\pi_v$ & Probabilities of a raw visit and a retained visit to $v$ & \ref{sec17} \\
-$T_v,\,w_v$ & Law given retention and entry time, and weight $\pi_v s_v/S$ & \ref{sec17} \\
+$\mathsf T_v,\,w(v)$ & Law given retention and entry time, and weight $\pi_v s_v/S$ & \ref{sec17} \\
 $E_v,\,R_v,\,Z_v$ & Scaled entry and exit probabilities and expected read counts & \ref{sec17} \\
 $u_v(t)$ & Probability that a retained visit spans $t$, divided by $\mu_v$ & \ref{sec17} \\
-$S\zeta_k$ & Expected finite retained read count for good $k$ & \ref{sec17} \\
+$S\varpi_k$ & Expected finite retained read count for good $k$ & \ref{sec17} \\
 $\tau_v^-,\,\tau_v,\,\tau_v^+$ & Fine, intermediate and coarse time block lengths & \ref{sec17} \\
 \midrule
 $F_k,\,U$ & Finite read law and uniform law on the extended table & \ref{sec19} \\
-$D_k$ & Relative entropy $D(F_k\Vert U)$ for good $k$ & \ref{sec19} \\
+$\mathsf D_k$ & Relative entropy $D(F_k\Vert U)$ for good $k$ & \ref{sec19} \\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -1627,10 +1624,10 @@ $D_k$ & Relative entropy $D(F_k\Vert U)$ for good $k$ & \ref{sec19} \\
 \subsection{Constructing the paths}\label{sec15}
 
 Fix $s=4^a$, $a\in[P]$, and set $\beta=2^{-25}$, $\rho=(1+2\beta)^{-1}$.
-Choose the largest integer $L_0$ with $S=\rho^{-L_0}\le s/4$, so $S>s/6$.
-Order the $J_0=2^{d_*}$ binary strings of length $d_*=C_{\rm tree}P$ lexicographically.
-Since $L_0=O(P)$, a binomial tail bound gives a common integer $C_{\rm tree}$ with
-$J_0\ge4^P$ and $\Pr\{{\rm Bin}(d_*,1/2)<P+L_0\}\le2^{-10P}$.
+Choose the largest integer $z_*$ with $S=\rho^{-z_*}\le s/4$, so $S>s/6$.
+Order the $J_0=2^{d_*}$ binary strings of length $d_*$ lexicographically.
+Since $z_*=O(P)$, a binomial tail bound lets us choose $d_*$ as a fixed integer multiple of $P$, common to all levels, so that
+$J_0\ge4^P$ and $\Pr\{{\rm Bin}(d_*,1/2)<P+z_*\}\le2^{-10P}$.
 
 \paragraph{The raw traversal.}
 Choose $k$ uniformly in $\{0,\ldots,K-1\}$, where $K$ is the largest power of two at most $P$.
@@ -1644,153 +1641,153 @@ At each remaining node independently visit $v0$ alone, $v1$ alone or both in ord
 Set $s_{v0}=\rho s_v$ and $s_{v1}=s_v$.
 Each child is last with probability $1/2$ and contributes expected budget $s_v/2$, since their visit probabilities are $1/(2\rho),1/2$.
 For fixed $k$ both the roots and the terminals partition the positions into prefixes of weights $\mu_v=2^{-|v|}$.
-Truncations have total weight at most $2^{-10P}$ since they require fewer than $k+L_0$ zeros.
+Truncations have total weight at most $2^{-10P}$ since they require fewer than $k+z_*$ zeros.
 The raw visit probability $\pi_v^0$ equals $\mu_v$ at roots, so $\pi_v^0s_v=S\mu_v$ throughout by induction.
 
-To analyze a path, prepend one blank slot to $\mcA$ and pad with blanks to the least power of two $T\ge1+sP$, so $T\le2sP$.
+To analyze a path, prepend one blank slot to $W$ and pad with blanks to the least power of two $T\ge1+sP$, so $T\le2sP$.
 Read each position in the first available slot strictly after the current time, with failure absorbing at $\infty$.
 Exit time is nondecreasing in entry time.
 Starting at time $1$, greedy reads are no later than any feasible ones, so finite exit characterizes readability.
 
 \paragraph{A common stream for all lengths.}
 Give ordinary terminals label one and truncations independent geometric labels of mean $s_v$ on the positive integers.
-Let $\mathsf R_v$ denote the label at $v$, summing the visited children's labels at internal nodes.
+Let $\mathsf N_v$ denote the label at $v$, summing the visited children's labels at internal nodes.
 Group levels from the root into blocks of height $g=\lfloor c\log_2 P\rfloor$, $c=10^{-5}$.
-From a nonterminal block root $A$ stop after $g$ levels or at earlier terminals.
+From a nonterminal block root $v_*$ stop after $g$ levels or at earlier terminals.
 Call the at most $2^g$ endpoints candidates, with nonterminal ones starting new blocks.
 
-Put $p_v=1/s_v$.
-Write each visited candidate $D$ consecutively $\mathsf R_D$ times.
+Put $\lambda_v=1/s_v$.
+Write each visited candidate $v'$ consecutively $\mathsf N_{v'}$ times.
 Equivalently, choose the first address by turning left with probability $1/2+\beta$ and right otherwise at each step.
-After each write draw a fresh uniform $U\in[0,1)$.
-Stop for $U<p_A$ and restart at $v1$ by the first-address rule for $U\in[p_v,p_{v0})$ at a left turn on the path to $D$.
-Otherwise repeat $D$.
-Right turns preserve $p_v$, so the left-turn intervals partition $[p_A,p_D)$.
+After each write draw a fresh uniform $\mathsf U\in[0,1)$.
+Stop for $\mathsf U<\lambda_{v_*}$ and restart at $v1$ by the first-address rule for $\mathsf U\in[\lambda_v,\lambda_{v0})$ at a left turn on the path to $v'$.
+Otherwise repeat $v'$.
+Right turns preserve $\lambda_v$, so the left-turn intervals partition $[\lambda_{v_*},\lambda_{v'})$.
 
-To verify the equivalence, run from $v$ until the first $U<p_v$.
+To verify the equivalence, run from $v$ until the first $\mathsf U<\lambda_v$.
 At a terminal this gives its prescribed geometric count.
-After a left turn the last draw below $v0$ is uniform on $[0,p_{v0})$ independently of the output there.
-It ends the visit to $v$ with probability $p_v/p_{v0}=\rho$ and otherwise starts a fresh right traversal.
+After a left turn the last draw below $v0$ is uniform on $[0,\lambda_{v0})$ independently of the output there.
+It ends the visit to $v$ with probability $\lambda_v/\lambda_{v0}=\rho$ and otherwise starts a fresh right traversal.
 Thus left alone and both have probabilities $(1/2+\beta)\rho=1/2$ and $(1/2+\beta)(1-\rho)=\beta$.
-Induction from the terminals gives the raw joint law and $\mathsf R_v\sim{\rm Geo}(p_v)$.
-Given $\mathsf R_A=r$, the first $r-1$ draws are independent uniform on $[p_A,1)$ and the stopping draw does not affect the addresses.
-Thus all conditional sequences are prefixes of one stream using draws on $[p_A,1)$.
+Induction from the terminals gives the raw joint law and $\mathsf N_v\sim{\rm Geo}(\lambda_v)$.
+Given $\mathsf N_{v_*}=b'$, the first $b'-1$ draws are independent uniform on $[\lambda_{v_*},1)$ and the stopping draw does not affect the addresses.
+Thus all conditional sequences are prefixes of one stream using draws on $[\lambda_{v_*},1)$.
 
 \paragraph{Passing upper bounds.}
 Start the generator with the integer $s/2$.
-At each nonterminal block root $A$ cap its input at $\lfloor P^cs_A\rfloor$ and denote the resulting bound by $n$.
-Use $n$ addresses of the stream.
+At each nonterminal block root $v_*$ cap its input at $\lfloor P^cs_{v_*}\rfloor$ and denote the resulting bound by $b$.
+Use $b$ addresses of the stream.
 For each run call its candidate once with an upper bound on the run length.
 Ordinary terminals output one uniform extension and truncations output nothing.
 
 Record a change after write $j$ by its new address and the index of the cell containing $j$.
-Divide $1,\ldots,n-1$ as evenly as possible into $\min(n-1,P^{300})$ consecutive cells, using none for $n=1$.
+Divide $1,\ldots,b-1$ as evenly as possible into $\min(b-1,P^{300})$ consecutive cells, using none for $b=1$.
 Keep changes in order even within a cell.
-Bound each run by the last index in its ending cell minus the first in its starting cell, using singleton cells at $0,n$ for the outer boundaries.
-The bounds sum to at most $n+2^g n/P^{300}$, since each change adds its cell's diameter and addresses strictly increase at changes.
+Bound each run by the last index in its ending cell minus the first in its starting cell, using singleton cells at $0,b$ for the outer boundaries.
+The bounds sum to at most $b+2^g b/P^{300}$, since each change adds its cell's diameter and addresses strictly increase at changes.
 
 Fix an entry time and finite threshold $t$.
-Let $p$ be the probability of exit after $t$ with these bounds, all changes in the exact $n$-address stream and independent uniform child seeds.
-Sharing one seed and using $O(\log P)$ fresh bits per block gives a tail $q$ for which we prove
+Let $\psi$ be the probability of exit after $t$ with these bounds, all changes in the exact $b$-address stream and independent uniform child seeds.
+Sharing one seed and using $O(\log P)$ fresh bits per block gives a tail $\widehat\psi$ for which we prove
 \begin{equation}\label{eq13}
- q\ge p-P^{-0.995}\min(p,1-p)-P^{-130}.
+ \widehat\psi\ge \psi-P^{-0.995}\min(\psi,1-\psi)-P^{-130}.
 \end{equation}
 
 \paragraph{One sampling table.}
-Split the $n-1$ steps as evenly as possible among $W=\lceil P^{3c}\rceil$ segments.
-Record the changes in each segment together with $13L_{\rm walk}$ independent fair bits per completed run, including the final run in segment $W$, where $L_{\rm walk}=60\lceil\log_2 P\rceil$.
+Split the $b-1$ steps as evenly as possible among $\Pi=\lceil P^{3c}\rceil$ segments.
+Record the changes in each segment together with $13\ell$ independent fair bits per completed run, including the final run in segment $\Pi$, where $\ell=60\lceil\log_2 P\rceil$.
 For each run follow these ports from a common uniform seed $y$ in the graph of Section~\ref{sec04}.
 Fix $|y|$ at each block depth to cover all child calls.
 Use the endpoint as child seed, ignoring surplus bits.
 
 Given the starting address, one $O(\log P)$-bit word samples a segment record within total variation $P^{-210}$.
 Indeed, records with at most $300/c$ changes number $P^{O(1)}$.
-If $n<W$ each segment has at most one step.
-Otherwise a change requires $U<\max_D p_D\le P^cp_A$ and $p_A\le P^c/n\le1/2$.
-Among at most $2n/W$ independent draws on $[p_A,1)$ the expected number of such draws is at most $4P^{2c}/W$.
+If $b<\Pi$ each segment has at most one step.
+Otherwise a change requires $\mathsf U<\max_{v'} \lambda_{v'}\le P^c\lambda_{v_*}$ and $\lambda_{v_*}\le P^c/b\le1/2$.
+Among at most $2b/\Pi$ independent draws on $[\lambda_{v_*},1)$ the expected number of such draws is at most $4P^{2c}/\Pi$.
 The binomial tail thus gives the remaining records total probability below $P^{-250}$.
 Round record probabilities down to dyadic multiples using sufficiently many bits, assigning the remainder to one record of positive probability.
 
 The initial address or the last destination determines the next transition.
-Sum weights of identical partial records after each step and append ports for the final run in segment $W$.
+Sum weights of identical partial records after each step and append ports for the final run in segment $\Pi$.
 Strictly increasing addresses give at most $2^g$ changes, hence $P^{O(2^g)}=2^{O(P)}$ records.
-Step probabilities have a common denominator of $O(P)$ bits by the powers of $\rho$, the conditioning $U\ge p_A$ and the fair bits.
-Its $n$th power suffices for the whole calculation, giving time $2^{O(P)}$.
+Step probabilities have a common denominator of $O(P)$ bits by the powers of $\rho$, the conditioning $\mathsf U\ge \lambda_{v_*}$ and the fair bits.
+Its $b$th power suffices for the whole calculation, giving time $2^{O(P)}$.
 
 Split each segment's bits into $g$-bit letters, padding as needed.
-This gives $W$ rows and constantly many columns over $Q=2^g$ letters.
+This gives $\Pi$ rows and constantly many columns over $Q=2^g$ letters.
 Draw each column independently as a uniform row of the table below.
 With the column indices and at most $25g$ bits for the first address, each block adds $O(\log P)$ bits to the shared seed.
 With at most $1+d_*/g$ blocks per chain, $O(P)$ bits suffice even including $k$, root prefix, terminal suffix and padding across levels.
 
-Use $M=2^{13L_{\rm walk}}\ge P^{780}$ rows of $gW$ bits.
-A uniform row must match independent uniform letters within $\epsilon=P^{-300}$ in acceptance probability for every layered branching program of width at most $D_*=\lceil P^{0.998}\rceil$ reading one letter per layer.
-Counting transitions, initial states and accepting sets gives $N_*$ tests with $\log_2N_*=O(WQD_*\log D_*)=O(P)$.
-For independent uniform rows, Hoeffding's inequality bounds expected violations by $2N_*\exp(-2M\epsilon^2)<1$.
-Try all $2^{gW}$ choices per row to keep conditional expectation nonincreasing, ending with zero violations.
+Use $M=2^{13\ell}\ge P^{780}$ rows of $g\Pi$ bits.
+A uniform row must match independent uniform letters within $\epsilon=P^{-300}$ in acceptance probability for every layered branching program of width at most $\lceil P^{0.998}\rceil$ reading one letter per layer.
+Let $\mathcal C$ be the family of sets of rows accepted by these tests, indexed by the tests. Counting transitions, initial states and accepting sets gives $\log_2|\mathcal C|=O(\Pi QP^{0.998}\log P)=O(P)$.
+For independent uniform rows, Hoeffding's inequality bounds expected violations by $2|\mathcal C|\exp(-2M\epsilon^2)<1$.
+Try all $2^{g\Pi}$ choices per row to keep conditional expectation nonincreasing, ending with zero violations.
 Enumerate inputs to compute each test's acceptance probability.
-The acceptance count among $j$ remaining rows is binomial, giving violation probabilities with common denominator $2^{gWj}$ of polynomial bit length.
-Since $gW=O(P)$ and $M$ is polynomial, the table and graphs on $2^{O(P)}$ seeds are constructible from $P$ alone in $2^{O(P)}$ time.
+The acceptance count among $j$ remaining rows is binomial, giving violation probabilities with common denominator $2^{g\Pi j}$ of polynomial bit length.
+Since $g\Pi=O(P)$ and $M$ is polynomial, the table and graphs on $2^{O(P)}$ seeds are constructible from $P$ alone in $2^{O(P)}$ time.
 
 To prove~\eqref{eq13}, first use independent uniform letters.
-Rounding costs at most $WP^{-210}$, so take exact records and condition on the address stream.
+Rounding costs at most $\Pi P^{-210}$, so take exact records and condition on the address stream.
 Replace independent child seeds by walk endpoints from right to left.
 Fix seeds to the left and ports to the right, fixing the current entry but leaving $y$ uniform.
-Sort the $N_y=2^{|y|}$ padded seeds by current exit, breaking ties lexicographically.
+Sort the $2^{|y|}$ padded seeds by current exit, breaking ties lexicographically.
 For each $y$ the suffix is fixed and monotone in time.
 Thus final exit by $t$ selects a prefix in this fixed order, of possibly $y$-dependent length.
 
-For a dyadic interval $I$ of seeds in this order, the $L_2(y)$ discrepancy between its hit probability and uniform mass is at most $32^{-L_{\rm walk}}\sqrt{|I|/N_y}$.
-At each scale even the expected maximum absolute discrepancy is at most $32^{-L_{\rm walk}}$, by summing squares over the partition.
+For a dyadic interval $I$ of seeds in this order, the $L_2(y)$ discrepancy between its hit probability and uniform mass is at most $32^{-\ell}\sqrt{|I|/2^{|y|}}$.
+At each scale even the expected maximum absolute discrepancy is at most $32^{-\ell}$, by summing squares over the partition.
 Any prefix uses at most one interval per scale, so the total error over all calls is at most $2^g(1+|y|)\epsilon$.
 
 \paragraph{Replacing columns.}
-Fix $n$, the first address, $y$ and all but one column.
+Fix $b$, the first address, $y$ and all but one column.
 Scan this column storing the last segment with a change by its index, starting address and letter.
 Replaying that segment recovers the current address and the cell where its run began, using the initial address and zero until the first change.
-Thus there are $O(W2^gQ)=O(P^{5c})$ control states apart from time, and transitions are monotone in time.
+Thus there are $O(\Pi2^gQ)=O(P^{5c})$ control states apart from time, and transitions are monotone in time.
 
-For each layer and control state let $v$ be the unrounded tail from the current time under independent uniform remaining letters.
-Put $\gamma=P^{-0.9975}/W$.
+For each layer and control state let $\psi_{\rm rem}$ be the unrounded tail from the current time under independent uniform remaining letters.
+Put $\gamma=P^{-0.9975}/\Pi$.
 After each step round down to the earliest time with the same two indices
 \[
- \lfloor\log_{1+\gamma}(v+\epsilon)\rfloor,\qquad
- \lfloor\log_{1+\gamma}(1-v+\epsilon)\rfloor .
+ \lfloor\log_{1+\gamma}(\psi_{\rm rem}+\epsilon)\rfloor,\qquad
+ \lfloor\log_{1+\gamma}(1-\psi_{\rm rem}+\epsilon)\rfloor .
 \]
-By monotonicity the indices run in opposite directions, giving width $O(P^{5c}\gamma^{-1}\ln P)\le D_*$.
+By monotonicity the indices run in opposite directions, giving width $O(P^{5c}\gamma^{-1}\ln P)\le \lceil P^{0.998}\rceil$.
 Time only decreases under rounding, and the indices separate the terminal values zero and one.
 Thus the rounded indicator never exceeds the true one.
 
-Under uniform letters each step preserves the expectation of $v$ before rounding.
+Under uniform letters each step preserves the expectation of $\psi_{\rm rem}$ before rounding.
 Rounding changes both displayed arguments by factors in $[(1+\gamma)^{-1},1+\gamma]$.
-Hence if a column replacement changes the tail from $p_0$ to $p_1$, the table guarantee gives
+Hence if a column replacement changes the tail from $\psi_0$ to $\psi_1$, the table guarantee gives
 \[
- p_1+\epsilon\ge (1+\gamma)^{-W}(p_0+\epsilon)-\epsilon,\qquad
- 1-p_1+\epsilon\le (1+\gamma)^W(1-p_0+\epsilon)+\epsilon .
+ \psi_1+\epsilon\ge (1+\gamma)^{-\Pi}(\psi_0+\epsilon)-\epsilon,\qquad
+ 1-\psi_1+\epsilon\le (1+\gamma)^\Pi(1-\psi_0+\epsilon)+\epsilon .
 \]
 Both bounds survive averaging over all fixed choices.
-Composing over constantly many columns gives relative loss $O(W\gamma)$ on the smaller tail and additive error $O(\epsilon)$, proving~\eqref{eq13} with the earlier errors.
+Composing over constantly many columns gives relative loss $O(\Pi\gamma)$ on the smaller tail and additive error $O(\epsilon)$, proving~\eqref{eq13} with the earlier errors.
 
 Candidates occur in increasing order.
 Since each block passes on at most $1+P^{-90}$ times its input in total, the output is strictly increasing with length at most $(1+P^{-90})^{d_*}s/2\le s$.
 Pad to $s$ with the smallest unused positions and sort.
-There are at most $2^{O(P)}$ nodes, each visited at most once per seed, so construction over all levels and seeds takes $2^{O(P)}$ time independently of $\mcA$.
+There are at most $2^{O(P)}$ nodes, each visited at most once per seed, so construction over all levels and seeds takes $2^{O(P)}$ time independently of $W$.
 
 \subsection{Comparing the reference traversal with the generated paths}\label{sec17}
 
 At each nonterminal block root we favor early exits to offset the relative error in~\eqref{eq13} and reset a small fraction of exits to offset the additive error.
 
-For each entry time construct the reference law $P_v$ bottom up, starting with its untilted law $Q_v$.
+For each entry time construct the reference law $\mathsf P_v$ bottom up, starting with its untilted law $\mathsf Q_v$.
 Ordinary terminals read a uniform extension with label one.
 Truncations draw their geometric label without advancing time.
-Internal nodes branch as before, run the selected children in order under $P_i$, and sum their labels, passing the left exit to the right on double visits.
+Internal nodes branch as before, run the selected children in order under $\mathsf P_i$, and sum their labels, passing the left exit to the right on double visits.
 
-Tilt $Q_A$ only at nonterminal block roots, taking $P_v=Q_v$ elsewhere.
+Tilt $\mathsf Q_{v_*}$ only at nonterminal block roots, taking $\mathsf P_v=\mathsf Q_v$ elsewhere.
 Given entry and label, split the mass equally in exit order with random tie breaking.
-To obtain $P_A$, multiply the two halves by $1+\eta$ and $1-\eta$, respectively, with $\eta=P^{-0.99}$, preserving the label law.
-Mark the latest $P^{-120}$ of the tilted mass, or all of it if the label exceeds $P^c s_A$.
+To obtain $\mathsf P_{v_*}$, multiply the two halves by $1+\eta$ and $1-\eta$, respectively, with $\eta=P^{-0.99}$, preserving the label law.
+Mark the latest $P^{-120}$ of the tilted mass, or all of it if the label exceeds $P^c s_{v_*}$.
 Reset marked exits to entry.
-Both laws record the full history and both exits with the same tie breaking, marks and resets, so $1-\eta\le dP_v/dQ_v\le1+\eta$.
+Both laws record the full history and both exits with the same tie breaking, marks and resets, so $1-\eta\le d\mathsf P_v/d\mathsf Q_v\le1+\eta$.
 
 Call $k$ good if the padded path is readable with conditional probability at least $3/4$.
 
@@ -1801,121 +1798,121 @@ For each good $k$, the reference traversal from the random root at time one has 
 
 \begin{proof}
 We prove two assertions by induction on blocks for every entry time.
-The reference label at $v$ has law ${\rm Geo}(p_v)$, and given label $r$ the reference exit is stochastically no later than the unpadded generator exit for \emph{every} integer input at least $r$.
+The reference label at $v$ has law ${\rm Geo}(\lambda_v)$, and given label $b'$ the reference exit is stochastically no later than the unpadded generator exit for \emph{every} integer input at least $b'$.
 Both assertions hold at terminals.
 
-Under $Q_A$ factor out the candidate label probabilities, independent of entry by induction.
+Under $\mathsf Q_{v_*}$ factor out the candidate label probabilities, independent of entry by induction.
 The conditional history laws integrate to one from right to left since preceding histories fix each entry.
 Thus the addresses and labels have the raw law, and tilting preserves the root label distribution.
 
-If $r>P^cs_A$, the reference exit resets to entry.
-Otherwise $r\le n$ even after capping.
-Given $r$, use the first $r$ writes of the same $n$-address stream as in~\eqref{eq13}.
+If $b'>P^cs_{v_*}$, the reference exit resets to entry.
+Otherwise $b'\le b$ even after capping.
+Given $b'$, use the first $b'$ writes of the same $b$-address stream as in~\eqref{eq13}.
 Each candidate's prefix run length is its label, covered by its input bound even if the last run continues beyond the prefix.
 Append the calls for later addresses, which can only delay exit.
 Then replace the common calls from right to left by independent generator calls.
 Given the stream, earlier histories fix the current entry and the generated suffix is monotone in time.
-Induction therefore gives pre-reset tail $p'\le p$ under $Q_A$.
+Induction therefore gives pre-reset tail $\psi'\le \psi$ under $\mathsf Q_{v_*}$.
 The tilt changes this tail to
 \[
- p'-\eta\min(p',1-p')\le p-\eta\min(p,1-p)\le q+P^{-130}.
+ \psi'-\eta\min(\psi',1-\psi')\le \psi-\eta\min(\psi,1-\psi)\le \widehat\psi+P^{-130}.
 \]
-For $t$ at or after entry, resetting subtracts $P^{-120}$ and takes the positive part, leaving at most $q$.
+For $t$ at or after entry, resetting subtracts $P^{-120}$ and takes the positive part, leaving at most $\widehat\psi$.
 For earlier thresholds both tails are one.
 
 The overall failure probability is at most $1/8$, so at least $K/2\ge P/4$ choices of $k$ are good.
 For each, the unpadded path is readable with probability at least $3/4$ since padding preserves it as a subsequence.
-At the root $\Pr(\mathsf R_v>s/2)\le e^{-s/(2S)}\le e^{-2}$.
+At the root $\Pr(\mathsf N_v>s/2)\le e^{-s/(2S)}\le e^{-2}$.
 The comparison at $t=T$ now gives finite exit probability at least $3/4-e^{-2}>1/2$.
 \end{proof}
 
 \paragraph{Retained visits.}
 A reset cancels the reads below the marked node.
 Retain visits with no marked strict ancestor and fix $k$.
-For each node $v$ and entry time, possibly infinite, let $T_v$ denote the conditional history law given this retained visit and $w$ its probability times $s_v/S$.
-Take $T_v=P_v$ at zero mass. Summing $w$ over entries gives $w_v=\pi_v s_v/S$, where $\pi_v$ is the retained visit probability.
-Write $Y_v=\mathsf R_v/s_v$, $L=\lceil P^{1/50}\rceil$ and $\chi=(1+\rho)/2<1$.
-Put $D_v=\sum_{\rm entries}w D(T_v\Vert Q_v)$ using natural logarithms.
+For each node $v$ and entry time, possibly infinite, let $\mathsf T_v$ denote the conditional history law given this retained visit and $w$ its probability times $s_v/S$.
+Take $\mathsf T_v=\mathsf P_v$ at zero mass. Summing $w$ over entries gives $w(v)=\pi_v s_v/S$, where $\pi_v$ is the retained visit probability.
+Write $Y_v=\mathsf N_v/s_v$, $f=\lceil P^{1/50}\rceil$ and $\chi=(1+\rho)/2<1$.
+Put $D_v=\sum_{\rm entries}w D(\mathsf T_v\Vert \mathsf Q_v)$ using natural logarithms.
 At depth $j$ below a root,
 \begin{equation}\label{eq14}
- D_v+\sum_{\rm entries} w\,\mathbb E_{T_v}(1+Y_v)^2\le 6 C_j\mu_v,\qquad C_j=e^{(j+1)\eta}.
+ D_v+\sum_{\rm entries} w\,\mathbb E_{\mathsf T_v}(1+Y_v)^2\le 6 e^{(j+1)\eta}\mu_v.
 \end{equation}
-Dropping retention constraints and undoing the tilts on this branch gives $w T_v\le C_j a Q_v$ at each entry, where $\sum a=\pi_v^0s_v/S=\mu_v$.
+Dropping retention constraints and undoing the tilts on this branch gives $w \mathsf T_v\le e^{(j+1)\eta} w^0 \mathsf Q_v$ at each entry, where $\sum w^0=\pi_v^0s_v/S=\mu_v$.
 Indeed, later histories integrate to one.
-Use $w\ln(C_j a/w)\le C_j a$ and the geometric second moment.
+Use $w\ln(e^{(j+1)\eta} w^0/w)\le e^{(j+1)\eta} w^0$ and the geometric second moment.
 
 \begin{claim}[Mass of finite reads]\label{clm02}
-For good $k$, the expected number of retained reads at finite times is $S\zeta_k$ with $1/50\le\zeta_k\le1$.
+For good $k$, the expected number of retained reads at finite times is $S\varpi_k$ with $1/50\le\varpi_k\le1$.
 \end{claim}
 
 \begin{proof}
-At every entry the $Q_v$ mark probability is at most $(P^{-120}+e^{1-P^c})/(1-\eta)\le P^{-100}$.
+At every entry the $\mathsf Q_v$ mark probability is at most $(P^{-120}+e^{1-P^c})/(1-\eta)\le P^{-100}$.
 We first show
 \begin{equation}\label{eq15}
- \mathcal K=\sum_v D_v=O(P^{-0.94}),\qquad \mathcal W=\sum_v w_v=O(P).
+ D_{\rm tot}=\sum_v D_v=O(P^{-0.94}),\qquad w_{\rm tot}=\sum_v w(v)=O(P).
 \end{equation}
 At an internal node $v$, project a history to a single symbol if marked, and otherwise to its branch and selected child histories.
-The projected $Q_v$ is dominated by the raw branch law running children under $P_i$ in order, plus mass $P^{-100}$ on the symbol.
-After normalization the divergence from the projected $T_v$ to this law is at most $D(T_v\Vert Q_v)+P^{-100}$ by data processing.
-Apply the chain rule in visit order. Before each child its entry is fixed, so the comparison law there is $P_i$.
+The projected $\mathsf Q_v$ is dominated by the raw branch law running children under $\mathsf P_i$ in order, plus mass $P^{-100}$ on the symbol.
+After normalization the divergence from the projected $\mathsf T_v$ to this law is at most $D(\mathsf T_v\Vert \mathsf Q_v)+P^{-100}$ by data processing.
+Apply the chain rule in visit order. Before each child its entry is fixed, so the comparison law there is $\mathsf P_i$.
 Pooling by child and entry using convexity gives, with children indexed by their last bit,
 \[
- \sum_{i=0,1}(s_v/s_i)\sum_{\rm entries} w D(T_i\Vert P_i)\le D_v+P^{-100}w_v.
+ \sum_{i=0,1}(s_v/s_i)\sum_{\rm entries} w D(\mathsf T_i\Vert \mathsf P_i)\le D_v+P^{-100}w(v).
 \]
 Indeed, a child is retained precisely when selected by a retained, unmarked parent.
 At each such entry, Pinsker and $\ln x\le x-1$ give
-$\mathbb E_{T_i}\ln(dP_i/dQ_i)\le\eta\sqrt{2D(T_i\Vert Q_i)}$.
+$\mathbb E_{\mathsf T_i}\ln(d\mathsf P_i/d\mathsf Q_i)\le\eta\sqrt{2D(\mathsf T_i\Vert \mathsf Q_i)}$.
 Put $z=\sum_i(s_v/s_i)D_i=D_0/\rho+D_1$. Then
 \[
- z\le D_v+P^{-100}w_v+2\eta\sqrt{w_vz}
- \le D_v+z/(32L)+O(L\eta^2 w_v),
+ z\le D_v+P^{-100}w(v)+2\eta\sqrt{w(v)z}
+ \le D_v+z/(32f)+O(f\eta^2 w(v)),
 \]
-by Cauchy--Schwarz and $\sum_i(s_v/s_i)w_i\le2w_v$.
+by Cauchy--Schwarz and $\sum_i(s_v/s_i)w(i)\le2w(v)$.
 
-Take $p=1-1/L$.
+Take $\vartheta=1-1/f$.
 By H\"older,
 \[
- \frac{D_0^p+D_1^p}{2^{1/L}}
- \le\left(\frac{1+\rho^{L-1}}2\right)^{1/L}z^p
- \le(1-1/(4L))D_v^p+O(L\eta^2)w_v^p,
+ \frac{D_0^\vartheta+D_1^\vartheta}{2^{1/f}}
+ \le\left(\frac{1+\rho^{f-1}}2\right)^{1/f}z^\vartheta
+ \le(1-1/(4f))D_v^\vartheta+O(f\eta^2)w(v)^\vartheta,
 \]
-using subadditivity, $(L\eta^2)^p=O(L\eta^2)$ and $\big((1+\rho^{L-1})/2\big)^{1/L}=1-(\ln2+o(1))/L$.
-Multiply by $\mu_v^{1/L}$ and sum.
+using subadditivity, $(f\eta^2)^\vartheta=O(f\eta^2)$ and $\big((1+\rho^{f-1})/2\big)^{1/f}=1-(\ln2+o(1))/f$.
+Multiply by $\mu_v^{1/f}$ and sum.
 Root terms satisfy $D_v\le\eta^2\mu_v$ by the tilt bound.
-By~\eqref{eq14}, $(D_v/\mu_v)^{1/L}\le2$ since $P\eta=o(L)$.
+By~\eqref{eq14}, $(D_v/\mu_v)^{1/f}\le2$ since $P\eta=o(f)$.
 Thus
-$\mathcal K\le2\sum_v\mu_v^{1/L}D_v^p=O(L^2\eta^2)(P+\mathcal W)$,
+$D_{\rm tot}\le2\sum_v\mu_v^{1/f}D_v^\vartheta=O(f^2\eta^2)(P+w_{\rm tot})$,
 using $\sum\mu_v=O(P)$ and weighted arithmetic-geometric means.
 
-For $y=\mathbb E_{T_v}Y_v$ we also have
+For $y=\mathbb E_{\mathsf T_v}Y_v$ we also have
 \begin{equation}\label{eq16}
- D(T_v\Vert Q_v)\ge y-1-\ln y\ge(\sqrt y-1)^2 .
+ D(\mathsf T_v\Vert \mathsf Q_v)\ge y-1-\ln y\ge(\sqrt y-1)^2 .
 \end{equation}
-Indeed, $\mathbb E_{Q_v}e^{tY_v}=p_v/(e^{-tp_v}-1+p_v)\le1/(1-t)$ for $t<1$.
-The log-sum inequality gives $D(T_v\Vert Q_v)\ge ty+\ln(1-t)$. Take $t=1-1/y$.
-As retained labels at each depth sum to at most the root label, $\sum wy=O(P)$, so $\mathcal W\le2\mathcal K+O(P)$, proving~\eqref{eq15}.
+Indeed, $\mathbb E_{\mathsf Q_v}e^{tY_v}=\lambda_v/(e^{-t\lambda_v}-1+\lambda_v)\le1/(1-t)$ for $t<1$.
+The log-sum inequality gives $D(\mathsf T_v\Vert \mathsf Q_v)\ge ty+\ln(1-t)$. Take $t=1-1/y$.
+As retained labels at each depth sum to at most the root label, $\sum wy=O(P)$, so $w_{\rm tot}\le2D_{\rm tot}+O(P)$, proving~\eqref{eq15}.
 
 To bound lost labels, center the mark costs from the leaves up.
 At each entry put
 \[
- B_v=Y_v\mathbf1_{\rm mark}+\mathbf1_{\rm unmarked}\sum_{i\ {\rm selected}}(s_i/s_v)(B_i-\mathbb E_{P_i}B_i)
+ \mathsf C_v=Y_v\mathbf1_{\rm mark}+\mathbf1_{\rm unmarked}\sum_{i\ {\rm selected}}(s_i/s_v)(\mathsf C_i-\mathbb E_{\mathsf P_i}\mathsf C_i)
 \]
 using each child's actual entry.
-Under $Q_v$ the first term has norm $O(P^{-25})$ in $L_2$ by the geometric fourth moment.
-The child sum before masking has second moment at most $\chi\sup\mathbb E_{P_i} B_i^2$ over children and entries, since a second child is centered given the first history.
-Thus $\|B_v\|_{2,P_v}=O(P^{-25})$ by induction since $(1+\eta)\chi<1$ for large $P$.
-Expand at the root. Each retained $v$ contributes the mean subtracted at its parent, or its own mean for a root. Thus the expected label mass at retained marks divided by $S$ is $\sum w\mathbb E_{P_v} B_v=O(P^{-24})$.
-Truncations cost at most $6C_{d_*}2^{-10P}$ by~\eqref{eq14}.
+Under $\mathsf Q_v$ the first term has norm $O(P^{-25})$ in $L_2$ by the geometric fourth moment.
+The child sum before masking has second moment at most $\chi\sup\mathbb E_{\mathsf P_i} \mathsf C_i^2$ over children and entries, since a second child is centered given the first history.
+Thus $\|\mathsf C_v\|_{2,\mathsf P_v}=O(P^{-25})$ by induction since $(1+\eta)\chi<1$ for large $P$.
+Expand at the root. Each retained $v$ contributes the mean subtracted at its parent, or its own mean for a root. Thus the expected label mass at retained marks divided by $S$ is $\sum w\mathbb E_{\mathsf P_v} \mathsf C_v=O(P^{-24})$.
+Truncations cost at most $6e^{(d_*+1)\eta}2^{-10P}$ by~\eqref{eq14}.
 
 For retained $v$ let $X_v$ count retained reads in its subtree, including failures.
-By additivity $\mathbb E(\mathsf R_{\rm root}-X_{\rm root})=O(P^{-24})S$.
+By additivity $\mathbb E(\mathsf N_{\rm root}-X_{\rm root})=O(P^{-24})S$.
 By Claim~\ref{clm01}, the root exits at a finite time with probability at least $1/2$, in which case all retained reads succeed.
-The geometric root label has atoms of mass at most $1/S$, so $\Pr(\mathsf R_{\rm root}<S/4)\le1/4$.
+The geometric root label has atoms of mass at most $1/S$, so $\Pr(\mathsf N_{\rm root}<S/4)\le1/4$.
 Restricting to finite exits with root label at least $S/4$ and subtracting the expected loss gives
 \[
- S\zeta_k\ge\frac S4\left(\frac12-\frac14\right)-\mathbb E(\mathsf R_{\rm root}-X_{\rm root})\ge S/50.
+ S\varpi_k\ge\frac S4\left(\frac12-\frac14\right)-\mathbb E(\mathsf N_{\rm root}-X_{\rm root})\ge S/50.
 \]
-The upper bound follows from $X_{\rm root}\le\mathsf R_{\rm root}$ and $\mathbb E\mathsf R_{\rm root}=S$.
+The upper bound follows from $X_{\rm root}\le\mathsf N_{\rm root}$ and $\mathbb E\mathsf N_{\rm root}=S$.
 \end{proof}
 
 \paragraph{Entry, exit and read times.}
@@ -1934,12 +1931,12 @@ Thus
 \]
 
 For nonnegative vectors $H^2(a,b)=\sum_i(\sqrt{a_i}-\sqrt{b_i})^2$ contracts under pooling by Cauchy--Schwarz and satisfies $H^2\le D$ on probability laws by Jensen.
-Abbreviate the children by $0,1$ and let $\Delta_v$ sum $H^2$ over
+Abbreviate the children by $0,1$ and let $\Delta(v)$ sum $H^2$ over
 \[
  E_0\approx E_v,\qquad E_1\approx(1-2\beta)E_v+2\beta R_0,\qquad R_v\approx(R_0+R_1)/2.
 \]
-Then $\sum_v\mu_v\Delta_v=O(P^{-0.94})$.
-Use $H^2\le D$ and~\eqref{eq15} to replace $T_v$ by $Q_v$, projecting onto selection of child $i$ by an unmarked parent with multiplier $2s_i/s_v\le2$.
+Then $\sum_v\mu_v\Delta(v)=O(P^{-0.94})$.
+Use $H^2\le D$ and~\eqref{eq15} to replace $\mathsf T_v$ by $\mathsf Q_v$, projecting onto selection of child $i$ by an unmarked parent with multiplier $2s_i/s_v\le2$.
 Ignoring the parent's mark and taking its pre-reset exit costs $O(P^{-99})$ in total.
 Now each multiplier cancels the visit probability.
 The left exit law is independent of whether the right child follows, a fraction $2\beta$ of right visits start at the left exit, and each child is last with probability $1/2$.
@@ -1948,10 +1945,10 @@ Pool by entry and use the triangle inequality for $H$.
 
 \paragraph{Grouping times.}
 To compare exits with all read times, write $H_\tau$ for $H$ after grouping slots into consecutive blocks of dyadic length $\tau$ and summing within blocks.
-With $a_v=\lfloor\log_2 s_v\rfloor$ and $d_1=\lceil L^{3/4}\rceil$ put
+With $\iota=\lceil f^{3/4}\rceil$ put
 \[
- \tau_v=\max(1,2^{a_v-d_1}),\qquad
- \tau_v^-=\max(1,2^{a_v-2d_1}),\qquad \tau_v^+=\min(T,2^{a_v+d_1}).
+ \tau_v=\max(1,2^{\lfloor\log_2 s_v\rfloor-\iota}),\quad
+ \tau_v^-=\max(1,2^{\lfloor\log_2 s_v\rfloor-2\iota}),\quad \tau_v^+=\min(T,2^{\lfloor\log_2 s_v\rfloor+\iota}).
 \]
 We prove the fine and coarse estimates
 \begin{equation}\label{eq17}
@@ -1959,105 +1956,105 @@ We prove the fine and coarse estimates
  \sum_{v\ {\rm internal}}\mu_v\sum_{i\ {\rm child}} H^2_{\tau_v^+}(E_i,R_i)=O(1).
 \end{equation}
 
-At depth $j$ below the respective roots, consider nodes $i$ whose ancestors $v$ at distance $h$ have a common budget $s_v$.
-A retained visit crosses a block $(l,r]$ of length $\tau$ if it enters in $(l,r]$ and exits after $r$, possibly at infinity.
+At depth $j$ below the respective roots, consider nodes $i$ whose ancestors $v$ at distance $j'$ have a common budget $s_v$.
+A retained visit crosses a block $(t_-,t_+]$ of length $\tau$ if it enters in $(t_-,t_+]$ and exits after $t_+$, possibly at infinity.
 At most $T/\tau$ visits cross by disjointness. By Cauchy--Schwarz and~\eqref{eq14},
 \[
- \mathbb E\sum_{i\ {\rm crossing}}\frac{s_i+\mathsf R_i}S
- \le\left(\frac{6TC_j}{S\tau}\sum_i\mu_i s_i\right)^{1/2}
- \le\left(\frac{6TC_js_v}{S\tau}\chi^h\right)^{1/2}.
+ \mathbb E\sum_{i\ {\rm crossing}}\frac{s_i+\mathsf N_i}S
+ \le\left(\frac{6Te^{(j+1)\eta}}{S\tau}\sum_i\mu_i s_i\right)^{1/2}
+ \le\left(\frac{6Te^{(j+1)\eta}s_v}{S\tau}\chi^{j'}\right)^{1/2}.
 \]
-The first bound holds for any subset at depth $j$. The second averages $s_i/s_v$ over $h$ uniform bits.
+The first bound holds for any subset at depth $j$. The second averages $s_i/s_v$ over $j'$ uniform bits.
 
-For the coarse estimate take $h=1$ and $\tau=\tau_v^+$.
+For the coarse estimate take $j'=1$ and $\tau=\tau_v^+$.
 Only crossings contribute to the grouped entry-exit difference, at most $2s_i/S$ each in $\mu_i$-weighted $\ell_1$ distance, which bounds weighted $H^2$. The parent weight is $\mu_v=2\mu_i$.
-For $\tau<T$ the bound is negligible over $O(P^2)$ depth-budget groups since $T/S=O(P)$ and $P\eta=o(d_1)$.
+For $\tau<T$ the bound is negligible over $O(P^2)$ depth-budget groups since $T/S=O(P)$ and $P\eta=o(\iota)$.
 For $\tau=T$ pool all budgets at depth $j$ and use $\sum_i\mu_i s_i\le S\chi^j$.
-The resulting $O(\sqrt{C_j\chi^j})$ is summable.
+The resulting $O(\sqrt{e^{(j+1)\eta}\chi^j})$ is summable.
 
-For the fine estimate cut $L$ steps below each $v$ or at earlier terminals.
+For the fine estimate cut $f$ steps below each $v$ or at earlier terminals.
 Replace $R_v$ by successive child averages, while $Z_v$ averages exactly.
-Convexity and the triangle inequality give total squared cost at most $L^2\sum_v\mu_v\Delta_v$, since each node occurs at most $L$ times.
-Ordinary terminals have $R_i=Z_i$ and truncations cost $O((L+1)C_{d_*}2^{-10P})$.
-Each remaining cut node has a unique ancestor $L$ steps above it. Take $h=L$ and $\tau=\tau_v^-$.
-The crossing bound is negligible even summed over all groups, since $s_v/\tau\le2^{2d_1+1}$ and $d_1=o(L)$.
+Convexity and the triangle inequality give total squared cost at most $f^2\sum_v\mu_v\Delta(v)$, since each node occurs at most $f$ times.
+Ordinary terminals have $R_i=Z_i$ and truncations cost $O((f+1)e^{(d_*+1)\eta}2^{-10P})$.
+Each remaining cut node has a unique ancestor $f$ steps above it. Take $j'=f$ and $\tau=\tau_v^-$.
+The crossing bound is negligible even summed over all groups, since $s_v/\tau\le2^{2\iota+1}$ and $\iota=o(f)$.
 
 Thus we may move the exit and all $X_i$ reads to their entry block, including failures for finite entry and omitting infinite entries.
-The weighted $\ell_1$ cost per crossing is at most $2(s_i+\mathsf R_i)/S$.
-Replace $X_i$ by $\mathsf R_i$ at total cost $O(P^{-23})$, since each lost label is counted at most $d_*+1$ times.
-The two vectors now differ only by the conditional mean multiplier $\mathbb E_{T_i}Y_i$ at entry.
-By~\eqref{eq16} and pooling, the remaining squared cost is at most $\mathcal K$. Thus the fine estimate follows from $L^2P^{-0.94}=O(P^{-0.90})$.
+The weighted $\ell_1$ cost per crossing is at most $2(s_i+\mathsf N_i)/S$.
+Replace $X_i$ by $\mathsf N_i$ at total cost $O(P^{-23})$, since each lost label is counted at most $d_*+1$ times.
+The two vectors now differ only by the conditional mean multiplier $\mathbb E_{\mathsf T_i}Y_i$ at entry.
+By~\eqref{eq16} and pooling, the remaining squared cost is at most $D_{\rm tot}$. Thus the fine estimate follows from $f^2P^{-0.94}=O(P^{-0.90})$.
 
 \subsection{Bounding the number of slots}\label{sec19}
 
-If $|\mcA|\ge J_0S$, we are done since $S>s/6$.
+If $|W|\ge J_0S$, we are done since $S>s/6$.
 Otherwise extend the shifted table to $\lceil J_0S\rceil$ distinct pairs in $[J_0]\times[T]$ and let $U$ be uniform on this common extension.
-For good $k$, normalizing expected finite read counts by $S\zeta_k$ (Claim~\ref{clm02}) gives the position-time law $F=F_k$ with prefix masses $F(v,t)=\mu_v Z_v(t)/\zeta_k$.
-The shifted pairs before extension have mass $1$ under $F$ and at most $|\mcA|/(J_0S)$ under $U$.
-Projection gives $D_k=D(F\Vert U)\ge\ln(J_0S/|\mcA|)$.
+For good $k$, normalizing expected finite read counts by $S\varpi_k$ (Claim~\ref{clm02}) gives the position-time law $F=F_k$ with prefix masses $F(v,t)=\mu_v Z_v(t)/\varpi_k$.
+The shifted pairs before extension have mass $1$ under $F$ and at most $|W|/(J_0S)$ under $U$.
+Projection gives $\mathsf D_k=D(F\Vert U)\ge\ln(J_0S/|W|)$.
 
 \begin{claim}[Relative entropy bound]\label{clm03}
-For all sufficiently large $P$, some good $k$ satisfies $D_k=O(1)$.
+For all sufficiently large $P$, some good $k$ satisfies $\mathsf D_k=O(1)$.
 \end{claim}
 
 \begin{proof}
-We bound $D_k$ by the total information that fine time blocks reveal about successive position bits.
+We bound $\mathsf D_k$ by the total information that fine time blocks reveal about successive position bits.
 Coarse blocks reveal only $O(1)$ information.
 We choose $k$ using the common law $U$ to control the gain from finer blocks.
 
 \paragraph{Changes in potential.}
-For blocks $C=(l,r]$ of length $\tau$, write $Z_v(C)=\sum_{t\in C}Z_v(t)$ and likewise for $E_v,R_v$.
+For blocks $C=(t_-,t_+]$ of length $\tau$, write $Z_v(C)=\sum_{t\in C}Z_v(t)$ and likewise for $E_v,R_v$.
 Define
 \[
- \Lambda(a,b)=\int_0^1\ln(1+(1-z)a+zb)\,dz\ge\ln(1+a)-1,\qquad
- \Phi_v^\tau=\sum_C Z_v(C)\Lambda(u_v(l),u_v(r)).
+ \operatorname{avlog}(x,y)=\int_0^1\ln(1+(1-z)x+zy)\,dz\ge\ln(1+x)-1,\qquad
+ \Phi_v^\tau=\sum_C Z_v(C)\operatorname{avlog}(u_v(t_-),u_v(t_+)).
 \]
-The inequality follows by integrating $\ln((1-z)(1+a))$.
-On the support of $F$, $F(x,t)/U(x,t)\le 2SZ_x(t)/\zeta_k\le100u_x(t-1)$, so $D_k\le O(1)+\zeta_k^{-1}\sum_x\mu_x\Phi_x^1$.
+The inequality follows by integrating $\ln((1-z)(1+x))$.
+On the support of $F$, $F(x,t)/U(x,t)\le 2SZ_x(t)/\varpi_k\le100u_x(t-1)$, so $\mathsf D_k\le O(1)+\varpi_k^{-1}\sum_x\mu_x\Phi_x^1$.
 Telescope this sum from roots to positions, weighting each increase from parent to child average by $\mu_v$.
-The roots contribute at most $\zeta_k\ln2$ since $u_v\le1$ there.
+The roots contribute at most $\varpi_k\ln2$ since $u_v\le1$ there.
 
 In the difference at each internal $v$, use blocks of length $\tau_v$ for all three terms.
-For $i$ equal to $v$ or either child, let $a,b$ be the extrema of $u_i$ on $[l,r]$.
-Both log weights lie in $[\ln(1+a),\ln(1+b)]$ and $SZ_i(t)\le u_i(t-1)$, so the block error is at most
+For $i$ equal to $v$ or either child, let $u_-,u_+$ be the extrema of $u_i$ on $[t_-,t_+]$.
+Both log weights lie in $[\ln(1+u_-),\ln(1+u_+)]$ and $SZ_i(t)\le u_i(t-1)$, so the block error is at most
 \[
- (\tau_v/S)b\ln((1+b)/(1+a))\le (\tau_v/S)(1+\ln(1+b))(b-a).
+ (\tau_v/S)u_+\ln((1+u_+)/(1+u_-))\le (\tau_v/S)(1+\ln(1+u_+))(u_+-u_-).
 \]
-Here $b\le J_0$, $s_i\ge\rho s_v$, and $\tau_v/s_v\le2^{-d_1}\le P^{-24}$ if $\tau_v>1$.
-Since $u_i$ has total variation at most $2\pi_i/\mu_i$, the weighted error is $O(P^{-23}\sum_i w_i)=o(1)$ by~\eqref{eq15}.
+Here $u_+\le J_0$, $s_i\ge\rho s_v$, and $\tau_v/s_v\le2^{-\iota}\le P^{-24}$ if $\tau_v>1$.
+Since $u_i$ has total variation at most $2\pi_i/\mu_i$, the weighted error is $O(P^{-23}\sum_i w(i))=o(1)$ by~\eqref{eq15}.
 
-Consider the $d=2$ children or the $d$ suffixes of an ordinary terminal, using unit blocks for suffixes.
-Put $x_i=1+(1-z)u_i(l)+zu_i(r)$ and suppress $C$.
-Averaging $Z_i,u_i$ gives the block increase as the integral of $d^{-1}\sum_i Z_i\ln(dx_i/\sum_jx_j)$ over $z$.
-In $\Psi(x)=\max_q\sum_i x_i\ln(dq_i)$ take the maximum over probability vectors, requiring $q_i\ge P^{-3}$ only for children.
+Consider the $\nu=2$ children or the $\nu$ suffixes of an ordinary terminal, using unit blocks for suffixes.
+Put $x_i=1+(1-z)u_i(t_-)+zu_i(t_+)$ and suppress $C$.
+Averaging $Z_i,u_i$ gives the block increase as the integral of $\nu^{-1}\sum_i Z_i\ln(\nu x_i/\sum_jx_j)$ over $z$.
+In $\Psi(x)=\max_q\sum_i x_i\ln(\nu q_i)$ take the maximum over probability vectors, requiring $q_i\ge P^{-3}$ only for children.
 Thus $q_i=x_i/\sum_jx_j$ for suffixes, with these proportions clipped to $[P^{-3},1-P^{-3}]$ for children.
-Clipping decreases each log by at most $2P^{-3}$, costing $o(1)$ over $O(P)$ depths of weighted read mass at most $\zeta_k$ each.
-The continuous optimizers at the endpoints bound difference quotients, giving $\partial_i\Psi=\ln(dq_i)$.
+Clipping decreases each log by at most $2P^{-3}$, costing $o(1)$ over $O(P)$ depths of weighted read mass at most $\varpi_k$ each.
+The continuous optimizers at the endpoints bound difference quotients, giving $\partial_i\Psi=\ln(\nu q_i)$.
 
-Set $b=1/256$, $\sigma=2\beta=b^3$, $\alpha=1-b$.
-Take $\lambda=\alpha s_v/S$ for children and $1/S$ for suffixes.
-Replace $Z_i$ by $A_i=Z_i+\lambda x_i'$, where $x_i'=u_i(r)-u_i(l)=(S/s_i)(E_i-R_i)$.
+Set $\delta=1/256$, $\sigma=2\beta=\delta^3$, $\alpha=1-\delta$.
+Take $\upsilon=\alpha s_v/S$ for children and $1/S$ for suffixes.
+Replace $Z_i$ by $A_i=Z_i+\upsilon x_i'$, where $x_i'=u_i(t_+)-u_i(t_-)=(S/s_i)(E_i-R_i)$.
 By the chain rule the integrated corrections telescope over blocks to
 \[
- \frac{\lambda}d\big[\Psi((1+u_i(T))_i)-\Psi(\mathbf1)\big]\ge0,
+ \frac{\upsilon}{\nu}\big[\Psi((1+u_i(T))_i)-\Psi(\mathbf1)\big]\ge0,
 \]
 since $\Psi(\mathbf1)=0$ and uniform $q$ is feasible.
 Thus the replacement gives an upper bound even for signed $A_i$.
 
 For suffixes $R_i=Z_i$, $s_i=1$ and hence $A_i=E_i$.
 By log-sum, the increase is bounded by the entry-mass-weighted divergence of the suffix from uniform given finite entry time.
-Under $Q_v$ the suffix is uniform, so projection and pooling by entry time cost $o(1)$ in total by~\eqref{eq15}.
+Under $\mathsf Q_v$ the suffix is uniform, so projection and pooling by entry time cost $o(1)$ in total by~\eqref{eq15}.
 Truncations have zero potential.
 
 At an internal node set $E=E_v$ and approximate $A_i$ by
 \[
- M_i=Z_i+\lambda(S/s_i)(\widetilde E_i-Z_i),\qquad
+ \widetilde A_i=Z_i+\upsilon(S/s_i)(\widetilde E_i-Z_i),\qquad
  \widetilde E_0=E,\quad \widetilde E_1=(1-\sigma)E+\sigma Z_0.
 \]
 These are convex combinations since $0<\alpha<\alpha/\rho=\alpha(1+\sigma)<1$.
-For any dyadic length $\tau\ge\tau_v^-$ define $\delta_i=H^2(Z_i,R_i)+H^2(E_i,\widetilde E_i)$ per block and sum over blocks and children to get $\mathcal E_v$.
+For any dyadic length $\tau\ge\tau_v^-$ define $\varepsilon_i=H^2(Z_i,R_i)+H^2(E_i,\widetilde E_i)$ per block and sum over blocks and children to get $\varepsilon_v^{\rm tot}$.
 Compare $E_1$ first with $(1-\sigma)E+\sigma R_0$, then replace $R_0$ by $Z_0$.
-Since $\tau_v^-\ge\tau_i^-$, the triangle inequality, convexity, the bound on $\Delta_v$ and~\eqref{eq17} give $\sum_v\mu_v\mathcal E_v=O(P^{-1/2})$ even with node-dependent lengths.
+Since $\tau_v^-\ge\tau_i^-$, the triangle inequality, convexity, the bound on $\Delta(v)$ and~\eqref{eq17} give $\sum_v\mu_v \varepsilon_v^{\rm tot}=O(P^{-1/2})$ even with node-dependent lengths.
 
 For scalar masses set $\Xi(x,y)=(x-y)^2/(x+y)$ with $0/0=0$, summing over coordinates and grouping as for $H^2$.
 By Cauchy--Schwarz, $\Xi$ is jointly convex and contracts under grouping.
@@ -2065,108 +2062,108 @@ Also $H^2\le\Xi\le2H^2$.
 
 On one block put $\theta=2q_0-1$.
 For $w=\pm\theta$, integration gives $\ln(1+w)\le w-w^2/4$ and clipping gives $|\ln(1+w)|=O(|w|\ln P)$.
-Since $|x-y|\le H^2(x,y)+2\sqrt y H(x,y)$ and both coefficients in $M_i$ are fixed and positive,
-$|A_i-M_i|=O(\delta_i+\sqrt{M_i\delta_i})$.
-Thus $|(A_i-M_i)\ln(2q_i)|\le M_i\theta^2/8+O(\delta_i\ln^2P)$ by Young's inequality.
+Since $|x-y|\le H^2(x,y)+2\sqrt y H(x,y)$ and both coefficients in $\widetilde A_i$ are fixed and positive,
+$|A_i-\widetilde A_i|=O(\varepsilon_i+\sqrt{\widetilde A_i \varepsilon_i})$.
+Thus $|(A_i-\widetilde A_i)\ln(2q_i)|\le \widetilde A_i\theta^2/8+O(\varepsilon_i\ln^2P)$ by Young's inequality.
 The weighted errors total $O(P^{-1/2}\ln^2P)=o(1)$.
 Up to these errors, completing the square gives
 \[
  \frac12\sum_i A_i\ln(2q_i)
- \le \frac{(M_0-M_1)\theta}2-\frac{(M_0+M_1)\theta^2}{16}\le\Xi(M_0,M_1).
+ \le \frac{(\widetilde A_0-\widetilde A_1)\theta}2-\frac{(\widetilde A_0+\widetilde A_1)\theta^2}{16}\le\Xi(\widetilde A_0,\widetilde A_1).
 \]
-Write $X=Z_0$, $Y=Z_1$, $Z=Z_v=(X+Y)/2$ and $\Xi_v=\Xi(E,Z)$.
-Squaring $M_0-M_1=(b-\alpha\sigma)(X-Y)+2\alpha\sigma(E-Z)$ and using $M_0+M_1=2(\alpha E+bZ)$ gives
+Write $Z=Z_v=(Z_0+Z_1)/2$ and $\Xi_v=\Xi(E,Z)$.
+Squaring $\widetilde A_0-\widetilde A_1=(\delta-\alpha\sigma)(Z_0-Z_1)+2\alpha\sigma(E-Z)$ and using $\widetilde A_0+\widetilde A_1=2(\alpha E+\delta Z)$ gives
 \[
- \Xi(M_0,M_1)\le 2b\Xi(X,Y)+(4\sigma^2/b)\Xi_v.
+ \Xi(\widetilde A_0,\widetilde A_1)\le 2\delta\Xi(Z_0,Z_1)+(4\sigma^2/\delta)\Xi_v.
 \]
 
 \paragraph{Summing over the tree.}
 The $\sigma Z_0$ term in the right entry yields a contraction for $\Xi_v$.
 At a common block length, coordinate-wise and by continuity at zero denominators,
 \[
- \frac{\Xi(E,X)+\Xi(E,Y)}2-\Xi(E,Z)
- =\frac{E^2(X-Y)^2}{(E+X)(E+Y)(E+Z)}\le\Xi(X,Y).
+ \frac{\Xi(E,Z_0)+\Xi(E,Z_1)}2-\Xi(E,Z)
+ =\frac{E^2(Z_0-Z_1)^2}{(E+Z_0)(E+Z_1)(E+Z)}\le\Xi(Z_0,Z_1).
 \]
-Squaring $E-Z=(E-Y)+(Y-X)/2$ gives $\Xi_v\le4\Xi(E,Y)+\Xi(X,Y)$.
-Since $\widetilde E_1=(1-\sigma)E+\sigma X$, convexity gives
+Squaring $E-Z=(E-Z_1)+(Z_1-Z_0)/2$ gives $\Xi_v\le4\Xi(E,Z_1)+\Xi(Z_0,Z_1)$.
+Since $\widetilde E_1=(1-\sigma)E+\sigma Z_0$, convexity gives
 \[
  \begin{aligned}
- \frac{\Xi(E,X)+\Xi(\widetilde E_1,Y)}2
- &\le \Xi_v+\Xi(X,Y)-\frac{\sigma}2\big(\Xi(E,Y)-\Xi(X,Y)\big)\\
- &\le (1-\sigma/8)\Xi_v+(1+5\sigma/8)\Xi(X,Y).
+ \frac{\Xi(E,Z_0)+\Xi(\widetilde E_1,Z_1)}2
+ &\le \Xi_v+\Xi(Z_0,Z_1)-\frac{\sigma}2\big(\Xi(E,Z_1)-\Xi(Z_0,Z_1)\big)\\
+ &\le (1-\sigma/8)\Xi_v+(1+5\sigma/8)\Xi(Z_0,Z_1).
  \end{aligned}
 \]
 Restoring $E_i$ changes $\sqrt{\Xi}$ by at most $3H(E_i,\widetilde E_i)$ since $(x-y)/\sqrt{x+y}$ is $3$-Lipschitz in $\sqrt x$.
 Using $(x+y)^2\le(1+\sigma/16)x^2+O_\sigma(y^2)$ gives
 \[
- (\Xi_0+\Xi_1)/2\le(1-\sigma/16)\Xi_v+2\Xi(X,Y)+O(\mathcal E_v).
+ (\Xi_0+\Xi_1)/2\le(1-\sigma/16)\Xi_v+2\Xi(Z_0,Z_1)+O(\varepsilon_v^{\rm tot}).
 \]
 
 Put $\tau_v(j)=\max(1,2^{-j}\tau_v)$.
-Over internal nodes $v$, sum $\mu_v\Xi_v$ at block length $\tau_v(j)$ to obtain $B_j$ and $\mu_v\Xi(X,Y)$ at length $\tau_v^-$ to obtain $W_*$.
-For $0\le j<d_1$ apply the inequality at $\tau_v(j+1)$.
-Since $s_i\ge\rho s_v$, $a_i\ge a_v-1$ and $\tau_i(j)\ge\tau_v(j+1)\ge\tau_v^-$.
-Grouping bounds the nonroot terms of $B_j$ by the weighted left side and the sibling terms on the right by $2W_*$.
-The roots have weighted entry and read masses $1,\zeta_k$, so
-$B_j\le(1-\sigma/16)B_{j+1}+2W_*+O(1)$.
-By~\eqref{eq15} and $\sum_v\mu_v\|Z_v\|_1\le(d_*+1)\zeta_k$, $B_{d_1}=O(P)$.
-Since $d_1/\log P\to\infty$, iteration gives $B_0\le32W_*/\sigma+O(1)$.
-Substituting at $\tau_v$ and using $2b+128\sigma/b\le4b$ yields
+Over internal nodes $v$, sum $\mu_v\Xi_v$ at block length $\tau_v(j)$ to obtain $\mathsf B_j$ and $\mu_v\Xi(Z_0,Z_1)$ at length $\tau_v^-$ to obtain $\Upsilon$.
+For $0\le j<\iota$ apply the inequality at $\tau_v(j+1)$.
+Since $s_i\ge\rho s_v$, $\lfloor\log_2 s_i\rfloor\ge \lfloor\log_2 s_v\rfloor-1$ and $\tau_i(j)\ge\tau_v(j+1)\ge\tau_v^-$.
+Grouping bounds the nonroot terms of $\mathsf B_j$ by the weighted left side and the sibling terms on the right by $2\Upsilon$.
+The roots have weighted entry and read masses $1,\varpi_k$, so
+$\mathsf B_j\le(1-\sigma/16)\mathsf B_{j+1}+2\Upsilon+O(1)$.
+By~\eqref{eq15} and $\sum_v\mu_v\|Z_v\|_1\le(d_*+1)\varpi_k$, $\mathsf B_{\iota}=O(P)$.
+Since $\iota/\log P\to\infty$, iteration gives $\mathsf B_0\le32\Upsilon/\sigma+O(1)$.
+Substituting at $\tau_v$ and using $2\delta+128\sigma/\delta\le4\delta$ yields
 \begin{equation}\label{eq18}
- D_k\le O(1)+4bW_*/\zeta_k,\qquad
- W_*=\sum_{v\mbox{ internal}}\mu_v \Xi_{\tau_v^-}(Z_0,Z_1).
+ \mathsf D_k\le O(1)+4\delta\Upsilon/\varpi_k,\qquad
+ \Upsilon=\sum_{v\mbox{ internal}}\mu_v \Xi_{\tau_v^-}(Z_0,Z_1).
 \end{equation}
 
 \paragraph{Information revealed by time.}
-For a law $B$ on the extended table reveal the position bits in order.
+For a law $\mathsf V$ on the extended table reveal the position bits in order.
 At each internal prefix $v$ first reveal the time block of length $\tau_v^\pm$, then count the conditional divergence of the next bit from a fair bit.
-Write $I_k^\pm(B)$ for the expected sum, excluding bits before the root and after a terminal.
-Since fine blocks determine coarse ones, $G_k(B)=I_k^-(B)-I_k^+(B)$ sums the conditional mutual informations of next bit and fine block given prefix and coarse block, weighted by prefix probabilities.
+Write $I_k^\pm(\mathsf V)$ for the expected sum, excluding bits before the root and after a terminal.
+Since fine blocks determine coarse ones, $G_k(\mathsf V)=I_k^-(\mathsf V)-I_k^+(\mathsf V)$ sums the conditional mutual informations of next bit and fine block given prefix and coarse block, weighted by prefix probabilities.
 
-Under $F$ the child masses in $C$ are $\mu_v(Z_0(C),Z_1(C))/(2\zeta_k)$.
+Under $F$ the child masses in $C$ are $\mu_v(Z_0(C),Z_1(C))/(2\varpi_k)$.
 By Pinsker and the chi-squared bound, the divergence of $(x,y)/(x+y)$ from a fair bit times $(x+y)/2$ lies between $\Xi(x,y)/4$ and $\Xi(x,y)/2$ (omit double zeros).
-Thus $W_*/\zeta_k\le4I_k^-(F)$ and~\eqref{eq18} gives $D_k\le O(1)+16bI_k^-(F)$.
+Thus $\Upsilon/\varpi_k\le4I_k^-(F)$ and~\eqref{eq18} gives $\mathsf D_k\le O(1)+16\delta I_k^-(F)$.
 
 For coarse blocks group all vectors at $\tau_v^+$.
 Since $\widetilde E_1=(1-\sigma)\widetilde E_0+\sigma Z_0$, convexity gives $H(Z_0,\widetilde E_1)\le H(Z_0,\widetilde E_0)$.
 Hence $H(Z_0,Z_1)\le\sum_i H(Z_i,\widetilde E_i)$.
-Inserting $R_i,E_i$ gives $\Xi(Z_0,Z_1)\le 2H^2(Z_0,Z_1)=O(\mathcal E_v+\sum_iH^2(E_i,R_i))$.
+Inserting $R_i,E_i$ gives $\Xi(Z_0,Z_1)\le 2H^2(Z_0,Z_1)=O(\varepsilon_v^{\rm tot}+\sum_iH^2(E_i,R_i))$.
 By~\eqref{eq17} and the upper divergence bound, $I_k^+(F)=O(1)$.
 
 Both time block lengths are nonincreasing along paths.
 For each order reveal the bits of $t-1$ from high to low as needed, finishing with all remaining bits.
-Let $L_\pm$ be the product, over the counted position bits, of twice the conditional probability under $U$ of the observed bit in that order.
-Set $\mathcal L=\ln(L_-/L_+)$.
+Let $\mathsf L_\pm$ be the product, over the counted position bits, of twice the conditional probability under $U$ of the observed bit in that order.
+Set $\mathsf L=\ln(\mathsf L_-/\mathsf L_+)$.
 By the chain rule,
 \[
- \mathbb E_U \mathcal L=G_k(U),\qquad
- 0\le I_k^\pm(F)-\mathbb E_F\ln L_\pm\le D_k,
+ \mathbb E_U \mathsf L=G_k(U),\qquad
+ 0\le I_k^\pm(F)-\mathbb E_F\ln \mathsf L_\pm\le \mathsf D_k,
 \]
 since the difference sums a subset of the conditional divergences from $U$.
 
 For each prefix $v$ and bit $j$ of $t-1$ (numbered from zero at the low end), the corresponding term of $G_k(U)$ is $U(v)$ times the mutual information of the next position bit and bit $j$ given $v$ and all higher time bits.
 Only inclusion depends on $k$.
-At an internal prefix with $z$ zeros, $\log_2s_v=(L_0+k-z)\log_2(1/\rho)$.
-Hence $\log_2\tau_v^-\le j<\log_2\tau_v^+$ requires $j-d_1<a_v\le j+2d_1$, allowing $O(d_1)$ choices of $k$.
-Summing once over all pairs gives the mutual information of position and time, at most the divergence from the uniform rectangle law $U_0$, namely $\ln\kappa_0$ for $\kappa_0=J_0T/|\operatorname{supp}U|\le12P$.
-Averaging over the at least $P/4$ good choices therefore gives a good $k$ with $G_k(U)=O(d_1\log P/P)$.
+At an internal prefix with $z$ zeros, $\log_2s_v=(z_*+k-z)\log_2(1/\rho)$.
+Hence $\log_2\tau_v^-\le j<\log_2\tau_v^+$ requires $j-\iota<\lfloor\log_2 s_v\rfloor\le j+2\iota$, allowing $O(\iota)$ choices of $k$.
+Summing once over all pairs gives the mutual information of position and time, at most the divergence from the uniform rectangle law $U^\square$, namely $\ln\xi$ for $\xi=J_0T/|\operatorname{supp}U|\le12P$.
+Averaging over the at least $P/4$ good choices therefore gives a good $k$ with $G_k(U)=O(\iota\log P/P)$.
 
 Fix this $k$. In the fine order, replace the conditional laws of the counted bits under $U$ by their coarse predictions, which use only bits already revealed.
-On the support of $U$ this multiplies the probability of each pair by $e^{-\mathcal L}$, so $\mathbb E_U e^{-\mathcal L}\le1$.
-Similarly replacing coarse predictions by fair bits gives $\mathbb E_U(1/L_+)\le1$.
-Inserting fine predictions into $U_0$ gives $\mathbb E_{U_0}L_-=1$ (extend predictions arbitrarily off support).
-Thus $\mathbb E_U L_-\le\kappa_0$ and $U(\mathcal L>2)\le\mathbb E_U[\mathcal L-1+e^{-\mathcal L}]\le G_k(U)$.
-Applying H\"older on $\{\mathcal L>2\}$ gives
+On the support of $U$ this multiplies the probability of each pair by $e^{-\mathsf L}$, so $\mathbb E_U e^{-\mathsf L}\le1$.
+Similarly replacing coarse predictions by fair bits gives $\mathbb E_U(1/\mathsf L_+)\le1$.
+Inserting fine predictions into $U^\square$ gives $\mathbb E_{U^\square}\mathsf L_-=1$ (extend predictions arbitrarily off support).
+Thus $\mathbb E_U \mathsf L_-\le\xi$ and $U(\mathsf L>2)\le\mathbb E_U[\mathsf L-1+e^{-\mathsf L}]\le G_k(U)$.
+Applying H\"older on $\{\mathsf L>2\}$ gives
 \[
- \mathbb E_U e^{\mathcal L/4}
- \le e^{1/2}+(\mathbb E_U L_-)^{1/4}(\mathbb E_U(1/L_+))^{1/4}\sqrt{G_k(U)}=O(1).
+ \mathbb E_U e^{\mathsf L/4}
+ \le e^{1/2}+(\mathbb E_U \mathsf L_-)^{1/4}(\mathbb E_U(1/\mathsf L_+))^{1/4}\sqrt{G_k(U)}=O(1).
 \]
-Jensen applied to $e^{\mathcal L/4}U/F$ under $F$ gives
-$G_k(F)\le D_k+\mathbb E_F \mathcal L\le5D_k+4\ln\mathbb E_U e^{\mathcal L/4}=5D_k+O(1)$.
-Thus $I_k^+(F)=O(1)$ and the fine bound imply $D_k\le O(1)+80bD_k$, where $80b=5/16<1$.
+Jensen applied to $e^{\mathsf L/4}U/F$ under $F$ gives
+$G_k(F)\le \mathsf D_k+\mathbb E_F \mathsf L\le5\mathsf D_k+4\ln\mathbb E_U e^{\mathsf L/4}=5\mathsf D_k+O(1)$.
+Thus $I_k^+(F)=O(1)$ and the fine bound imply $\mathsf D_k\le O(1)+80\delta\mathsf D_k$, where $80\delta=5/16<1$.
 \end{proof}
 
-By Claim~\ref{clm03}, some good $k$ satisfies $\ln(J_0S/|\mcA|)\le D_k=O(1)$, so $|\mcA|=\Omega(J_0S)=\Omega(J_0s)$.
+By Claim~\ref{clm03}, some good $k$ satisfies $\ln(J_0S/|W|)\le \mathsf D_k=O(1)$, so $|W|=\Omega(J_0S)=\Omega(J_0s)$.
 Choosing a sufficiently small positive rational $c_{\rm p}\le1$ proves Lemma~\ref{lem03}.\hfill$\square$
 
 \end{document}
