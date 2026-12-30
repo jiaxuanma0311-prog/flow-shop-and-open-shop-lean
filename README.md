@@ -2,7 +2,7 @@
 
 **Tight approximability bounds for job-shop and flow-shop scheduling and a 4/3 lower bound for open-shop scheduling**
 
-[English paper](manuscript/shop.pdf) · [中文稿](manuscript/shop_zh.pdf) · [中文说明](README.zh-CN.md) · [LaTeX and bibliography](manuscript/) · [Lean statements](checks/Results.lean)
+[Paper (PDF)](manuscript/shop.pdf) · [LaTeX](manuscript/shop.tex) · [Bibliography](manuscript/shop.bib) · [Lean statements](checks/Results.lean) · [Run the verification](#run-the-verification)
 
 ## Main results
 
@@ -22,9 +22,10 @@ The lower bounds in Theorems 2 and 4 assume only $\mathrm{P}\ne\mathrm{NP}$.
 
 ## Lean 4 proofs
 
-The formalization covers four theorems and two corollaries under the assumptions in their [Lean statements](evidence/Results.log). For Theorem 2, the main Lean proof takes a different route from the paper. For Theorem 3, the proof uses a uniform running-time hypothesis. See [Reading the evidence](#reading-the-evidence) for the precise scope.
+The [formal statements](checks/Results.lean) cover four theorems and two corollaries. Their types list the external results and computational assumptions used in each proof.
 
-The joint audit covered 1,215 project modules and 20,829 theorem declarations, including generated declarations. A fresh kernel replay checked 32,368 safe declarations, including definitions. The [source hashes](sources.sha256) identify the Lean inputs. The [manuscript hashes](manuscript.sha256) identify the two PDFs, both LaTeX sources and the shared bibliography.
+- **Theorem 2 and Corollary 2.** [The main proof](src/T2/Main.lean) uses a case split and deterministic table selection. The paper gives a direct reduction. Its [separate Lean formulation](src/T2/Paper.lean) assumes `Export.RawProgram` and `Paper.Occupancy`, so the verification does not cover every step of Appendix A.
+- **Theorem 3.** Lean verifies the reduction, the gap and the work bound. The [evaluation hypothesis](src/JobShop/Thm03.lean) assumes a uniform deterministic implementation with polynomial overhead, including the call to the approximation algorithm.
 
 <details>
 <summary>Lean entry points for all four theorems and both corollaries</summary>
@@ -40,32 +41,16 @@ The joint audit covered 1,215 project modules and 20,829 theorem declarations, i
 
 </details>
 
-## Reading the evidence
+## Run the verification
 
-**Theorem 2 and Corollary 2.** The main Lean proof uses a case split and deterministic table selection. The paper uses a direct reduction. Its separate [conditional result](src/T2/Paper.lean) still takes `Export.RawProgram` and `Paper.Occupancy` as inputs. The [dependency audit](evidence/RoutesCheck.log) distinguishes the main proof from the local finite-read argument in Appendix A.2. The archive does not certify the entire direct proof of Appendix A. See [path estimates](docs/Path.md) and [slot estimates](docs/Slots.md).
+Install Git, elan and Python 3.10 or later. The repository pins Lean and Mathlib to v4.19.0. Run these commands from the repository root.
 
-**Theorem 3.** The [evaluation hypothesis](src/JobShop/Thm03.lean) requires a uniform deterministic implementation of the reduction, including the call to the approximation algorithm, in time polynomial in the verified work bound. The formalization proves the combinatorial construction, correctness, counting and growth estimates. The low-level simulation remains an explicit hypothesis.
-
-[Source guide in Chinese](README.zh-CN.md) lists the imported results, computation models and the scope of the checks. The [axiom audit](evidence/Audit.log) examines transitive logical dependencies. The only allowed logical axioms are `propext`, `Classical.choice` and `Quot.sound`. Literature results and model assumptions are parameters of theorem statements and should be read in their types.
-
-## Reproduce the checks
-
-Requires Python 3.10+ with the standard library. From the extracted directory run the following for the integrity and import checks alone.
-
-~~~console
-python verify.py --check
-~~~
-
-For a source build, install Git and elan. The toolchain and Mathlib version are pinned to v4.19.0. The first two commands below download dependencies. The last command builds the project with Lean, audits the declarations and replays the safe declarations in a new kernel environment.
-
-~~~console
+```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 2
-~~~
+lake env python verify.py --jobs 2 --fresh
+```
 
-With an existing offline installation, set `LEAN_PATH` to the external Lean libraries and run `python verify.py --lean /path/to/lean --jobs 2`. The verifier supplies both project source roots. No project object files are distributed. The first run builds all modules. Later runs can reuse local objects with matching digests. Pass `--fresh` to ignore that cache, especially after changing Mathlib. Use `--work DIR` to choose a different output directory.
+The last command builds all 1,215 project modules, runs the [axiom audit](checks/Audit.in) and [supplementary checks](checks/), and [replays the safe declarations](checks/Replay.lean) in a fresh Lean kernel environment. The audit permits only `propext`, `Classical.choice` and `Quot.sound` as logical axioms. A successful run ends with `Verification complete.`
 
-Outputs default to `.verify/`. The final line of a successful run is `Verification complete.`. The release run used the local Lean 4.19.0 and Mathlib installation. It reused 1,054 verified flow-shop objects after checking source, dependency and object hashes. The other 161 modules were compiled for this release. The [module origins](evidence/provenance.tsv) distinguish these cases. The [last build pass](evidence/build.log) also reuses objects from the first pass of this release. [Kernel replay](evidence/Kernel.log) checks the declarations across all 1,215 modules in a fresh environment loaded with external libraries.
-
-The independent checks cover [model translations](evidence/CheckLinks.log), [real orthogonal decomposition](evidence/CheckOrthogonal.log), [permutation counting and overlaps](evidence/CheckCounting.log) and [schedule and read-mass dependencies](evidence/RoutesCheck.log).
+Logs and compiled objects go to `.verify/`. Omit `--fresh` to reuse matching local objects. Use `--work DIR` to change the output directory. For a quick check of the source inventory, imports and audit files without running Lean, use `python verify.py --check`.

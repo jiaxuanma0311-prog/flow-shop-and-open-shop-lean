@@ -1,4 +1,4 @@
-"""Build and audit the archived shop scheduling formalization (Python 3.10+)."""
+"""Build and audit the shop scheduling formalization (Python 3.10+)."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from hashlib import sha256
@@ -15,21 +15,14 @@ def require(test, msg):
     if not test:
         raise RuntimeError(msg)
 
-def inventory(name):
-    result = {}
-    for row in (ROOT/name).read_text('utf-8').splitlines():
-        digest, key = row.split('  ', 1)
-        p = ROOT / key
-        require(p.is_file() and sha(p) == digest, 'Modified or missing: ' + key)
-        result[p] = digest
-    return result
+CHECKS = ('CheckLinks', 'CheckOrthogonal', 'CheckCounting', 'RoutesCheck', 'Results')
 
 def inputs():
-    if (ROOT/'SHA256SUMS').exists():
-        inventory('SHA256SUMS')
-    hashes = inventory('sources.sha256')
-    inventory('manuscript.sha256')
-    require(set(hashes) == set((ROOT/'src').rglob('*.lean')), 'Source inventory mismatch')
+    # Fingerprint the current checkout for cache invalidation. No release
+    # manifest, manuscript or previous verification output is required.
+    for name in ['Audit.in', 'Replay.lean', *(n + '.lean' for n in CHECKS)]:
+        require((ROOT/'checks'/name).is_file(), 'Missing check: ' + name)
+    hashes = {p: sha(p) for p in sorted((ROOT/'src').rglob('*.lean'))}
     files = {}
     deps = {}
     for p in hashes:
@@ -48,14 +41,14 @@ def inputs():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--check',action='store_true', help='Check distribution and imports only')
+    ap.add_argument('--check',action='store_true', help='Check the module count, imports and audit files without running Lean')
     ap.add_argument('--lean',default='lean')
     ap.add_argument('--jobs',type=int,default=2)
     ap.add_argument('--work',type=Path,default=ROOT/'.verify')
     ap.add_argument('--fresh',action='store_true',help='Ignore the project object cache')
     args = ap.parse_args()
     hashes,files,deps = inputs()
-    print('Verified input hashes, manuscript and import closure:',len(files),'modules',flush=True)
+    print('Checked source inventory, imports and audit files:',len(files),'modules',flush=True)
     if args.check:
         print('Inventory check only. Lean has not been run.')
         return
@@ -141,8 +134,7 @@ def main():
                  'JS.Code.count_exact','FinalT4.theorem4','FinalT4.theorem4_full']:
         audit+='\n#check '+name+'\n#print axioms '+name+'\n'
     (work/'Audit.lean').write_text(audit,encoding='utf8')
-    for path in [work/'Audit.lean',*[ROOT/'checks'/(f+'.lean') for f in
-                                     ('CheckLinks','CheckOrthogonal','CheckCounting','RoutesCheck','Results')]]:
+    for path in [work/'Audit.lean',*[ROOT/'checks'/(f+'.lean') for f in CHECKS]]:
         msg=lean(path)
         (work/(path.stem+'.log')).write_text(msg,encoding='utf8')
         if path.stem=='Audit':
