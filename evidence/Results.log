@@ -1,0 +1,89 @@
+FinalT1.theorem1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm false li;
+  let L := Real.log ↑s.m / Real.log 2;
+  s.Certified li r ∧
+    ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L
+'FinalT1.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.corollary1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm true li;
+  let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+  s.Certified li r ∧
+    ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.complete (li : FinalT1.Li) (s : FinalT1.Shop) :
+  (∀ (v : Bool), s.Realized v li) ∧
+    (let r := s.algorithm false li;
+      let L := Real.log ↑s.m / Real.log 2;
+      s.Certified li r ∧
+        ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L) ∧
+      let r := s.algorithm true li;
+      let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+      s.Certified li r ∧
+        ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT2.paperStatement {D NP : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Class}
+  {M : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.Native D}
+  {rules : SharpFlow.Advice.Eliminate.Wiring.Padding.Rules M} {H : SharpFlow.Tests.Ports.Numbered.Provider}
+  {p : FlowShop.Game.Projection.Bundle.Apply.Parameters} {E : FlowShop.Game.Projection.Bundle.Apply.Work.Provider p}
+  {Q : FlowShop.Game.Projection.Bundle.Apply.Work.Build.Tables E}
+  (std : SharpFlow.Advice.Eliminate.Wiring.Padding.Conventions rules NP)
+  (source :
+    FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.ThreeSAT M.standard NP)
+  (incl : D ⊆ NP) (sep : D ≠ NP) (ports : SharpFlow.Advice.Eliminate.UniformWork.PortPoly.Routine M H)
+  (dec : SharpFlow.Advice.Eliminate.GamePoly.Decode.Canonical M Q) (ds : SharpFlow.Advice.Eliminate.Literature.DS14) :
+  ∃ c b,
+    0 < c ∧
+      ∀ (start : SharpFlow.Tests.Ports.Numbered.Quote.Plan),
+        FinalT2.Comparisons.Output M start →
+          ∀ (B : ℝ),
+            ∃ P m n p C T,
+              B < ↑P ∧
+                2 ≤ n ∧
+                  4 ^ P ≤ n ∧
+                    n ≤ m ∧
+                      m ≤ 2 ^ (b * P) ∧
+                        (∀ i < m, (∃! j, j < n ∧ 1 < p i j) ∧ ∀ j < n, 1 ≤ p i j ∧ p i j ≤ (m ^ 2 + 1) * m + 1) ∧
+                          SharpFlow.height p m n = P + 1 ∧
+                            4 ^ P ≤ SharpFlow.variation p m n ∧
+                              SharpFlow.variation p m n ≤ m ∧
+                                B < ↑m ∧
+                                  B < ↑(SharpFlow.height p m n) ∧
+                                    B < Real.log (↑(SharpFlow.variation p m n) + 2) / Real.log 2 ∧
+                                      FlowShop.RealTimes.Rectangular p
+                                          (start (SharpFlow.Tests.Ports.Numbered.Quote.pack m n p)) m n C ∧
+                                        (∃ i j,
+                                            i < m ∧
+                                              j < n ∧
+                                                start (SharpFlow.Tests.Ports.Numbered.Quote.pack m n p) i j + ↑(p i j) =
+                                                  C) ∧
+                                          0 < T ∧
+                                            (∃ y, FlowShop.RealTimes.Rectangular p y m n ↑T) ∧
+                                              (∀ (y : ℕ → ℕ → ℝ) (t : ℝ),
+                                                  FlowShop.RealTimes.Rectangular p y m n t → ↑T ≤ t) ∧
+                                                c * (Real.log ↑m / Real.log 2) * ↑T < C ∧
+                                                  c * ↑(SharpFlow.height p m n) * ↑T < C ∧
+                                                    c * (Real.log (↑(SharpFlow.variation p m n) + 2) / Real.log 2) *
+                                                        ↑T <
+                                                      C
+'FinalT2.paperStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+JS.theorem3 (P : JS.PCP) (Det : JS.Deterministic) (sh : JS.SizeSH Det) {m : ℕ} {ε : ℝ} (hm : 2 ≤ m) (hp : 0 < ε)
+  (he : ε < ↑m - 1) (rot : Bool) (alg : JS.Public.Flat m → ℝ)
+  (exec : JS.Evaluation P Det m rot (JS.Public.lift (JS.Public.withEmpty alg))) : ¬JS.Public.OptApprox m rot ε alg
+'JS.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4 {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) :
+  Fintype.card (FinalT4.Index f) = 9 * m + 951 * n + 9 ∧
+    (FinalT4.Used f → Fintype.card (FinalT4.Index f) ≤ 978 * n + 9) ∧
+      FinalT4.Balanced (FinalT4.output f) ∧
+        ∑ i, FinalT4.deg (FinalT4.output f i) ≤ 4 * Fintype.card (FinalT4.Index f) ∧
+          (FinalT4.compileSAT f).1 = FinalT4.dense (FinalT4.output f) ∧
+            (FinalT4.compileSAT f).2 ≤ 10 ^ 14 * (m + n + 1) ^ 4 ∧
+              (FinalT4.RealBest (FinalT4.output f) 6 ↔ FinalT4.SAT f) ∧
+                (FinalT4.RealBest (FinalT4.output f) 8 ↔ ¬FinalT4.SAT f)
+'FinalT4.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4_full {lib : FinalT4.Library} {NP : FinalT4.Languages} (hard : FinalT4.ThreeSATComplete lib NP)
+  (sub : FinalT4.PClass lib ⊆ NP) :
+  FinalT4.NPHard lib NP ∧
+    (FinalT4.PClass lib ≠ NP →
+      (¬∃ j ∈ lib.tests, FinalT4.Separates j) ∧
+        ∀ (ρ : ℝ), 1 ≤ ρ → ρ < 4 / 3 → ¬∃ s ∈ lib.values, FinalT4.Approximates ρ s)
+'FinalT4.theorem4_full' depends on axioms: [propext, Classical.choice, Quot.sound]

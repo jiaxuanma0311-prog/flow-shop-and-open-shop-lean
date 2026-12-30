@@ -1,0 +1,47 @@
+  let mut state : Lean.CollectAxioms.State := {}
+  let mut total := 0
+  for file in files do
+    let some idx := env.getModuleIdx? file | throwError "Missing import {file}"
+    let mut cnt := 0
+    for ci in env.header.moduleData[idx.toNat]!.constants do
+      if ci.isTheorem then
+        cnt := cnt + 1
+      -- Lean code generation emits unsafe specializations. These are
+      -- outside the logic. No axiom is exempt from the theorem check below.
+      if let .axiomInfo ax := ci then
+        unless ax.isUnsafe do
+          throwError "Project axiom {ci.name}"
+      if ci.isTheorem then
+        let (_, s) := ((Lean.CollectAxioms.collect ci.name).run env).run state
+        state := s
+    logInfo m!"{file}: {cnt} theorem declarations"
+    total := total + cnt
+  for ax in state.axioms do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "Unexpected axiom: {ax}"
+  logInfo m!"Audited {files.size} modules, {total} theorem declarations including generated ones."
+  logInfo m!"Transitive axioms: {state.axioms}"
+
+
+
+  if env.contains `FinalT2.paperStatement then
+    let (_, main) := ((Lean.CollectAxioms.collect `FinalT2.paperStatement).run env).run {}
+    for n in #[`FinalT2.RoundGrid.feasible, `FinalT2.RoundGrid.timed, `FlowShop.Game.simultaneous,
+        `FinalT2.ordinal, `FinalT2.Results.detailed, `FinalT2.Results.alternative,
+        `FinalT2.Lifting.single, `FinalT2.Lifting.write, `FinalT2.Direct.single,
+        `FinalT2.Direct.run_ok, `FinalT2.Flexible.matrix_gap, `FinalT2.sound_real,
+        `FinalT2.simultaneous_failure, `FinalT2.compare_correct, `FinalT2.Rank.explicit,
+        `SharpFlow.Advice.Eliminate.Wiring.Padding.first_search,
+        `SharpFlow.Advice.Eliminate.Wiring.Padding.find_table] do
+      unless main.visited.contains n do throwError "Missing dependency of paperStatement: {n}"
+      logInfo m!"Verified dependency of paperStatement: {n}"
+    for n in #[`SharpFlow.Routes.Layout.complete, `SharpFlow.Advice.Eliminate.Reply.correct,
+        `FinalT2.Paper.threshold, `FinalT2.Paper.Occupancy, `FinalT2.Export.RawProgram,
+        `SharpFlow.Advice.Eliminate.Wiring.Padding.eliminate] do
+      if main.visited.contains n then throwError "Unexpected dependency of paperStatement: {n}"
+    logInfo "The checked main proof has no dependency on Paper.threshold, Paper.Occupancy, Export.RawProgram or Padding.eliminate."
+    logInfo "The checked main proof avoids the old Layout.complete and Reply.correct."
+    let (_, mass) := ((Lean.CollectAxioms.collect `FinalT2.Path.Slots.export_bound).run env).run {}
+    for n in #[`FinalT2.Path.Reference.conditional_mass, `FinalT2.Path.finite_read_mass] do
+      unless mass.visited.contains n do throwError "Missing slot proof dependency: {n}"
+      logInfo m!"Verified separate slot proof dependency: {n}"

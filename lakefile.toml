@@ -1,5 +1,5 @@
-name = "ShopProofs"
-version = "0.1.0"
+name = "ShopSchedulingVerification"
+version = "1.0.0"
 
 [[require]]
 name = "mathlib"

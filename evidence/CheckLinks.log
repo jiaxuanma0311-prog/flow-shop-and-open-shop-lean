@@ -1,0 +1,167 @@
+PaperLink.Upper.theorem1 (s : FinalT1.Shop) (li : FinalT1.Li) :
+  PaperLink.Upper.guarantee s li false (6928902 * (Real.log ↑s.m / Real.log 2))
+'PaperLink.Upper.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Upper.corollary1 (s : FinalT1.Shop) (li : FinalT1.Li) :
+  PaperLink.Upper.guarantee s li true (13857804 * min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2))
+'PaperLink.Upper.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.theorem1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm false li;
+  let L := Real.log ↑s.m / Real.log 2;
+  s.Certified li r ∧
+    ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L
+'FinalT1.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.corollary1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm true li;
+  let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+  s.Certified li r ∧
+    ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.zero (li : FinalT1.Li) (s : FinalT1.Shop) (v : Bool) (h : s.B = 0) :
+  (s.algorithm v li).finish = 0 ∧ s.Feasible (fun i => ↑((s.algorithm v li).starts i)) 0
+'FinalT1.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.complete (li : FinalT1.Li) (s : FinalT1.Shop) :
+  (∀ (v : Bool), s.Realized v li) ∧
+    (let r := s.algorithm false li;
+      let L := Real.log ↑s.m / Real.log 2;
+      s.Certified li r ∧
+        ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L) ∧
+      let r := s.algorithm true li;
+      let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+      s.Certified li r ∧
+        ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.upper_m {m n : ℕ} (p : FlowShop.Balance.Matrix) (hm : 2 ≤ m) (hn : 1 ≤ n) (li : FinalT1.Li) :
+  PaperLink.Flow.flowBound p hm hn li false (6928902 * (Real.log ↑m / Real.log 2))
+'PaperLink.Flow.upper_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.upper_parameters {m n : ℕ} (p : FlowShop.Balance.Matrix) (hm : 2 ≤ m) (hn : 1 ≤ n) (li : FinalT1.Li) :
+  PaperLink.Flow.flowBound p hm hn li true
+    (13857804 *
+      min (↑(FlowShop.Whole.heights (PaperLink.Flow.full p hm n)).card)
+        (Real.log (↑(FlowShop.Compression.r (PaperLink.Flow.full p hm n)) + 2) / Real.log 2))
+'PaperLink.Flow.upper_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.height_eq {m n : ℕ} (p : FlowShop.Balance.Matrix) (hm : 2 ≤ m) (hn : 1 ≤ n) :
+  (PaperLink.Flow.input p hm hn).h = (FlowShop.Whole.heights (PaperLink.Flow.full p hm n)).card
+'PaperLink.Flow.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.variation_eq {m n : ℕ} (p : FlowShop.Balance.Matrix) (hm : 2 ≤ m) (hn : 1 ≤ n) :
+  (PaperLink.Flow.input p hm hn).r = FlowShop.Compression.r (PaperLink.Flow.full p hm n)
+'PaperLink.Flow.variation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.exists_feasible_iff_rectangular {m n : ℕ} (p : FlowShop.Balance.Matrix) (hm : 2 ≤ m) (hn : 1 ≤ n)
+  (C : ℝ) : (∃ y, (PaperLink.Flow.input p hm hn).Feasible y C) ↔ ∃ s, FlowShop.RealTimes.Rectangular p s m n C
+'PaperLink.Flow.exists_feasible_iff_rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.same_scale {P m n : ℕ} (r : SharpFlow.Routes m n P) (j : SharpFlow.Advice.Eliminate.Scale) :
+  PaperLink.Flow.approximation (PaperLink.Flow.asInput r) j =
+    SharpFlow.Advice.Eliminate.Wiring.Threshold.score (FinalT2.shop r) j
+'PaperLink.Flow.same_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.same_optimum {P m n : ℕ} (r : SharpFlow.Routes m n P) (T : ℝ) :
+  SharpFlow.Advice.Eliminate.Wiring.Threshold.Opt m n r.matrix T ↔
+    IsLeast {t | PaperLink.Upper.meets (PaperLink.Flow.asInput r) t} T
+'PaperLink.Flow.same_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.linear_scales {P m n b : ℕ} (r : SharpFlow.Routes m n P) (lo : 4 ^ P ≤ n) (hi : m ≤ 2 ^ (b * P))
+  (j : SharpFlow.Advice.Eliminate.Scale) :
+  ↑P / 2 ≤ PaperLink.Flow.approximation (PaperLink.Flow.asInput r) j ∧
+    PaperLink.Flow.approximation (PaperLink.Flow.asInput r) j * Real.log 2 ≤ (↑b + 2) * ↑P
+'PaperLink.Flow.linear_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.bad_of_simultaneous {start : SharpFlow.Tests.Ports.Numbered.Quote.Plan} {c : ℝ}
+  (h : FinalT2.HardTogether start c) (B : ℝ) : PaperLink.Flow.bad start c B
+'PaperLink.Flow.bad_of_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.Flow.joint_of_reduction
+  {D NP : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Class}
+  {M : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.Native D} {b d : ℕ}
+  (ops : SharpFlow.Advice.Eliminate.UniformWork.CheckOps M)
+  (source :
+    FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.ThreeSAT M.standard NP)
+  (incl : D ⊆ NP) (sep : D ≠ NP) (hd : 0 < d) (red : FinalT2.Reduction M b d) (li : FinalT1.Li) :
+  (∀ (s : FinalT1.Shop),
+      PaperLink.Upper.guarantee s li false
+          (6928902 * PaperLink.Flow.approximation s SharpFlow.Advice.Eliminate.Scale.machines) ∧
+        PaperLink.Upper.guarantee s li true
+          (13857804 *
+            min (PaperLink.Flow.approximation s SharpFlow.Advice.Eliminate.Scale.lengths)
+              (PaperLink.Flow.approximation s SharpFlow.Advice.Eliminate.Scale.variation))) ∧
+    ∃ c,
+      0 < c ∧
+        ∀ (start : SharpFlow.Tests.Ports.Numbered.Quote.Plan),
+          SharpFlow.Advice.Eliminate.Wiring.Threshold.ExplicitProgram M start → ∀ (B : ℝ), PaperLink.Flow.bad start c B
+'PaperLink.Flow.joint_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.JobShop.feasible_iff {m : ℕ} {rot : Bool} (I : JS.Instance m) (h : I.valid rot) (C : ℝ) :
+  I.feasible C ↔
+    ShopModel.Achievable (PaperLink.JobShop.routed I.instanceData I.R).time
+      (PaperLink.JobShop.routed I.instanceData I.R).before (PaperLink.JobShop.routed I.instanceData I.R).conflict C
+'PaperLink.JobShop.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.JobShop.attained_iff {m : ℕ} {rot : Bool} (I : JS.Instance m) (h : I.valid rot) (C : ℕ) :
+  I.attained C ↔
+    ShopModel.Achievable (PaperLink.JobShop.routed I.instanceData I.R).time
+      (PaperLink.JobShop.routed I.instanceData I.R).before (PaperLink.JobShop.routed I.instanceData I.R).conflict ↑C
+'PaperLink.JobShop.attained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.JobShop.integral_optimum {m : ℕ} {rot : Bool} (I : JS.Instance m) (h : I.valid rot) :
+  ∃ T, I.attained T ∧ ∀ (C : ℝ), I.feasible C → ↑T ≤ C
+'PaperLink.JobShop.integral_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.JobShop.approx_iff_real {m : ℕ} {rot : Bool} {ε : ℝ} (hε : 0 ≤ ↑m - ε) (alg : JS.Instance m → ℝ) :
+  JS.Approx m rot ε alg ↔
+    ∀ (I : JS.Instance m), I.valid rot → I.feasible (alg I) ∧ ∀ (C : ℝ), I.feasible C → alg I ≤ (↑m - ε) * C
+'PaperLink.JobShop.approx_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4 {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) :
+  Fintype.card (FinalT4.Index f) = 9 * m + 951 * n + 9 ∧
+    (FinalT4.Used f → Fintype.card (FinalT4.Index f) ≤ 978 * n + 9) ∧
+      FinalT4.Balanced (FinalT4.output f) ∧
+        ∑ i, FinalT4.deg (FinalT4.output f i) ≤ 4 * Fintype.card (FinalT4.Index f) ∧
+          (FinalT4.compileSAT f).1 = FinalT4.dense (FinalT4.output f) ∧
+            (FinalT4.compileSAT f).2 ≤ 10 ^ 14 * (m + n + 1) ^ 4 ∧
+              (FinalT4.RealBest (FinalT4.output f) 6 ↔ FinalT4.SAT f) ∧
+                (FinalT4.RealBest (FinalT4.output f) 8 ↔ ¬FinalT4.SAT f)
+'FinalT4.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.OpenShop.exact_gap {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) :
+  FinalT4.Balanced (FinalT4.output f) ∧
+    2 ≤ Fintype.card (FinalT4.Index f) ∧
+      (FinalT4.compileSAT f).1 = FinalT4.dense (FinalT4.output f) ∧
+        (FinalT4.compileSAT f).2 ≤ 10 ^ 14 * (m + n + 1) ^ 4 ∧
+          (FinalT4.SAT f → IsLeast {c | PaperLink.OpenShop.Achievable (FinalT4.output f) c} 6) ∧
+            (¬FinalT4.SAT f → IsLeast {c | PaperLink.OpenShop.Achievable (FinalT4.output f) c} 8)
+'PaperLink.OpenShop.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.OpenShop.read_answer {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) {ρ c : ℝ} (ratio : ρ < 4 / 3)
+  (valid : PaperLink.OpenShop.Achievable (FinalT4.output f) c)
+  (bound : ∀ (t : ℝ), PaperLink.OpenShop.Achievable (FinalT4.output f) t → c ≤ ρ * t) : c < 8 ↔ FinalT4.SAT f
+'PaperLink.OpenShop.read_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4_full {lib : FinalT4.Library} {NP : FinalT4.Languages} (hard : FinalT4.ThreeSATComplete lib NP)
+  (sub : FinalT4.PClass lib ⊆ NP) :
+  FinalT4.NPHard lib NP ∧
+    (FinalT4.PClass lib ≠ NP →
+      (¬∃ j ∈ lib.tests, FinalT4.Separates j) ∧
+        ∀ (ρ : ℝ), 1 ≤ ρ → ρ < 4 / 3 → ¬∃ s ∈ lib.values, FinalT4.Approximates ρ s)
+'FinalT4.theorem4_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.timed_map {lib : FinalT4.Library} {L : FinalT4.Language} (r : FinalT4.Bits → FinalT4.Uniform.Input × ℕ)
+  (hr : (fun w => (r w).1) ∈ lib.translate) (ok : ∀ (w : FinalT4.Bits), L w ↔ FinalT4.SAT (r w).1.f) {c d : ℕ}
+  (size : ∀ (w : FinalT4.Bits), (r w).1.m + (r w).1.n + 1 ≤ (r w).2)
+  (fast : ∀ (w : FinalT4.Bits), (r w).2 ≤ c * (List.length w + 1) ^ d) :
+  (FinalT4.MapProgram lib fun w => (FinalT4.translateAndBuild r w).1) ∧
+    ∀ (w : FinalT4.Bits),
+      FinalT4.GapImage (FinalT4.translateAndBuild r w).1 (L w) ∧
+        (FinalT4.translateAndBuild r w).2 ≤ (c + 10 ^ 14 * c ^ 4 + 4) * (List.length w + 1) ^ (d * 4)
+'FinalT4.timed_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.inapproximable {lib : FinalT4.Library} {NP : FinalT4.Languages} (hard : FinalT4.ThreeSATComplete lib NP)
+  (sub : FinalT4.PClass lib ⊆ NP) (neq : FinalT4.PClass lib ≠ NP) {ρ : ℝ} (_lo : 1 ≤ ρ) (lt : ρ < 4 / 3) :
+  ¬∃ s ∈ lib.values, FinalT4.Approximates ρ s
+'FinalT4.inapproximable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.before_readouts {C V : Type} [FinalT4.Catalog C] [DecidableEq V] [DecidableEq C] (g : FinalT4.Formula C V)
+  (x : V → Bool) : FinalT4.Schedule (fun m j => FinalT4.raw g (↑m) j) 6 fun m j => (FinalT4.clocked g x false ↑↑m ↑j).2
+'FinalT4.before_readouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.OpenShop.extract_approximates {ρ : ℝ} {solve : FinalT4.Dense → PaperLink.OpenShop.StartMatrix}
+  (h : PaperLink.OpenShop.ScheduleApprox ρ solve) : FinalT4.Approximates ρ (PaperLink.OpenShop.extract solve)
+'PaperLink.OpenShop.extract_approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.OpenShop.timedValue_bits (solve : FinalT4.Dense → PaperLink.OpenShop.StartMatrix × ℕ) (a : FinalT4.Dense) :
+  FinalT4.outputBits (PaperLink.OpenShop.timedValue solve a).1 ≤ (PaperLink.OpenShop.timedValue solve a).2
+'PaperLink.OpenShop.timedValue_bits' depends on axioms: [propext, Quot.sound]
+PaperLink.OpenShop.timedValue_fast {ρ : ℝ} {c d : ℕ} {solve : FinalT4.Dense → PaperLink.OpenShop.StartMatrix × ℕ}
+  (qual : PaperLink.OpenShop.ScheduleApprox ρ fun a => (solve a).1) (fast : FinalT4.FastOnPromise solve c d)
+  (bits : ∀ (a : FinalT4.Dense), PaperLink.OpenShop.scheduleBits (solve a).1 ≤ (solve a).2) :
+  FinalT4.FastOnPromise (PaperLink.OpenShop.timedValue solve) (4112 * (c + 3) ^ 2) (2 + d * 2)
+'PaperLink.OpenShop.timedValue_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperLink.OpenShop.schedule_to_sat {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) {ρ : ℝ} {c d : ℕ}
+  (solve : FinalT4.Dense → PaperLink.OpenShop.StartMatrix × ℕ) (lo : 1 ≤ ρ) (lt : ρ < 4 / 3)
+  (qual : PaperLink.OpenShop.ScheduleApprox ρ fun a => (solve a).1) (fast : FinalT4.FastOnPromise solve c d)
+  (bits : ∀ (a : FinalT4.Dense), PaperLink.OpenShop.scheduleBits (solve a).1 ≤ (solve a).2) :
+  ((FinalT4.runSAT f (FinalT4.runBelow (PaperLink.OpenShop.timedValue solve))).1 = true ↔ FinalT4.SAT f) ∧
+    (FinalT4.runSAT f (FinalT4.runBelow (PaperLink.OpenShop.timedValue solve))).2 ≤
+      (10 ^ 14 + 32 * (4112 * (c + 3) ^ 2 + 1) * 1000 ^ (2 + d * 2) + 4) * (m + n + 1) ^ (4 + (2 + d * 2))
+'PaperLink.OpenShop.schedule_to_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 31 selected theorems on incremental build. Axioms: [propext, Quot.sound, Classical.choice]

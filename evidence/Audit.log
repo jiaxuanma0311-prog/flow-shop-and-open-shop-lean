@@ -1,0 +1,1382 @@
+Adaptive: 44 theorem declarations
+AdviceSearch: 12 theorem declarations
+Balance: 84 theorem declarations
+BatchGreedy: 26 theorem declarations
+BatchLoad: 35 theorem declarations
+BatchRows: 36 theorem declarations
+BatchWindows: 40 theorem declarations
+Batching: 115 theorem declarations
+BinaryTree: 25 theorem declarations
+BlockApply: 25 theorem declarations
+BlockEnd: 4 theorem declarations
+BlockLemma: 16 theorem declarations
+BlockMatrix: 22 theorem declarations
+BlockNorm: 16 theorem declarations
+BlockScan: 27 theorem declarations
+BlockSign: 17 theorem declarations
+BlockSizes: 5 theorem declarations
+BlockTiming: 27 theorem declarations
+CallFlows: 24 theorem declarations
+CheckWorkBridge: 7 theorem declarations
+CheckWorkCode: 30 theorem declarations
+CheckWorkComplete: 8 theorem declarations
+CheckWorkDP: 11 theorem declarations
+CheckWorkDim: 59 theorem declarations
+CheckWorkEmit: 9 theorem declarations
+CheckWorkFinal: 8 theorem declarations
+CheckWorkIndex: 14 theorem declarations
+CheckWorkLayout: 20 theorem declarations
+CheckWorkLink: 34 theorem declarations
+CheckWorkOnto: 3 theorem declarations
+CheckWorkOps: 0 theorem declarations
+CheckWorkOrdered: 8 theorem declarations
+CheckWorkProgram: 5 theorem declarations
+CheckWorkRead: 13 theorem declarations
+CheckWorkSafety: 37 theorem declarations
+CheckWorkSim: 5 theorem declarations
+CheckWorkSteps: 51 theorem declarations
+CheckWorkWidth: 71 theorem declarations
+Chi: 16 theorem declarations
+Closing: 3 theorem declarations
+Coefficient: 13 theorem declarations
+Colorable: 44 theorem declarations
+Compose: 48 theorem declarations
+Contraction: 8 theorem declarations
+CubicCost: 4 theorem declarations
+CubicDelta: 11 theorem declarations
+CubicEnd: 8 theorem declarations
+CubicIndex: 7 theorem declarations
+CubicPaint: 3 theorem declarations
+CubicPush: 12 theorem declarations
+CubicRun: 9 theorem declarations
+CurrentCostActual: 5 theorem declarations
+CurrentCostBill: 6 theorem declarations
+CurrentCostBuild: 12 theorem declarations
+CurrentCostCertified: 9 theorem declarations
+CurrentCostCompute: 16 theorem declarations
+CurrentCostDims: 11 theorem declarations
+CurrentCostEvents: 9 theorem declarations
+CurrentCostFinish: 7 theorem declarations
+CurrentCostKeys: 20 theorem declarations
+CurrentCostLedger: 17 theorem declarations
+CurrentCostOpen: 21 theorem declarations
+CurrentCostOpenBounds: 83 theorem declarations
+CurrentCostOpenBuild: 13 theorem declarations
+CurrentCostOpenCell: 26 theorem declarations
+CurrentCostOpenCheck: 65 theorem declarations
+CurrentCostOpenClosed: 10 theorem declarations
+CurrentCostOpenCols: 30 theorem declarations
+CurrentCostOpenEmit: 5 theorem declarations
+CurrentCostOpenEntry: 9 theorem declarations
+CurrentCostOpenFit: 25 theorem declarations
+CurrentCostOpenFrame: 30 theorem declarations
+CurrentCostOpenHardness: 25 theorem declarations
+CurrentCostOpenInput: 35 theorem declarations
+CurrentCostOpenMass: 50 theorem declarations
+CurrentCostOpenModel: 27 theorem declarations
+CurrentCostOpenNative: 48 theorem declarations
+CurrentCostOpenNodes: 66 theorem declarations
+CurrentCostOpenOther: 13 theorem declarations
+CurrentCostOpenPoly: 19 theorem declarations
+CurrentCostOpenProbe: 16 theorem declarations
+CurrentCostOpenProgram: 49 theorem declarations
+CurrentCostOpenSide: 33 theorem declarations
+CurrentCostOpenSource: 10 theorem declarations
+CurrentCostOpenTheorem: 18 theorem declarations
+CurrentCostOpenVolume: 70 theorem declarations
+CurrentCostOpenWire: 227 theorem declarations
+CurrentCostOutput: 35 theorem declarations
+CurrentCostPrepare: 29 theorem declarations
+CurrentCostRows: 8 theorem declarations
+CurrentCostScan: 14 theorem declarations
+CurrentCostSchedule: 5 theorem declarations
+CurrentCostSolver: 16 theorem declarations
+DecoderOrder: 11 theorem declarations
+DecoderOrderCode: 17 theorem declarations
+DecoderOrderNames: 13 theorem declarations
+EliminateAdder: 37 theorem declarations
+EliminateAdvice: 26 theorem declarations
+EliminateAlgorithm: 19 theorem declarations
+EliminateAsymptotic: 39 theorem declarations
+EliminateBinary: 27 theorem declarations
+EliminateBudget: 22 theorem declarations
+EliminateCNF: 39 theorem declarations
+EliminateCalls: 13 theorem declarations
+EliminateCertified: 19 theorem declarations
+EliminateChecker: 31 theorem declarations
+EliminateCompare: 10 theorem declarations
+EliminateCore: 8 theorem declarations
+EliminateCounts: 24 theorem declarations
+EliminateDirect: 26 theorem declarations
+EliminateDirectCost: 42 theorem declarations
+EliminateDirectTrace: 22 theorem declarations
+EliminateFull: 24 theorem declarations
+EliminateGame: 5 theorem declarations
+EliminateGateQuery: 11 theorem declarations
+EliminateGrowth: 13 theorem declarations
+EliminateGuard: 9 theorem declarations
+EliminateJoint: 24 theorem declarations
+EliminateMachine: 57 theorem declarations
+EliminateNet: 102 theorem declarations
+EliminateOneHot: 20 theorem declarations
+EliminatePipeline: 5 theorem declarations
+EliminatePolarity: 6 theorem declarations
+EliminateQuery: 49 theorem declarations
+EliminateReduction: 9 theorem declarations
+EliminateScale: 54 theorem declarations
+EliminateSize: 18 theorem declarations
+EliminateSockets: 15 theorem declarations
+EliminateSource: 13 theorem declarations
+EliminateTable: 31 theorem declarations
+EliminateTrace: 4 theorem declarations
+EliminateTraversal: 24 theorem declarations
+EliminateWires: 17 theorem declarations
+EndFlowCost: 8 theorem declarations
+EndFlowFinal: 4 theorem declarations
+EndFlowReal: 12 theorem declarations
+EndFlowRound: 14 theorem declarations
+EndFlowScan: 17 theorem declarations
+Entropy: 13 theorem declarations
+ExactCount: 1 theorem declarations
+ForcedWait: 25 theorem declarations
+GameAverage: 9 theorem declarations
+GameChoice: 2 theorem declarations
+GameCode: 11 theorem declarations
+GameDecoder: 2 theorem declarations
+GameEnergy: 6 theorem declarations
+GameLinear: 22 theorem declarations
+GameMoments: 7 theorem declarations
+GamePairs: 5 theorem declarations
+GamePolyAlphabet: 15 theorem declarations
+GamePolyBank: 12 theorem declarations
+GamePolyBankAddr: 8 theorem declarations
+GamePolyBody: 3 theorem declarations
+GamePolyBoundTape: 20 theorem declarations
+GamePolyCellParts: 11 theorem declarations
+GamePolyClose: 5 theorem declarations
+GamePolyDecode: 21 theorem declarations
+GamePolyDigits: 20 theorem declarations
+GamePolyEndpoints: 11 theorem declarations
+GamePolyEngine: 4 theorem declarations
+GamePolyExec: 8 theorem declarations
+GamePolyExtData: 6 theorem declarations
+GamePolyExtProof: 4 theorem declarations
+GamePolyExtVerts: 21 theorem declarations
+GamePolyExtend: 6 theorem declarations
+GamePolyFactor: 12 theorem declarations
+GamePolyFit: 6 theorem declarations
+GamePolyGuard: 4 theorem declarations
+GamePolyGuardData: 10 theorem declarations
+GamePolyGuardNames: 22 theorem declarations
+GamePolyGuardPack: 11 theorem declarations
+GamePolyGuardProof: 19 theorem declarations
+GamePolyIncidence: 19 theorem declarations
+GamePolyIndex: 82 theorem declarations
+GamePolyLinks: 9 theorem declarations
+GamePolyMachine: 4 theorem declarations
+GamePolyMerge: 3 theorem declarations
+GamePolyMove: 11 theorem declarations
+GamePolyNand: 8 theorem declarations
+GamePolyNext: 28 theorem declarations
+GamePolyOffset: 5 theorem declarations
+GamePolyPins: 4 theorem declarations
+GamePolyPlug: 1 theorem declarations
+GamePolyPolish: 20 theorem declarations
+GamePolyPortsData: 6 theorem declarations
+GamePolyProfiles: 13 theorem declarations
+GamePolyRank: 8 theorem declarations
+GamePolyRecode: 8 theorem declarations
+GamePolyRecodeData: 12 theorem declarations
+GamePolyRecodeNames: 29 theorem declarations
+GamePolyRecodeProof: 21 theorem declarations
+GamePolyRecodeRaw: 9 theorem declarations
+GamePolyRequest: 47 theorem declarations
+GamePolyScale: 17 theorem declarations
+GamePolyShape: 29 theorem declarations
+GamePolyShift: 7 theorem declarations
+GamePolySlots: 66 theorem declarations
+GamePolySparse: 32 theorem declarations
+GamePolyState: 8 theorem declarations
+GamePolyStepIndex: 7 theorem declarations
+GamePolyStepList: 5 theorem declarations
+GamePolyStepOk: 20 theorem declarations
+GamePolyTargets: 9 theorem declarations
+GamePolyTrial: 13 theorem declarations
+GamePolyTyped: 31 theorem declarations
+GamePolyWeight: 14 theorem declarations
+GamePolyWidth: 12 theorem declarations
+GamePrime: 5 theorem declarations
+GameProjection: 19 theorem declarations
+GameRound: 3 theorem declarations
+GameRows: 28 theorem declarations
+GameShift: 2 theorem declarations
+GameSlice: 9 theorem declarations
+GameSound: 5 theorem declarations
+GameTest: 24 theorem declarations
+GameUniform: 19 theorem declarations
+Gap: 15 theorem declarations
+GapDecision: 6 theorem declarations
+GapGameApplyChip: 9 theorem declarations
+GapGameApplyCodes: 23 theorem declarations
+GapGameApplyConvert: 6 theorem declarations
+GapGameApplyDescription: 12 theorem declarations
+GapGameApplyFHY: 10 theorem declarations
+GapGameApplyFormat: 22 theorem declarations
+GapGameApplyGates: 16 theorem declarations
+GapGameApplyGuard: 15 theorem declarations
+GapGameApplyInvariant: 20 theorem declarations
+GapGameApplyLayout: 4 theorem declarations
+GapGameApplyLimits: 27 theorem declarations
+GapGameApplyList: 5 theorem declarations
+GapGameApplyLocal: 26 theorem declarations
+GapGameApplyMain: 12 theorem declarations
+GapGameApplyProtect: 14 theorem declarations
+GapGameApplyRecode: 24 theorem declarations
+GapGameApplySize: 21 theorem declarations
+GapGameApplyStep: 8 theorem declarations
+GapGameBank: 14 theorem declarations
+GapGameBinary: 29 theorem declarations
+GapGameBoolean: 17 theorem declarations
+GapGameBounded: 12 theorem declarations
+GapGameBudget: 28 theorem declarations
+GapGameCells: 26 theorem declarations
+GapGameChain: 12 theorem declarations
+GapGameClosing: 27 theorem declarations
+GapGameClosingCodec: 32 theorem declarations
+GapGameClosingCompare: 53 theorem declarations
+GapGameClosingDriver: 19 theorem declarations
+GapGameClosingExact: 21 theorem declarations
+GapGameClosingMachine: 53 theorem declarations
+GapGameClosingMain: 3 theorem declarations
+GapGameClosingOutput: 13 theorem declarations
+GapGameClosingTotal: 4 theorem declarations
+GapGameCode: 18 theorem declarations
+GapGameCommon: 24 theorem declarations
+GapGameCompact: 30 theorem declarations
+GapGameDecode: 8 theorem declarations
+GapGameDegree: 7 theorem declarations
+GapGameEntries: 1 theorem declarations
+GapGameExternal: 21 theorem declarations
+GapGameFormula: 28 theorem declarations
+GapGameIteration: 39 theorem declarations
+GapGameLink: 2 theorem declarations
+GapGameLocalDecode: 4 theorem declarations
+GapGamePresentation: 20 theorem declarations
+GapGameQuery: 21 theorem declarations
+GapGameReadout: 23 theorem declarations
+GapGameReduce: 4 theorem declarations
+GapGameRepeat: 10 theorem declarations
+GapGameRows: 18 theorem declarations
+GapGameSat: 8 theorem declarations
+GapGameScales: 11 theorem declarations
+GapGameSize: 9 theorem declarations
+GapGameSource: 10 theorem declarations
+GapGameTerminal: 6 theorem declarations
+GapGameTrackBounds: 12 theorem declarations
+GapGameTrackBoundsBrute: 20 theorem declarations
+GapGameTrackBoundsSplit: 30 theorem declarations
+GapGameTrackClosing: 8 theorem declarations
+GapGameTrackHalt: 14 theorem declarations
+GapGameTrackMachine: 11 theorem declarations
+GapGameTrackOutput: 17 theorem declarations
+GapGameTrackParse: 70 theorem declarations
+GapGameTrackParseCorrect: 59 theorem declarations
+GapGameTrackParseCost: 41 theorem declarations
+GapGameTrackParseGame: 23 theorem declarations
+GapGameTrackParseSpec: 34 theorem declarations
+GapGameTrackRule: 39 theorem declarations
+GapGameTrackTape: 19 theorem declarations
+GapGameTranslate: 18 theorem declarations
+GapGameWeights: 8 theorem declarations
+GapGameWorkAdapter: 9 theorem declarations
+GapGameWorkAddress: 12 theorem declarations
+GapGameWorkBatch: 30 theorem declarations
+GapGameWorkBuildCall: 17 theorem declarations
+GapGameWorkBuildCast: 21 theorem declarations
+GapGameWorkBuildCodes: 13 theorem declarations
+GapGameWorkBuildData: 32 theorem declarations
+GapGameWorkBuildDirect: 17 theorem declarations
+GapGameWorkBuildFinal: 50 theorem declarations
+GapGameWorkBuildLayers: 18 theorem declarations
+GapGameWorkBuildMask: 8 theorem declarations
+GapGameWorkBuildPack: 8 theorem declarations
+GapGameWorkBuildQuery: 21 theorem declarations
+GapGameWorkBuildRound: 30 theorem declarations
+GapGameWorkBuildRows: 9 theorem declarations
+GapGameWorkBuildScales: 15 theorem declarations
+GapGameWorkBuildSize: 30 theorem declarations
+GapGameWorkBuildSource: 30 theorem declarations
+GapGameWorkBuildStep: 6 theorem declarations
+GapGameWorkBuildTable: 51 theorem declarations
+GapGameWorkBuildTransfer: 11 theorem declarations
+GapGameWorkBuildUpdate: 12 theorem declarations
+GapGameWorkBuildWeights: 9 theorem declarations
+GapGameWorkCache: 7 theorem declarations
+GapGameWorkCarry: 4 theorem declarations
+GapGameWorkCharge: 2 theorem declarations
+GapGameWorkCodesCost: 20 theorem declarations
+GapGameWorkCodesOrder: 5 theorem declarations
+GapGameWorkCodesOrdinal: 6 theorem declarations
+GapGameWorkDecoder: 19 theorem declarations
+GapGameWorkExpenseAccess: 13 theorem declarations
+GapGameWorkExpenseBounds: 21 theorem declarations
+GapGameWorkExpenseFinal: 41 theorem declarations
+GapGameWorkExpenseRead: 12 theorem declarations
+GapGameWorkExpenseStream: 23 theorem declarations
+GapGameWorkExpenseTrace: 10 theorem declarations
+GapGameWorkFee: 5 theorem declarations
+GapGameWorkIndex: 21 theorem declarations
+GapGameWorkMain: 12 theorem declarations
+GapGameWorkOrder: 26 theorem declarations
+GapGameWorkOrdered: 14 theorem declarations
+GapGameWorkPorts: 10 theorem declarations
+GapGameWorkRound: 35 theorem declarations
+GapGameWorkSeries: 5 theorem declarations
+GapGameWorkSize: 20 theorem declarations
+GapGameWorkStage: 15 theorem declarations
+GapGameWorkTrial: 11 theorem declarations
+GridCell: 37 theorem declarations
+Grouping: 12 theorem declarations
+Independent: 74 theorem declarations
+InnerWalk: 13 theorem declarations
+JobShop.Assign: 28 theorem declarations
+JobShop.AssignAvoid: 6 theorem declarations
+JobShop.AssignColor: 10 theorem declarations
+JobShop.AssignCost: 6 theorem declarations
+JobShop.AssignLoad: 38 theorem declarations
+JobShop.AssignMeeting: 12 theorem declarations
+JobShop.AssignPrefix: 34 theorem declarations
+JobShop.AssignRows: 30 theorem declarations
+JobShop.AssignTags: 4 theorem declarations
+JobShop.Asympt: 15 theorem declarations
+JobShop.AsymptGrid: 29 theorem declarations
+JobShop.AsymptTags: 7 theorem declarations
+JobShop.Bool: 12 theorem declarations
+JobShop.BoolAudit: 0 theorem declarations
+JobShop.BoolClean: 27 theorem declarations
+JobShop.BoolCount: 7 theorem declarations
+JobShop.BoolEdge: 8 theorem declarations
+JobShop.BoolGap: 8 theorem declarations
+JobShop.BoolLocal: 26 theorem declarations
+JobShop.BoolMeeting: 7 theorem declarations
+JobShop.BoolRotation: 11 theorem declarations
+JobShop.BoolRound: 18 theorem declarations
+JobShop.BoolRows: 36 theorem declarations
+JobShop.BoolShift: 16 theorem declarations
+JobShop.Budget: 12 theorem declarations
+JobShop.Charge: 9 theorem declarations
+JobShop.Code: 5 theorem declarations
+JobShop.Counting: 14 theorem declarations
+JobShop.Dense: 8 theorem declarations
+JobShop.DenseBasics: 30 theorem declarations
+JobShop.DenseCount: 10 theorem declarations
+JobShop.DenseMean: 7 theorem declarations
+JobShop.Equal: 3 theorem declarations
+JobShop.Extract: 20 theorem declarations
+JobShop.Gap: 8 theorem declarations
+JobShop.Greedy: 28 theorem declarations
+JobShop.GreedyColor: 13 theorem declarations
+JobShop.GreedyCore: 20 theorem declarations
+JobShop.GreedySetup: 12 theorem declarations
+JobShop.Grid: 21 theorem declarations
+JobShop.Main: 3 theorem declarations
+JobShop.No: 9 theorem declarations
+JobShop.Overlap: 29 theorem declarations
+JobShop.PCP: 29 theorem declarations
+JobShop.Public: 9 theorem declarations
+JobShop.PublicOpt: 5 theorem declarations
+JobShop.PublicOrder: 17 theorem declarations
+JobShop.PublicSchedule: 15 theorem declarations
+JobShop.Reduction: 15 theorem declarations
+JobShop.Result: 3 theorem declarations
+JobShop.Route: 28 theorem declarations
+JobShop.SH: 5 theorem declarations
+JobShop.Serial: 4 theorem declarations
+JobShop.Size: 15 theorem declarations
+JobShop.SizeCore: 14 theorem declarations
+JobShop.Thm03: 12 theorem declarations
+JobShop.Trace: 26 theorem declarations
+JobShop.Yes: 56 theorem declarations
+JointAction: 3 theorem declarations
+JointActual: 9 theorem declarations
+JointAdjExternal: 5 theorem declarations
+JointAdjFamily: 4 theorem declarations
+JointAdjInterpret: 6 theorem declarations
+JointAdjLayers: 14 theorem declarations
+JointAdjLink: 1 theorem declarations
+JointAdjPass: 22 theorem declarations
+JointAdjRank: 1 theorem declarations
+JointAdjRead: 19 theorem declarations
+JointAdjReadCorrect: 22 theorem declarations
+JointAdjTariff: 11 theorem declarations
+JointAdjacency: 3 theorem declarations
+JointAllPaths: 18 theorem declarations
+JointAllowance: 9 theorem declarations
+JointAlternatives: 1 theorem declarations
+JointAppendix: 7 theorem declarations
+JointAppendixComplete: 7 theorem declarations
+JointAssembled: 1 theorem declarations
+JointAverage: 6 theorem declarations
+JointBilled: 7 theorem declarations
+JointBinaryGap: 4 theorem declarations
+JointBinaryGapBound: 3 theorem declarations
+JointBinaryGapPair: 4 theorem declarations
+JointBins: 15 theorem declarations
+JointBlock: 9 theorem declarations
+JointBothCosts: 2 theorem declarations
+JointBridge: 18 theorem declarations
+JointChildLaw: 5 theorem declarations
+JointChoice: 1 theorem declarations
+JointCircuit: 16 theorem declarations
+JointClaimA3: 5 theorem declarations
+JointClaims: 8 theorem declarations
+JointCoarseBound: 2 theorem declarations
+JointCoarseRoot: 3 theorem declarations
+JointCoarseSplit: 6 theorem declarations
+JointCoarseTree: 6 theorem declarations
+JointCompiler: 27 theorem declarations
+JointConcrete: 18 theorem declarations
+JointConsequence: 3 theorem declarations
+JointContraction: 7 theorem declarations
+JointCounted: 10 theorem declarations
+JointCrossTest: 2 theorem declarations
+JointCut: 2 theorem declarations
+JointDeficit: 14 theorem declarations
+JointDisintegrate: 9 theorem declarations
+JointDivergence: 3 theorem declarations
+JointDivision: 2 theorem declarations
+JointDyadic: 18 theorem declarations
+JointExit: 12 theorem declarations
+JointExpected: 2 theorem declarations
+JointExternalDS: 3 theorem declarations
+JointExternalGraph: 3 theorem declarations
+JointExternalLocal: 6 theorem declarations
+JointFamilyNew: 29 theorem declarations
+JointFeeMatch: 2 theorem declarations
+JointFees: 10 theorem declarations
+JointFiniteSolver: 6 theorem declarations
+JointForest: 32 theorem declarations
+JointForestBill: 3 theorem declarations
+JointFork: 3 theorem declarations
+JointFront: 9 theorem declarations
+JointFullPaths: 5 theorem declarations
+JointGap: 2 theorem declarations
+JointGeneral: 11 theorem declarations
+JointGenerator: 1 theorem declarations
+JointGreedy: 16 theorem declarations
+JointGrid: 12 theorem declarations
+JointGridIndex: 9 theorem declarations
+JointGridMono: 17 theorem declarations
+JointGridOrder: 3 theorem declarations
+JointGridReads: 18 theorem declarations
+JointGrowth: 3 theorem declarations
+JointImplementation: 5 theorem declarations
+JointInformation: 10 theorem declarations
+JointInherit: 1 theorem declarations
+JointInstance: 10 theorem declarations
+JointIntegrated: 6 theorem declarations
+JointInvoice: 5 theorem declarations
+JointInvoiceEmit: 8 theorem declarations
+JointLabel: 12 theorem declarations
+JointLaplace: 4 theorem declarations
+JointLaunch: 2 theorem declarations
+JointLaw: 32 theorem declarations
+JointLayer: 7 theorem declarations
+JointLayout: 12 theorem declarations
+JointLeaves: 13 theorem declarations
+JointLiterature: 1 theorem declarations
+JointLocal: 17 theorem declarations
+JointLoss: 15 theorem declarations
+JointMargin: 2 theorem declarations
+JointMass: 5 theorem declarations
+JointMeasured: 25 theorem declarations
+JointMeasuredQuery: 4 theorem declarations
+JointMeter: 14 theorem declarations
+JointMix: 14 theorem declarations
+JointMoments: 9 theorem declarations
+JointNatural: 9 theorem declarations
+JointNoise: 3 theorem declarations
+JointOccupancy: 7 theorem declarations
+JointOnly: 6 theorem declarations
+JointOrder: 14 theorem declarations
+JointOrdered: 52 theorem declarations
+JointOrderedCost: 15 theorem declarations
+JointOrderedReduction: 2 theorem declarations
+JointOrders: 2 theorem declarations
+JointOsc: 9 theorem declarations
+JointOscBins: 10 theorem declarations
+JointOscBound: 5 theorem declarations
+JointOscCell: 5 theorem declarations
+JointOscCost: 9 theorem declarations
+JointOutlay: 4 theorem declarations
+JointPacked: 11 theorem declarations
+JointPad: 2 theorem declarations
+JointPaidAction: 11 theorem declarations
+JointPaperSeed: 15 theorem declarations
+JointPart: 5 theorem declarations
+JointPath: 43 theorem declarations
+JointPathFamily: 4 theorem declarations
+JointPayment: 7 theorem declarations
+JointPlaced: 4 theorem declarations
+JointPoint: 2 theorem declarations
+JointPolicies: 9 theorem declarations
+JointPool: 20 theorem declarations
+JointPorts: 12 theorem declarations
+JointPositions: 9 theorem declarations
+JointPotentialFork: 1 theorem declarations
+JointPotentialMix: 4 theorem declarations
+JointPotentialRoot: 3 theorem declarations
+JointPotentialStart: 5 theorem declarations
+JointPotentialTree: 6 theorem declarations
+JointPrefixEntropy: 20 theorem declarations
+JointPrefixError: 9 theorem declarations
+JointPriced: 10 theorem declarations
+JointPrime: 22 theorem declarations
+JointPrimeSearch: 24 theorem declarations
+JointPrimeUse: 14 theorem declarations
+JointProfileEquation: 5 theorem declarations
+JointProfileLoss: 6 theorem declarations
+JointProfileTest: 12 theorem declarations
+JointProfiles: 0 theorem declarations
+JointProfilesBounds: 9 theorem declarations
+JointProfilesFlow: 31 theorem declarations
+JointProfilesMass: 12 theorem declarations
+JointProgram: 4 theorem declarations
+JointQuery: 1 theorem declarations
+JointRank: 26 theorem declarations
+JointRankBound: 2 theorem declarations
+JointReadTest: 4 theorem declarations
+JointRecords: 23 theorem declarations
+JointReference: 6 theorem declarations
+JointRemoval: 4 theorem declarations
+JointReplace: 15 theorem declarations
+JointReplaceCost: 2 theorem declarations
+JointResultCost: 6 theorem declarations
+JointRun: 57 theorem declarations
+JointSAT: 12 theorem declarations
+JointScales: 14 theorem declarations
+JointScan: 20 theorem declarations
+JointSearch: 22 theorem declarations
+JointSearchCost: 42 theorem declarations
+JointSelect: 11 theorem declarations
+JointSeparate: 4 theorem declarations
+JointShiftSize: 7 theorem declarations
+JointSim: 9 theorem declarations
+JointSlideSum: 3 theorem declarations
+JointSliding: 20 theorem declarations
+JointStable: 4 theorem declarations
+JointStage: 9 theorem declarations
+JointStageCost: 4 theorem declarations
+JointStagePaths: 5 theorem declarations
+JointStageResult: 4 theorem declarations
+JointStartCost: 7 theorem declarations
+JointStartCostCharge: 11 theorem declarations
+JointStartCostFront: 5 theorem declarations
+JointStartCostRec: 4 theorem declarations
+JointTable: 18 theorem declarations
+JointTag: 24 theorem declarations
+JointTagCost: 11 theorem declarations
+JointTagDecision: 2 theorem declarations
+JointTagDispatch: 7 theorem declarations
+JointTagInvoice: 6 theorem declarations
+JointTagOrdered: 8 theorem declarations
+JointTagReady: 4 theorem declarations
+JointTagResult: 2 theorem declarations
+JointTagSplit: 6 theorem declarations
+JointTape: 32 theorem declarations
+JointTerminal: 2 theorem declarations
+JointTerminalState: 16 theorem declarations
+JointThree: 20 theorem declarations
+JointTile: 17 theorem declarations
+JointUniform: 18 theorem declarations
+JointUnpack: 5 theorem declarations
+JointWeights: 0 theorem declarations
+JointWeightsChildren: 8 theorem declarations
+JointWeightsMass: 4 theorem declarations
+JointWeightsRight: 8 theorem declarations
+JointWeightsTrim: 3 theorem declarations
+JointWitness: 13 theorem declarations
+JointWordMarginal: 7 theorem declarations
+LiftPolyBase: 38 theorem declarations
+LiftPolyEmit: 3 theorem declarations
+LiftPolyGate: 7 theorem declarations
+LiftPolyMain: 6 theorem declarations
+LiftPolyNumber: 11 theorem declarations
+LiftPolyPins: 22 theorem declarations
+LiftPolyTable: 14 theorem declarations
+LiftPolyTerminal: 7 theorem declarations
+LiftPolyValues: 41 theorem declarations
+LiftPolyWords: 15 theorem declarations
+MatrixWorkData: 36 theorem declarations
+MatrixWorkGap: 55 theorem declarations
+MatrixWorkGates: 17 theorem declarations
+MatrixWorkIndex: 25 theorem declarations
+MatrixWorkMain: 19 theorem declarations
+MatrixWorkRows: 17 theorem declarations
+Nominal: 32 theorem declarations
+Occupancy: 12 theorem declarations
+OpenArms: 29 theorem declarations
+OpenAssembly: 149 theorem declarations
+OpenBalanced: 10 theorem declarations
+OpenBuild: 165 theorem declarations
+OpenCore: 137 theorem declarations
+OpenCost: 47 theorem declarations
+OpenCurrent: 33 theorem declarations
+OpenFinite: 35 theorem declarations
+OpenGeneral: 26 theorem declarations
+OpenGeneralReal: 9 theorem declarations
+OpenGlobal: 30 theorem declarations
+OpenLoads: 62 theorem declarations
+OpenNetwork: 37 theorem declarations
+OpenOccurrence: 29 theorem declarations
+OpenPadding: 31 theorem declarations
+OpenReadout: 13 theorem declarations
+OpenReal: 11 theorem declarations
+OpenResult: 9 theorem declarations
+OpenShop: 112 theorem declarations
+OpenSquare: 28 theorem declarations
+OpenTheorem: 15 theorem declarations
+OpenWiring: 67 theorem declarations
+OperationCount: 10 theorem declarations
+OrbitPolyBank: 14 theorem declarations
+OrbitPolyCode: 9 theorem declarations
+OrbitPolyEntry: 5 theorem declarations
+OrbitPolyLegal: 10 theorem declarations
+OrbitPolyMachine: 10 theorem declarations
+OrbitPolyMain: 4 theorem declarations
+OrbitPolySetup: 8 theorem declarations
+OrbitPolySummary: 8 theorem declarations
+OrbitPolyTerminal: 6 theorem declarations
+OrbitPolyWalk: 5 theorem declarations
+OuterDelay: 12 theorem declarations
+OuterWalk: 14 theorem declarations
+PadClock: 12 theorem declarations
+PadCollapse: 14 theorem declarations
+PadEliminate: 8 theorem declarations
+PadEnumerate: 16 theorem declarations
+PadFind: 13 theorem declarations
+PadLift: 19 theorem declarations
+PadPrefix: 8 theorem declarations
+PadQuery: 13 theorem declarations
+PadSATBase: 22 theorem declarations
+PadSATCore: 11 theorem declarations
+PadSATFinal: 12 theorem declarations
+PadSATNative: 8 theorem declarations
+PadSATPacked: 14 theorem declarations
+PadSATTrial: 20 theorem declarations
+PadSigma: 11 theorem declarations
+PadThreshold: 3 theorem declarations
+PadTime: 22 theorem declarations
+PadTuples: 4 theorem declarations
+PaperLink.Acyclic: 10 theorem declarations
+PaperLink.EqSix: 5 theorem declarations
+PaperLink.Flow: 6 theorem declarations
+PaperLink.FlowInput: 25 theorem declarations
+PaperLink.FlowUpper: 3 theorem declarations
+PaperLink.Joint: 3 theorem declarations
+PaperLink.Open: 12 theorem declarations
+PaperLink.OpenGap: 5 theorem declarations
+PaperLink.OpenValue: 48 theorem declarations
+PaperLink.OrthogonalCoset: 1 theorem declarations
+PaperLink.OrthogonalDimension: 15 theorem declarations
+PaperLink.OrthogonalLink: 1 theorem declarations
+PaperLink.OrthogonalPairs: 4 theorem declarations
+PaperLink.OrthogonalSpan: 7 theorem declarations
+PaperLink.Parameters: 5 theorem declarations
+PaperLink.Rank: 11 theorem declarations
+PaperLink.Revisit: 3 theorem declarations
+PaperLink.RevisitOpt: 10 theorem declarations
+PaperLink.Scales: 13 theorem declarations
+PaperLink.Upper: 2 theorem declarations
+PathPolyAdjust: 21 theorem declarations
+PathPolyBase: 0 theorem declarations
+PathPolyBounds: 51 theorem declarations
+PathPolyDeadline: 43 theorem declarations
+PathPolyEncoded: 19 theorem declarations
+PathPolyFinish: 5 theorem declarations
+PathPolyLayer: 70 theorem declarations
+PathPolyLoop: 29 theorem declarations
+PathPolyMain: 9 theorem declarations
+PathPolyProgram: 8 theorem declarations
+PathPolyRaw: 3 theorem declarations
+PathPolyScale: 7 theorem declarations
+PathPolyTransition: 57 theorem declarations
+PathPolyWalk: 27 theorem declarations
+PathWorkCapacity: 3 theorem declarations
+PathWorkCode: 13 theorem declarations
+PathWorkCost: 66 theorem declarations
+PathWorkEncoding: 27 theorem declarations
+PathWorkFinish: 8 theorem declarations
+PathWorkInput: 35 theorem declarations
+PathWorkMain: 12 theorem declarations
+PathWorkPad: 15 theorem declarations
+PathWorkReady: 30 theorem declarations
+PathWorkReplay: 13 theorem declarations
+PathWorkSemantic: 44 theorem declarations
+PathWorkTime: 82 theorem declarations
+PathWorkTraversal: 40 theorem declarations
+PortPolyAll: 13 theorem declarations
+PortPolyCore: 10 theorem declarations
+PortPolyDim: 13 theorem declarations
+PortPolyGrid: 16 theorem declarations
+PortPolyIndex: 7 theorem declarations
+PortPolyPrime: 1 theorem declarations
+PortPolyTable: 12 theorem declarations
+PortPolyVector: 14 theorem declarations
+PortPolyWalk: 10 theorem declarations
+PortPolyWords: 25 theorem declarations
+Positive: 209 theorem declarations
+PositiveBridge: 46 theorem declarations
+PositiveTime: 11 theorem declarations
+Potential: 2 theorem declarations
+ProductDelay: 5 theorem declarations
+Projection: 4 theorem declarations
+RealTimes: 14 theorem declarations
+ResetKernel: 39 theorem declarations
+Resolution: 5 theorem declarations
+RouteAffine: 34 theorem declarations
+RouteArray: 4 theorem declarations
+RouteBuild: 32 theorem declarations
+RouteByLength: 2 theorem declarations
+RouteCharge: 11 theorem declarations
+RouteCheck: 2 theorem declarations
+RouteCodes: 0 theorem declarations
+RouteCompact: 8 theorem declarations
+RouteCompactAnswer: 2 theorem declarations
+RouteDense: 21 theorem declarations
+RouteDimensions: 3 theorem declarations
+RouteElim: 17 theorem declarations
+RouteEliminatedGap: 2 theorem declarations
+RouteEmit: 11 theorem declarations
+RouteEngine: 5 theorem declarations
+RouteEquations: 15 theorem declarations
+RouteGateTransfer: 3 theorem declarations
+RouteGood: 3 theorem declarations
+RouteGraph: 6 theorem declarations
+RouteGrid: 7 theorem declarations
+RouteIndexed: 23 theorem declarations
+RouteLedger: 5 theorem declarations
+RouteLetterCost: 8 theorem declarations
+RouteLink: 12 theorem declarations
+RouteMaps: 7 theorem declarations
+RouteMass: 15 theorem declarations
+RouteMatchingBasic: 28 theorem declarations
+RouteMatchingBudget: 23 theorem declarations
+RouteMatchingBuild: 16 theorem declarations
+RouteMatchingFHY: 5 theorem declarations
+RouteMatchingLegal: 20 theorem declarations
+RouteMatchingLegalCount: 7 theorem declarations
+RouteMatchingLegalGate: 16 theorem declarations
+RouteMatchingMain: 12 theorem declarations
+RouteMatchingOuter: 8 theorem declarations
+RouteMatchingProvider: 40 theorem declarations
+RouteMatchingSafe: 23 theorem declarations
+RouteMatchingSafeCost: 14 theorem declarations
+RouteMatchingSeeds: 10 theorem declarations
+RouteMatchingSolver: 5 theorem declarations
+RouteMatchingSolverFinite: 6 theorem declarations
+RouteMatchingSolverGrid: 12 theorem declarations
+RouteMatchingSolverPrice: 11 theorem declarations
+RouteMatchingSolverRational: 16 theorem declarations
+RouteMatchingSolverRationalDiv: 25 theorem declarations
+RouteMatchingSolverRationalGuard: 27 theorem declarations
+RouteMatchingSolverRationalSize: 22 theorem declarations
+RouteMatchingTransport: 13 theorem declarations
+RouteMatchingTree: 18 theorem declarations
+RoutePivot: 16 theorem declarations
+RoutePlan: 6 theorem declarations
+RoutePolyCap: 12 theorem declarations
+RoutePolyData: 16 theorem declarations
+RoutePolyGate: 17 theorem declarations
+RoutePolyGateData: 43 theorem declarations
+RoutePolyGateScalar: 14 theorem declarations
+RoutePolyMarks: 20 theorem declarations
+RoutePolyProject: 33 theorem declarations
+RoutePolyRows: 68 theorem declarations
+RoutePorts: 2 theorem declarations
+RouteRanking: 9 theorem declarations
+RouteReduction: 4 theorem declarations
+RouteRegular: 5 theorem declarations
+RouteRender: 6 theorem declarations
+RouteScalarOutput: 6 theorem declarations
+RouteScale: 4 theorem declarations
+RouteSize: 2 theorem declarations
+RouteSlice: 13 theorem declarations
+RouteSound: 7 theorem declarations
+RouteSpectral: 4 theorem declarations
+RouteTable: 62 theorem declarations
+RouteTimes: 17 theorem declarations
+RouteTraceBound: 2 theorem declarations
+RouteTraceCharge: 6 theorem declarations
+RouteWalk: 14 theorem declarations
+RouteWired: 5 theorem declarations
+RunFlowBlocks: 11 theorem declarations
+RunFlowCascade: 13 theorem declarations
+RunFlowCells: 10 theorem declarations
+RunFlowCharge: 5 theorem declarations
+RunFlowComplete: 3 theorem declarations
+RunFlowData: 3 theorem declarations
+RunFlowFinal: 5 theorem declarations
+RunFlowFrame: 5 theorem declarations
+RunFlowInspect: 10 theorem declarations
+RunFlowOracle: 9 theorem declarations
+RunFlowOrder: 5 theorem declarations
+RunFlowOutput: 23 theorem declarations
+RunFlowPaint: 20 theorem declarations
+RunFlowScan: 5 theorem declarations
+RunFlowTie: 11 theorem declarations
+RunFlowTrace: 16 theorem declarations
+RunFlowWork: 5 theorem declarations
+RunFlowWrite: 20 theorem declarations
+RunOpenArms: 15 theorem declarations
+RunOpenBalanced: 4 theorem declarations
+RunOpenBijection: 6 theorem declarations
+RunOpenBuild: 30 theorem declarations
+RunOpenCNF: 43 theorem declarations
+RunOpenCensus: 9 theorem declarations
+RunOpenConclusion: 10 theorem declarations
+RunOpenCore: 95 theorem declarations
+RunOpenDecision: 2 theorem declarations
+RunOpenDense: 9 theorem declarations
+RunOpenExact: 11 theorem declarations
+RunOpenFinite: 25 theorem declarations
+RunOpenFormula: 6 theorem declarations
+RunOpenMatrix: 18 theorem declarations
+RunOpenMonotone: 9 theorem declarations
+RunOpenNodes: 10 theorem declarations
+RunOpenOccurrence: 14 theorem declarations
+RunOpenPolynomial: 16 theorem declarations
+RunOpenPorts: 16 theorem declarations
+RunOpenProbe: 100 theorem declarations
+RunOpenPromise: 6 theorem declarations
+RunOpenQuartic: 10 theorem declarations
+RunOpenQueries: 32 theorem declarations
+RunOpenRanks: 18 theorem declarations
+RunOpenReadout: 11 theorem declarations
+RunOpenReal: 3 theorem declarations
+RunOpenRealDecision: 4 theorem declarations
+RunOpenResult: 8 theorem declarations
+RunOpenSigned: 33 theorem declarations
+RunOpenTheorem: 15 theorem declarations
+RunOpenWiring: 3 theorem declarations
+ScheduleGrid: 17 theorem declarations
+SearchPolyArith: 19 theorem declarations
+SearchPolyArithScan: 7 theorem declarations
+SearchPolyBase: 80 theorem declarations
+SearchPolyCNF: 7 theorem declarations
+SearchPolyCNFFees: 13 theorem declarations
+SearchPolyCNFIndex: 18 theorem declarations
+SearchPolyCNFMass: 29 theorem declarations
+SearchPolyCNFScope: 12 theorem declarations
+SearchPolyCNFSource: 13 theorem declarations
+SearchPolyCNFWord: 7 theorem declarations
+SearchPolyCode: 13 theorem declarations
+SearchPolyDAGScan: 12 theorem declarations
+SearchPolyFormula: 9 theorem declarations
+SearchPolyModel: 22 theorem declarations
+SearchPolyNet: 31 theorem declarations
+SearchPolyWire: 14 theorem declarations
+SearchWorkBounds: 14 theorem declarations
+SearchWorkComplete: 13 theorem declarations
+SearchWorkLinkPhase: 6 theorem declarations
+SearchWorkLinkPlans: 14 theorem declarations
+SearchWorkLinkRun: 7 theorem declarations
+SearchWorkLoops: 34 theorem declarations
+SearchWorkPhase: 44 theorem declarations
+SearchWorkPrice: 30 theorem declarations
+SearchWorkRun: 27 theorem declarations
+SearchWorkTotal: 14 theorem declarations
+SearchWorkTrials: 42 theorem declarations
+SeedAdvice: 32 theorem declarations
+SeedExistBook: 15 theorem declarations
+SeedExistBudget: 9 theorem declarations
+SeedExistCertificate: 13 theorem declarations
+SeedExistConserve: 8 theorem declarations
+SeedExistCount: 10 theorem declarations
+SeedExistDepth: 10 theorem declarations
+SeedExistErase: 8 theorem declarations
+SeedExistGrowth: 2 theorem declarations
+SeedExistLength: 10 theorem declarations
+SeedExistMoment: 6 theorem declarations
+SeedExistParameters: 12 theorem declarations
+SeedExistProgram: 14 theorem declarations
+SeedExistRaw: 20 theorem declarations
+SeedExistShort: 7 theorem declarations
+SeedExistSize: 6 theorem declarations
+SeedExistStitch: 3 theorem declarations
+SeedExistTable: 12 theorem declarations
+SeedExistTail: 3 theorem declarations
+SeedExistTracking: 10 theorem declarations
+SeedExistVerified: 14 theorem declarations
+SeedNet: 7 theorem declarations
+SeedPorts: 24 theorem declarations
+SegmentCounts: 9 theorem declarations
+SegmentTransfer: 15 theorem declarations
+Segments: 63 theorem declarations
+SharpComplete: 26 theorem declarations
+SharpLift: 27 theorem declarations
+SharpMatrix: 28 theorem declarations
+SharpRounds: 59 theorem declarations
+ShopModel.Basic: 4 theorem declarations
+ShopModel.Floor: 4 theorem declarations
+ShopModel.Intervals: 3 theorem declarations
+ShopModel.Job: 9 theorem declarations
+ShopModel.Load: 7 theorem declarations
+ShopModel.Serial: 3 theorem declarations
+ShopModel.Zero: 17 theorem declarations
+SmallWindow: 8 theorem declarations
+T1.Addresses: 9 theorem declarations
+T1.Audit: 0 theorem declarations
+T1.Base: 14 theorem declarations
+T1.Batches: 25 theorem declarations
+T1.Columns: 22 theorem declarations
+T1.Complete: 2 theorem declarations
+T1.Cost: 13 theorem declarations
+T1.CostInput: 16 theorem declarations
+T1.CostLedger: 16 theorem declarations
+T1.CostPrefix: 18 theorem declarations
+T1.CostPrepare: 15 theorem declarations
+T1.CostSearch: 26 theorem declarations
+T1.CostTotal: 8 theorem declarations
+T1.CostWords: 42 theorem declarations
+T1.Doubling: 42 theorem declarations
+T1.Encoding: 5 theorem declarations
+T1.Execute: 26 theorem declarations
+T1.Fee: 1 theorem declarations
+T1.Final: 4 theorem declarations
+T1.Horizon: 7 theorem declarations
+T1.Initial: 18 theorem declarations
+T1.Layout: 11 theorem declarations
+T1.Li: 20 theorem declarations
+T1.LoadScan: 37 theorem declarations
+T1.Mass: 10 theorem declarations
+T1.Output: 47 theorem declarations
+T1.OutputCost: 6 theorem declarations
+T1.Positions: 35 theorem declarations
+T1.Prefix: 13 theorem declarations
+T1.Restore: 15 theorem declarations
+T1.Round: 20 theorem declarations
+T1.RoundBounds: 20 theorem declarations
+T1.Run: 16 theorem declarations
+T1.ScanInput: 6 theorem declarations
+T1.Scatter: 21 theorem declarations
+T1.Schedule: 6 theorem declarations
+T1.SinglePass: 19 theorem declarations
+T1.Sparse: 19 theorem declarations
+T1.Total: 8 theorem declarations
+T1.Windows: 60 theorem declarations
+T2.Assembler: 5 theorem declarations
+T2.Clock: 15 theorem declarations
+T2.Compare: 10 theorem declarations
+T2.Comparisons: 8 theorem declarations
+T2.Direct: 6 theorem declarations
+T2.Dominance: 6 theorem declarations
+T2.ExplicitOrder: 5 theorem declarations
+T2.ExportPaths: 19 theorem declarations
+T2.Flexible: 4 theorem declarations
+T2.GameArithmetic: 34 theorem declarations
+T2.GameCarry: 9 theorem declarations
+T2.GameChip: 4 theorem declarations
+T2.GameCircuit: 35 theorem declarations
+T2.GameFinal: 13 theorem declarations
+T2.GameFirst: 12 theorem declarations
+T2.GameFrame: 58 theorem declarations
+T2.GameGate: 10 theorem declarations
+T2.GameGateSize: 23 theorem declarations
+T2.GameInput: 11 theorem declarations
+T2.GameInterpolation: 36 theorem declarations
+T2.GameJoined: 10 theorem declarations
+T2.GameLocal: 12 theorem declarations
+T2.GamePaper: 21 theorem declarations
+T2.GamePrefix: 18 theorem declarations
+T2.GameProgram: 29 theorem declarations
+T2.GameRepeat: 3 theorem declarations
+T2.GameRows: 21 theorem declarations
+T2.GameSemantics: 11 theorem declarations
+T2.GameSquared: 4 theorem declarations
+T2.GameTable: 23 theorem declarations
+T2.GameTuple: 36 theorem declarations
+T2.Gaps: 20 theorem declarations
+T2.Lifting: 3 theorem declarations
+T2.Linear: 16 theorem declarations
+T2.LinearInstance: 4 theorem declarations
+T2.LinearMoment: 16 theorem declarations
+T2.LinearRepeat: 20 theorem declarations
+T2.LinearRows: 9 theorem declarations
+T2.LinearSize: 4 theorem declarations
+T2.Main: 2 theorem declarations
+T2.OrderBound: 1 theorem declarations
+T2.OrderCore: 8 theorem declarations
+T2.OrderMain: 9 theorem declarations
+T2.OrderReal: 8 theorem declarations
+T2.OrderSchedule: 12 theorem declarations
+T2.OrderStable: 16 theorem declarations
+T2.Padding: 11 theorem declarations
+T2.Paper: 8 theorem declarations
+T2.PathAllColumns: 12 theorem declarations
+T2.PathBlock: 45 theorem declarations
+T2.PathBranch: 37 theorem declarations
+T2.PathBudget: 8 theorem declarations
+T2.PathCells: 34 theorem declarations
+T2.PathCorrection: 5 theorem declarations
+T2.PathDigits: 8 theorem declarations
+T2.PathEntropy: 8 theorem declarations
+T2.PathGenerator: 25 theorem declarations
+T2.PathHybrid: 14 theorem declarations
+T2.PathLaw: 18 theorem declarations
+T2.PathLengths: 19 theorem declarations
+T2.PathLink: 14 theorem declarations
+T2.PathMain: 0 theorem declarations
+T2.PathMass: 8 theorem declarations
+T2.PathMeasure: 14 theorem declarations
+T2.PathMoment: 3 theorem declarations
+T2.PathOrder: 10 theorem declarations
+T2.PathPack: 11 theorem declarations
+T2.PathParameters: 31 theorem declarations
+T2.PathPrefix: 22 theorem declarations
+T2.PathPrograms: 17 theorem declarations
+T2.PathRead: 11 theorem declarations
+T2.PathRecords: 39 theorem declarations
+T2.PathReference: 13 theorem declarations
+T2.PathRelative: 15 theorem declarations
+T2.PathReplace: 14 theorem declarations
+T2.PathReplay: 24 theorem declarations
+T2.PathRoot: 10 theorem declarations
+T2.PathRounding: 12 theorem declarations
+T2.PathScan: 28 theorem declarations
+T2.PathSize: 13 theorem declarations
+T2.PathTable: 22 theorem declarations
+T2.PathTilt: 12 theorem declarations
+T2.PathTrace: 5 theorem declarations
+T2.RankBase: 8 theorem declarations
+T2.RankClock: 8 theorem declarations
+T2.RankFinal: 10 theorem declarations
+T2.RankState: 5 theorem declarations
+T2.RankSup: 11 theorem declarations
+T2.RankUpdate: 10 theorem declarations
+T2.RawProgram: 7 theorem declarations
+T2.RealOutputs: 9 theorem declarations
+T2.Results: 3 theorem declarations
+T2.SchedCosts: 1 theorem declarations
+T2.SchedCounter: 8 theorem declarations
+T2.SchedCurrent: 16 theorem declarations
+T2.SchedEnergy: 8 theorem declarations
+T2.SchedEntries: 3 theorem declarations
+T2.SchedFourier: 2 theorem declarations
+T2.SchedGap: 6 theorem declarations
+T2.SchedGrid: 30 theorem declarations
+T2.SchedHit: 15 theorem declarations
+T2.SchedPass: 9 theorem declarations
+T2.SchedPassReal: 4 theorem declarations
+T2.SchedResources: 2 theorem declarations
+T2.SchedScore: 32 theorem declarations
+T2.SchedSound: 4 theorem declarations
+T2.Score: 15 theorem declarations
+T2.ScoreBounds: 20 theorem declarations
+T2.SlotsChi: 10 theorem declarations
+T2.SlotsCoarse: 8 theorem declarations
+T2.SlotsEdges: 12 theorem declarations
+T2.SlotsForest: 26 theorem declarations
+T2.SlotsGrouping: 17 theorem declarations
+T2.SlotsHellinger: 12 theorem declarations
+T2.SlotsMain: 4 theorem declarations
+T2.SlotsPath: 20 theorem declarations
+T2.SlotsPinsker: 2 theorem declarations
+T2.SlotsShift: 12 theorem declarations
+T2.SlotsTable: 19 theorem declarations
+T2.SlotsWindow: 5 theorem declarations
+T2.Tabulate: 9 theorem declarations
+T2.Together: 5 theorem declarations
+T2.UniformReply: 5 theorem declarations
+T2.UniformStage: 8 theorem declarations
+T2.UniformTransfer: 8 theorem declarations
+T4.Base: 10 theorem declarations
+T4.Before: 10 theorem declarations
+T4.Bridge: 9 theorem declarations
+T4.Chain: 23 theorem declarations
+T4.Check: 61 theorem declarations
+T4.Cols: 56 theorem declarations
+T4.Decision: 11 theorem declarations
+T4.EnumCost: 26 theorem declarations
+T4.Enumerate: 76 theorem declarations
+T4.Extract: 8 theorem declarations
+T4.Final: 15 theorem declarations
+T4.Gap: 10 theorem declarations
+T4.Line: 14 theorem declarations
+T4.Matrix: 0 theorem declarations
+T4.Nodes: 325 theorem declarations
+T4.Occ: 40 theorem declarations
+T4.OccGlobal: 9 theorem declarations
+T4.OccTimes: 45 theorem declarations
+T4.Output: 18 theorem declarations
+T4.Pad: 1 theorem declarations
+T4.PadEmit: 39 theorem declarations
+T4.PadReal: 18 theorem declarations
+T4.PadSchedule: 12 theorem declarations
+T4.PadShape: 20 theorem declarations
+T4.PadSlots: 14 theorem declarations
+T4.Query: 51 theorem declarations
+T4.Ratio: 30 theorem declarations
+T4.Rect: 13 theorem declarations
+T4.Rows: 50 theorem declarations
+T4.Sat: 6 theorem declarations
+T4.SatCost: 27 theorem declarations
+T4.SatProof: 40 theorem declarations
+T4.SoundBase: 56 theorem declarations
+T4.Uniform: 6 theorem declarations
+T4.Variable: 35 theorem declarations
+TailParamsAccounting: 4 theorem declarations
+TailParamsArray: 13 theorem declarations
+TailParamsCore: 16 theorem declarations
+TailParamsExplicit: 2 theorem declarations
+TailParamsFinish: 8 theorem declarations
+TailParamsMain: 2 theorem declarations
+TailParamsMax: 13 theorem declarations
+TailParamsSelect: 2 theorem declarations
+TailParamsSize: 16 theorem declarations
+TerminalOpt: 12 theorem declarations
+Time: 21 theorem declarations
+Transfer: 13 theorem declarations
+UniformWorkCells: 20 theorem declarations
+UniformWorkCheck: 8 theorem declarations
+UniformWorkCheckBase: 10 theorem declarations
+UniformWorkCheckDim: 16 theorem declarations
+UniformWorkCheckEval: 7 theorem declarations
+UniformWorkCheckMatrix: 10 theorem declarations
+UniformWorkCheckWidth: 12 theorem declarations
+UniformWorkDispatch: 17 theorem declarations
+UniformWorkFields: 6 theorem declarations
+UniformWorkFinite: 11 theorem declarations
+UniformWorkFront: 12 theorem declarations
+UniformWorkGame: 7 theorem declarations
+UniformWorkGate: 11 theorem declarations
+UniformWorkHeader: 13 theorem declarations
+UniformWorkLegal: 4 theorem declarations
+UniformWorkLegalDigits: 12 theorem declarations
+UniformWorkLegalPoly: 11 theorem declarations
+UniformWorkLegalScan: 18 theorem declarations
+UniformWorkMatrix: 5 theorem declarations
+UniformWorkOrder: 7 theorem declarations
+UniformWorkPad: 21 theorem declarations
+UniformWorkPipeline: 2 theorem declarations
+UniformWorkPricing: 5 theorem declarations
+UniformWorkPrime: 16 theorem declarations
+UniformWorkQuote: 13 theorem declarations
+UniformWorkQuoteGuard: 32 theorem declarations
+UniformWorkRead: 13 theorem declarations
+UniformWorkReadData: 16 theorem declarations
+UniformWorkReadState: 116 theorem declarations
+UniformWorkReadStep: 13 theorem declarations
+UniformWorkRequest: 16 theorem declarations
+UniformWorkResume: 5 theorem declarations
+UniformWorkRowsEntry: 19 theorem declarations
+UniformWorkSafeCore: 42 theorem declarations
+UniformWorkScale: 19 theorem declarations
+UniformWorkSeed: 13 theorem declarations
+UniformWorkSetup: 6 theorem declarations
+UniformWorkSlice: 8 theorem declarations
+UniformWorkTraversal: 1 theorem declarations
+UniformWorkVisits: 18 theorem declarations
+UpperActual: 22 theorem declarations
+UpperAssemble: 5 theorem declarations
+UpperBudget: 29 theorem declarations
+UpperColumns: 20 theorem declarations
+UpperCombine: 13 theorem declarations
+UpperCuts: 48 theorem declarations
+UpperEarliest: 48 theorem declarations
+UpperFinish: 5 theorem declarations
+UpperGlobal: 8 theorem declarations
+UpperGreedy: 10 theorem declarations
+UpperMidpoint: 10 theorem declarations
+UpperPositions: 43 theorem declarations
+UpperPrepared: 24 theorem declarations
+UpperRound: 72 theorem declarations
+UpperScan: 11 theorem declarations
+UpperSingles: 2 theorem declarations
+UpperSlots: 21 theorem declarations
+UpperStatements: 8 theorem declarations
+UpperWeights: 5 theorem declarations
+UpperWindows: 60 theorem declarations
+Walk: 42 theorem declarations
+WalkSound: 15 theorem declarations
+WholeAcross: 14 theorem declarations
+WholeBudget: 6 theorem declarations
+WholeColors: 7 theorem declarations
+WholeEnd: 3 theorem declarations
+WholeIndex: 7 theorem declarations
+WholeInner: 10 theorem declarations
+WholeOps: 4 theorem declarations
+WholePool: 7 theorem declarations
+WholeQueue: 4 theorem declarations
+WholeSchedule: 14 theorem declarations
+WholeSlots: 17 theorem declarations
+WindowCapacity: 25 theorem declarations
+WindowSequences: 4 theorem declarations
+WindowTiming: 10 theorem declarations
+Audited 1215 modules, 20829 theorem declarations including generated ones.
+Transitive axioms: [propext, Quot.sound, Classical.choice]
+Verified dependency of paperStatement: FinalT2.RoundGrid.feasible
+Verified dependency of paperStatement: FinalT2.RoundGrid.timed
+Verified dependency of paperStatement: FlowShop.Game.simultaneous
+Verified dependency of paperStatement: FinalT2.ordinal
+Verified dependency of paperStatement: FinalT2.Results.detailed
+Verified dependency of paperStatement: FinalT2.Results.alternative
+Verified dependency of paperStatement: FinalT2.Lifting.single
+Verified dependency of paperStatement: FinalT2.Lifting.write
+Verified dependency of paperStatement: FinalT2.Direct.single
+Verified dependency of paperStatement: FinalT2.Direct.run_ok
+Verified dependency of paperStatement: FinalT2.Flexible.matrix_gap
+Verified dependency of paperStatement: FinalT2.sound_real
+Verified dependency of paperStatement: FinalT2.simultaneous_failure
+Verified dependency of paperStatement: FinalT2.compare_correct
+Verified dependency of paperStatement: FinalT2.Rank.explicit
+Verified dependency of paperStatement: SharpFlow.Advice.Eliminate.Wiring.Padding.first_search
+Verified dependency of paperStatement: SharpFlow.Advice.Eliminate.Wiring.Padding.find_table
+The checked main proof has no dependency on Paper.threshold, Paper.Occupancy, Export.RawProgram or Padding.eliminate.
+The checked main proof avoids the old Layout.complete and Reply.correct.
+Verified separate slot proof dependency: FinalT2.Path.Reference.conditional_mass
+Verified separate slot proof dependency: FinalT2.Path.finite_read_mass
+FinalT1.complete (li : FinalT1.Li) (s : FinalT1.Shop) :
+  (∀ (v : Bool), s.Realized v li) ∧
+    (let r := s.algorithm false li;
+      let L := Real.log ↑s.m / Real.log 2;
+      s.Certified li r ∧
+        ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L) ∧
+      let r := s.algorithm true li;
+      let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+      s.Certified li r ∧
+        ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.theorem1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm false li;
+  let L := Real.log ↑s.m / Real.log 2;
+  s.Certified li r ∧
+    ↑r.finish ≤ 6928902 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 6928902 * U * L
+'FinalT1.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT1.corollary1 (li : FinalT1.Li) (s : FinalT1.Shop) :
+  let r := s.algorithm true li;
+  let L := min (↑s.h) (Real.log (↑s.r + 2) / Real.log 2);
+  s.Certified li r ∧
+    ↑r.finish ≤ 13857804 * ↑s.B * L ∧ ∀ (x : Fin s.N → ℝ) (U : ℝ), s.Feasible x U → ↑r.finish ≤ 13857804 * U * L
+'FinalT1.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT2.paperStatement {D NP : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Class}
+  {M : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.Native D}
+  {rules : SharpFlow.Advice.Eliminate.Wiring.Padding.Rules M} {H : SharpFlow.Tests.Ports.Numbered.Provider}
+  {p : FlowShop.Game.Projection.Bundle.Apply.Parameters} {E : FlowShop.Game.Projection.Bundle.Apply.Work.Provider p}
+  {Q : FlowShop.Game.Projection.Bundle.Apply.Work.Build.Tables E}
+  (std : SharpFlow.Advice.Eliminate.Wiring.Padding.Conventions rules NP)
+  (source :
+    FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.ThreeSAT M.standard NP)
+  (incl : D ⊆ NP) (sep : D ≠ NP) (ports : SharpFlow.Advice.Eliminate.UniformWork.PortPoly.Routine M H)
+  (dec : SharpFlow.Advice.Eliminate.GamePoly.Decode.Canonical M Q) (ds : SharpFlow.Advice.Eliminate.Literature.DS14) :
+  ∃ c b,
+    0 < c ∧
+      ∀ (start : SharpFlow.Tests.Ports.Numbered.Quote.Plan),
+        FinalT2.Comparisons.Output M start →
+          ∀ (B : ℝ),
+            ∃ P m n p C T,
+              B < ↑P ∧
+                2 ≤ n ∧
+                  4 ^ P ≤ n ∧
+                    n ≤ m ∧
+                      m ≤ 2 ^ (b * P) ∧
+                        (∀ i < m, (∃! j, j < n ∧ 1 < p i j) ∧ ∀ j < n, 1 ≤ p i j ∧ p i j ≤ (m ^ 2 + 1) * m + 1) ∧
+                          SharpFlow.height p m n = P + 1 ∧
+                            4 ^ P ≤ SharpFlow.variation p m n ∧
+                              SharpFlow.variation p m n ≤ m ∧
+                                B < ↑m ∧
+                                  B < ↑(SharpFlow.height p m n) ∧
+                                    B < Real.log (↑(SharpFlow.variation p m n) + 2) / Real.log 2 ∧
+                                      FlowShop.RealTimes.Rectangular p
+                                          (start (SharpFlow.Tests.Ports.Numbered.Quote.pack m n p)) m n C ∧
+                                        (∃ i j,
+                                            i < m ∧
+                                              j < n ∧
+                                                start (SharpFlow.Tests.Ports.Numbered.Quote.pack m n p) i j + ↑(p i j) =
+                                                  C) ∧
+                                          0 < T ∧
+                                            (∃ y, FlowShop.RealTimes.Rectangular p y m n ↑T) ∧
+                                              (∀ (y : ℕ → ℕ → ℝ) (t : ℝ),
+                                                  FlowShop.RealTimes.Rectangular p y m n t → ↑T ≤ t) ∧
+                                                c * (Real.log ↑m / Real.log 2) * ↑T < C ∧
+                                                  c * ↑(SharpFlow.height p m n) * ↑T < C ∧
+                                                    c * (Real.log (↑(SharpFlow.variation p m n) + 2) / Real.log 2) *
+                                                        ↑T <
+                                                      C
+'FinalT2.paperStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT2.Results.theorem2 {D NP : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Class}
+  {M : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.Native D}
+  {rules : SharpFlow.Advice.Eliminate.Wiring.Padding.Rules M} {H : SharpFlow.Tests.Ports.Numbered.Provider}
+  {p : FlowShop.Game.Projection.Bundle.Apply.Parameters} {E : FlowShop.Game.Projection.Bundle.Apply.Work.Provider p}
+  {Q : FlowShop.Game.Projection.Bundle.Apply.Work.Build.Tables E}
+  (std : SharpFlow.Advice.Eliminate.Wiring.Padding.Conventions rules NP)
+  (source :
+    FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.ThreeSAT M.standard NP)
+  (incl : D ⊆ NP) (sep : D ≠ NP) (ports : SharpFlow.Advice.Eliminate.UniformWork.PortPoly.Routine M H)
+  (dec : SharpFlow.Advice.Eliminate.GamePoly.Decode.Canonical M Q) (ds : SharpFlow.Advice.Eliminate.Literature.DS14) :
+  ∃ c,
+    0 < c ∧
+      ∀ (start : SharpFlow.Tests.Ports.Numbered.Quote.Plan),
+        SharpFlow.Advice.Eliminate.Wiring.Threshold.ExplicitProgram M start →
+          SharpFlow.Advice.Eliminate.Wiring.Threshold.HardAt start SharpFlow.Advice.Eliminate.Scale.machines c
+'FinalT2.Results.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT2.Results.corollary2 {D NP : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Class}
+  {M : FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.Native D}
+  {rules : SharpFlow.Advice.Eliminate.Wiring.Padding.Rules M} {H : SharpFlow.Tests.Ports.Numbered.Provider}
+  {p : FlowShop.Game.Projection.Bundle.Apply.Parameters} {E : FlowShop.Game.Projection.Bundle.Apply.Work.Provider p}
+  {Q : FlowShop.Game.Projection.Bundle.Apply.Work.Build.Tables E}
+  (std : SharpFlow.Advice.Eliminate.Wiring.Padding.Conventions rules NP)
+  (source :
+    FlowShop.OpenShop.Global.Assembly.Construction.Sparse.Current.Named.Uniform.Registers.ThreeSAT M.standard NP)
+  (incl : D ⊆ NP) (sep : D ≠ NP) (ports : SharpFlow.Advice.Eliminate.UniformWork.PortPoly.Routine M H)
+  (dec : SharpFlow.Advice.Eliminate.GamePoly.Decode.Canonical M Q) (ds : SharpFlow.Advice.Eliminate.Literature.DS14) :
+  ∃ c,
+    0 < c ∧
+      ∀ (start : SharpFlow.Tests.Ports.Numbered.Quote.Plan),
+        SharpFlow.Advice.Eliminate.Wiring.Threshold.ExplicitProgram M start →
+          SharpFlow.Advice.Eliminate.Wiring.Threshold.HardAt start SharpFlow.Advice.Eliminate.Scale.lengths c ∧
+            SharpFlow.Advice.Eliminate.Wiring.Threshold.HardAt start SharpFlow.Advice.Eliminate.Scale.variation c
+'FinalT2.Results.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+JS.theorem3 (P : JS.PCP) (Det : JS.Deterministic) (sh : JS.SizeSH Det) {m : ℕ} {ε : ℝ} (hm : 2 ≤ m) (hp : 0 < ε)
+  (he : ε < ↑m - 1) (rot : Bool) (alg : JS.Public.Flat m → ℝ)
+  (exec : JS.Evaluation P Det m rot (JS.Public.lift (JS.Public.withEmpty alg))) : ¬JS.Public.OptApprox m rot ε alg
+'JS.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+JS.public_gap {m : ℕ} {γ ε : ℝ} (hm : 2 ≤ m) (hp : 0 < ε) (hγ : 0 < γ) (Δ : ℕ) :
+  ∃ a d,
+    JS.suitable m (↑a) ε ∧
+      0 < d ∧
+        (↑m - ε) * (1 + 2 * ↑a) < (1 - 3 * ↑a) * ↑m ∧
+          ∀ (V E : Type) [inst : Fintype V] [inst_1 : Fintype E] (φ : E → JS.BoolSys.Clause V),
+            JS.BoolSys.OccBound φ Δ →
+              (∀ (v : V), ∃ e i, (φ e).name i = v) →
+                JS.limit m d Δ ↑a ≤ Fintype.card E →
+                  ∀ (rot : Bool),
+                    let I := JS.construct φ m d Δ (↑a) rot;
+                    let X := JS.Public.flatten I;
+                    let W := I.scale;
+                    0 < W ∧
+                      X.valid rot ∧
+                        ↑X.unary ≤ (↑m + ↑a) * ↑W ∧
+                          ((∃ z, ∀ (e : E), (φ e).holds z) → ∃ C, (∃ S, X.Schedule S C) ∧ ↑C ≤ (1 + 2 * ↑a) * ↑W) ∧
+                            (JS.BoolSys.Gap φ γ → ∀ (C : ℝ), X.feasible C → (1 - 3 * ↑a) * ↑m * ↑W ≤ C)
+'JS.public_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+JS.Code.count_exact {q : ℕ} (p : JS.Code.OrderOf q) (s : Finset (Fin q)) :
+  (JS.Code.bad p s).card * s.card.factorial = q.factorial
+'JS.Code.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4 {n m : ℕ} (f : FinalT4.Formula (Fin n) (Fin m)) :
+  Fintype.card (FinalT4.Index f) = 9 * m + 951 * n + 9 ∧
+    (FinalT4.Used f → Fintype.card (FinalT4.Index f) ≤ 978 * n + 9) ∧
+      FinalT4.Balanced (FinalT4.output f) ∧
+        ∑ i, FinalT4.deg (FinalT4.output f i) ≤ 4 * Fintype.card (FinalT4.Index f) ∧
+          (FinalT4.compileSAT f).1 = FinalT4.dense (FinalT4.output f) ∧
+            (FinalT4.compileSAT f).2 ≤ 10 ^ 14 * (m + n + 1) ^ 4 ∧
+              (FinalT4.RealBest (FinalT4.output f) 6 ↔ FinalT4.SAT f) ∧
+                (FinalT4.RealBest (FinalT4.output f) 8 ↔ ¬FinalT4.SAT f)
+'FinalT4.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FinalT4.theorem4_full {lib : FinalT4.Library} {NP : FinalT4.Languages} (hard : FinalT4.ThreeSATComplete lib NP)
+  (sub : FinalT4.PClass lib ⊆ NP) :
+  FinalT4.NPHard lib NP ∧
+    (FinalT4.PClass lib ≠ NP →
+      (¬∃ j ∈ lib.tests, FinalT4.Separates j) ∧
+        ∀ (ρ : ℝ), 1 ≤ ρ → ρ < 4 / 3 → ¬∃ s ∈ lib.values, FinalT4.Approximates ρ s)
+'FinalT4.theorem4_full' depends on axioms: [propext, Classical.choice, Quot.sound]

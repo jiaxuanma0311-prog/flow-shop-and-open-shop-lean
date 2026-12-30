@@ -1,0 +1,26 @@
+Fresh kernel environment. 1215 project modules, 55 external inputs
+50/1215  JobShop.SH  1329 declarations
+100/1215  T1.CostPrefix  3354 declarations
+150/1215  GameMoments  4843 declarations
+200/1215  RunOpenSigned  7305 declarations
+250/1215  Closing  8940 declarations
+300/1215  WalkSound  10066 declarations
+350/1215  JointReadTest  11002 declarations
+400/1215  RouteEngine  11911 declarations
+450/1215  GapGameClosingCodec  13064 declarations
+500/1215  JointExternalGraph  13600 declarations
+550/1215  PathWorkTraversal  14988 declarations
+600/1215  PathWorkCapacity  16602 declarations
+650/1215  JointAssembled  18017 declarations
+700/1215  RunOpenPorts  19291 declarations
+750/1215  RouteMatchingSolverRationalDiv  20569 declarations
+800/1215  UpperRound  21608 declarations
+850/1215  UniformWorkCheckBase  23465 declarations
+900/1215  SearchPolyCNFWord  24533 declarations
+950/1215  T4.Ratio  26278 declarations
+1000/1215  PathPolyBase  26984 declarations
+1050/1215  PathPolyRaw  28551 declarations
+1100/1215  GamePolyFit  29612 declarations
+1150/1215  T2.LinearSize  30779 declarations
+1200/1215  T2.SlotsForest  32027 declarations
+Replayed 32368 safe declarations in 1215 modules. Verified the six result entry points and supplementary declarations.
